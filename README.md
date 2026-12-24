@@ -1,6 +1,6 @@
 # Moment estimates for solutions of SPDEs with Lévy colored noise
 
-**Lean 4.36.0** · [Download ZIP](https://github.com/JuanJimenez961/levy-spde-moments-lean/archive/refs/heads/main.zip) · [Notes (PDF)](output/pdf/BJ2026.pdf) · [Lean statements](STATEMENTS.md) · [Audit](AUDIT.md) · [Build and checks](CHECKS.md)
+**Lean 4.36.0** · [Download ZIP](https://github.com/JuanJimenez961/levy-spde-moments-lean/archive/refs/heads/main.zip) · [Notes (PDF)](output/pdf/BJ2026.pdf) · [Lean statements](STATEMENTS.md) · [Review and disclosure](#review) · [Audit](AUDIT.md) · [Build and checks](CHECKS.md)
 
 This repository contains the Lean proofs and accompanying notes for the [article by Raluca M. Balan and Juan J. Jiménez](https://doi.org/10.1007/s40072-026-00412-4). The results concern stochastic heat and wave equations driven by spatially colored Lévy noise. They cover existence, uniqueness, moment bounds and the growth of the second moment.
 
@@ -61,10 +61,26 @@ The [audit](AUDIT.md) gives the findings and links to the recorded output. To ch
 - The angular frequency in the article is 2π times the frequency used by Lean. The [distribution pairing](BJ2026/FourierConvention.lean#L76) is bilinear. The [spectral density](BJ2026/Phase.lean#L72) involves the squared modulus of the Fourier transform of the spatial kernel. [Assumption A2](BJ2026/SpatialRepresentative.lean#L34) imposes additional positivity and regularity conditions. For [product kernels](BJ2026/SpatialCases.lean#L28), these conditions apply to each factor.
 - For a Poisson chaos expansion $F=\sum_{n\ge 0} I_n(f_n)$ with symmetric kernels, the [Malliavin derivative](BJ2026/PoissonDerivative.lean#L24) exists in mean square [exactly when](BJ2026/Malliavin.lean#L39) $\sum_{n\ge 1}n\,n!\,\lVert f_n\rVert_2^2<\infty$. [Theorem 7.3](STATEMENTS.md#r73) gives the derivatives of the finite Picard sums. Convergence in L² alone does not establish differentiability of the limit.
 
-## Citation and disclosure
+## Review
+
+### Lean 4 Kernel Verification and Blind Multi-Persona Adversarial Review
+
+**Project audit attestation · [141da90](https://github.com/JuanJimenez961/levy-spde-moments-lean/tree/141da901e151de26df98152610a95937400d30c0) · 24 December 2026**
+
+1. **Formal correctness.** The project passed a clean build with Lean 4.36.0 and [both kernel replays](CHECKS.md#what-was-checked). The [axiom audit](Audit.lean) checked all 7,540 local declarations. It found only `propext`, `Classical.choice` and `Quot.sound`. See [Download and verify](#download-and-verify) to repeat the checks.
+2. **Procedural independence.** Five AI reviewers worked in separate sessions. One examined proof integrity. The other four covered stochastic integration, spatial kernels and linear equations, nonlinear equations and intermittency, and Poisson chaos and the Anderson models. All five had the notes and access to the Lean sources. The four mathematical reviewers also had the article. The [review materials](REVIEW.md#how-the-review-was-conducted) excluded the author’s discussions, earlier audit conclusions and the other reviewers’ reports.
+3. **Mathematical fidelity.** The reviewers looked for counterexamples and compared definitions, hypotheses and conclusions with the Lean statements. Different proofs of the same result were allowed. The [final checks](AUDIT.md) support full formalization of all 31 numbered results under the [hypotheses and corrections in the notes](output/pdf/BJ2026.pdf#page=47).
+
+### Disclosure
+
+Under Juan Jiménez’s guidance, AI tools helped prepare the [notes](output/pdf/BJ2026.pdf#page=2), check the mathematical arguments, write the Lean proofs and compare their statements with the text. Juan Jiménez also verified the contents of the notes.
+
+The five reviewers examined a draft with 521 modules and 56 principal Lean statements. After revision, Lean checked all 524 modules and the [58 principal statements](STATEMENTS.md). The five reviewers did not repeat the blind review of the revised files. The [review record](REVIEW.md#checks-after-the-reviews) identifies the additions.
+
+Lean’s kernel checks each proof against its formal statement. Comparing that statement with the article requires mathematical judgment. All five reviewers used the same AI model and may share blind spots. The choice of materials and questions can influence their conclusions. Complete independence from author influence cannot be guaranteed. This project review carries no external certification.
+
+## Citation and license
 
 Raluca M. Balan and Juan J. Jiménez, *Moment estimates for solutions of SPDEs with Lévy colored noise*, *Stochastics and Partial Differential Equations: Analysis and Computations* **14** (2026), 1910–1969. [DOI](https://doi.org/10.1007/s40072-026-00412-4) · [BibTeX](CITATION.bib)
-
-The [disclosure](output/pdf/BJ2026.pdf#page=2) describes the use of AI tools under Juan Jiménez’s guidance. The [mathematical review](REVIEW.md) records what the five reviewers examined and which changes followed. Lean checks the proofs against their formal statements. Comparing those statements with the article requires mathematical judgment.
 
 The [Apache License 2.0](LICENSE) is included with this repository. The journal article is available through its [DOI](https://doi.org/10.1007/s40072-026-00412-4).
