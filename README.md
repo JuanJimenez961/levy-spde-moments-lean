@@ -1,5 +1,7 @@
 # Moment estimates for solutions of SPDEs with Lévy colored noise
 
+[![Zenodo DOI 10.5281/zenodo.25610136](https://zenodo.org/badge/DOI/10.5281/zenodo.25610136.svg)](https://doi.org/10.5281/zenodo.25610136) · [GitHub release v1.0.0](https://github.com/JuanJimenez961/levy-spde-moments-lean/releases/tag/v1.0.0)
+
 **Lean 4.36.0** · [Download ZIP](https://github.com/JuanJimenez961/levy-spde-moments-lean/archive/refs/heads/main.zip) · [Notes (PDF)](output/pdf/BJ2026.pdf) · [Lean statements](STATEMENTS.md) · [Review and disclosure](#review) · [Audit](AUDIT.md) · [Build and checks](CHECKS.md)
 
 This repository contains the Lean proofs and accompanying notes for the [article by Raluca M. Balan and Juan J. Jiménez](https://doi.org/10.1007/s40072-026-00412-4). The results concern stochastic heat and wave equations driven by spatially colored Lévy noise. They cover existence, uniqueness, moment bounds and the growth of the second moment.
@@ -81,6 +83,8 @@ Lean’s kernel checks each proof against its formal statement. Comparing that s
 
 ## Citation and license
 
-Raluca M. Balan and Juan J. Jiménez, *Moment estimates for solutions of SPDEs with Lévy colored noise*, *Stochastics and Partial Differential Equations: Analysis and Computations* **14** (2026), 1910–1969. [DOI](https://doi.org/10.1007/s40072-026-00412-4) · [BibTeX](CITATION.bib)
+**Lean formalization.** Juan J. Jiménez, *Lean 4 formalization of “Moment estimates for solutions of SPDEs with Lévy colored noise”*, version 1.0.0, Zenodo, 24 December 2026. [DOI 10.5281/zenodo.25610136](https://doi.org/10.5281/zenodo.25610136)
 
-The [Apache License 2.0](LICENSE) is included with this repository. The journal article is available through its [DOI](https://doi.org/10.1007/s40072-026-00412-4).
+**Article.** Raluca M. Balan and Juan J. Jiménez, *Moment estimates for solutions of SPDEs with Lévy colored noise*, *Stochastics and Partial Differential Equations: Analysis and Computations* **14** (2026), 1910–1969. [DOI 10.1007/s40072-026-00412-4](https://doi.org/10.1007/s40072-026-00412-4) · [BibTeX](CITATION.bib)
+
+The [Apache License 2.0](LICENSE) is included with this repository.
