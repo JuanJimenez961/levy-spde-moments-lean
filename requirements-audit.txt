@@ -1,0 +1,2 @@
+# Optional PDF and journal checks
+pypdf==6.21.4

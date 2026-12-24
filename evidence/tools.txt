@@ -1,0 +1,7 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+git version 2.54.0 (Apple Git-157)
+Python 3.12.14
+pypdf 6.21.4
+pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)
+pdftoppm version 26.11.0

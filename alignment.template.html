@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Lean 4 · Moment estimates for solutions of SPDEs with Lévy colored noise</title>
+<style>
+:root {--ink:#191919;--grey:#525252;--line:#c7c7c7;--paper:#fff;--wash:#f4f4f4;--mono:"SFMono-Regular",Consolas,"DejaVu Sans Mono",monospace;--book:"Iowan Old Style",Georgia,"Times New Roman",serif}
+* {box-sizing:border-box}
+html,body {margin:0;height:100%;color:var(--ink);background:var(--paper);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{display:flex;flex-direction:column}
+header{padding:18px clamp(1rem,2.3vw,42px) 14px;border-bottom:1px solid var(--ink)}
+.mast,.tools,.line,.paths{display:flex;align-items:center;gap:12px;justify-content:space-between}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal 25px/1.15 var(--book)}
+h1{font-size:clamp(22px,1.94vw,32px);letter-spacing:-.025em}
+h2{font-size:clamp(22px,2vw,32px);margin:5px 0 10px}
+.eyebrow, .small{font:600 11px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.13em;color:var(--grey)}
+.mast .eyebrow {margin-bottom:5px}
+.stamp {font:12px/1.25 var(--mono);padding:7px 10px;border:1px solid;border-radius:2px;white-space:nowrap;text-align:center}
+a {color:var(--ink);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover {background:#e7e7e7}
+.tools{justify-content:start;margin-top:15px;gap:8px}
+input,select,button{font:inherit;min-height:36px;color:var(--ink);background:var(--paper);padding:6px 10px;border:1px solid #aeaeae;border-radius:4px;min-width:0}
+button,select,summary{cursor:pointer}
+button:hover,summary:hover{background:#ebebeb}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible {outline:2px solid black;outline-offset:3px}
+input{flex:1 1 300px;min-width:170px}
+select#pick{flex:2 1 400px;max-width:620px;text-overflow:ellipsis}
+#tally{color:var(--grey);font-size:13px;min-width:68px;font-variant-numeric:tabular-nums;text-align:center}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);min-height:0}
+aside,article{min-height:0;min-width:0}
+aside{display:flex;flex-direction:column;background:var(--wash);border-right:1px solid var(--line)}
+.line{font-size:13px;padding:10px 1.75vw;border-bottom:1px solid var(--line);background:white}
+.line button{font-size:12px;min-height:28px;padding:3px 8px}
+#folio{flex:1;overflow:auto;padding:18px clamp(10px,1.7vw,32px) 32px;position:relative;scrollbar-gutter:stable both-edges}
+#page{position:relative;box-shadow:0 1px 5px #0002;width:100%;max-width:900px;margin:auto;background:white;aspect-ratio:595.276/841.89}
+#page.zoom{width:145%;max-width:1350px}
+img{width:100%;height:auto;display:block}
+#indicator {position:absolute;left:-1px;width:3.5%;height:2.7%;border-top:2px solid var(--ink);border-left:2px solid var(--ink);pointer-events:none}
+#indicator::after{content:"";width:8px;height:8px;background:#141414;position:absolute;top:-5px;right:-1px;transform:rotate(45deg)}
+article{padding:clamp(18px,2.3vw,38px);overflow:auto;scrollbar-gutter:stable;}
+article p {font:17px/1.48 var(--book);max-width:76ch}
+.paths{font-size:13px;justify-content:start;flex-wrap:wrap;gap:6px 18px;margin:15px 0 16px}
+#qual{border-left:2px solid var(--ink);margin:12px 0 6px;padding:0 0 0 12px;font-size:15.5px}
+#caption {margin:22px 0 8px}
+details{border-top:1px solid var(--line);padding:0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{padding:12px 2px;overflow-wrap:anywhere;font:13px/1.5 var(--mono)}
+summary span{display:block;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--grey);font-size:12.5px;padding:3px 0 0 16px}
+pre,code{font-family:var(--mono);font-size:13px}
+pre{line-height:1.6;margin:0;padding:14px 15px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--wash);tab-size:2}
+.refline{padding:10px 0 16px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px}
+.refline button{padding:4px 10px;min-height:28px}
+footer{margin-top:20px;font-size:13px;line-height:1.6;color:var(--grey)}
+dialog{width:min(1050px,94vw);height:min(820px,89vh);padding:0;border:1px solid var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgb(0 0 0 / .42)}
+#codeBody{margin:0;overflow:auto;padding:10px 0 10px 5.4em;line-height:1.58;font-size:13px;font-family:var(--mono);background:var(--wash)}
+#codeBody li{padding-left:12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.58em}
+#codeBody li::marker{color:var(--grey);font-size:11px}
+#codeBody li.focus{background:#dedede;border-left:3px solid var(--ink);padding-left:9px}
+#nohits {padding:18px 3vw;font-size:15px}
+[hidden]{display:none!important}
+@media(max-width:950px){
+ body{height:auto}
+ .tools{flex-wrap:wrap}.tools input{flex:1 1 50%}select#pick{order:3;flex:1 0 100%;width:100%;max-width:100%}
+ main{display:flex;flex-direction:column}aside{height:60vh;border-right:0;border-bottom:1px solid #aaa}
+ article{overflow:visible;padding:20px 18px}.line{padding:9px 14px}
+ .stamp{font-size:10px}.mast{align-items:start}.paths{font-size:12px}
+}
+@media(max-width:540px){
+ .stamp{display:none}
+ input{order:0;min-width:100%} .tools{gap:6px}select#kind{flex:1}
+ #tally{font-size:12px;min-width:56px}aside{height:48vh} summary,pre,code{font-size:12px}
+ #codeBody{font-size:11.5px;padding-left:3.4em}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="mast">
+<div><p class="eyebrow">Balan &amp; Jiménez · 2026 &nbsp; / &nbsp; Lean 4 formalization</p>
+<h1>Moment estimates for solutions of SPDEs with Lévy colored noise</h1></div>
+<div class="stamp">LEAN 4.36.0<br>Stamp edition</div>
+</div>
+<nav class="tools" aria-label="Find an entry">
+<input id="search" type="search" aria-label="Find by subject, number or declaration" placeholder="Find a result, formula or Lean name" autocomplete="off">
+<select id="kind" aria-label="Filter by kind"><option value="all">All entries</option><option value="results">Numbered results</option><option value="examples">Examples</option><option value="remarks">Remarks</option><option value="conditions">Definitions and assumptions</option><option value="eq">Formulas</option></select>
+<select id="pick" aria-label="Choose a result or formula"></select>
+<button id="prev" title="Previous" aria-label="Previous">←</button><span id="tally" aria-live="polite"></span><button id="next" title="Next" aria-label="Next">→</button>
+</nav>
+</header>
+<noscript>This offline reader needs JavaScript. The PDF and the Markdown indexes also work independently.</noscript>
+<div id="nohits" hidden>No matching entries. <button id="clear">Show all</button></div>
+<main>
+<aside aria-label="Printed manuscript">
+<div class="line"><a id="pdflink" target="_blank" rel="noopener"></a><span id="journal"></span><button id="zoom" aria-pressed="false">Enlarge</button></div>
+<div id="folio"><div id="page"><img id="picture" alt=""><div id="indicator" aria-hidden="true"></div></div></div>
+</aside>
+<article aria-label="Formal statements">
+<p id="sub" class="eyebrow"></p>
+<h2 id="title"></h2>
+<p id="scope"></p>
+<p hidden id="qual"></p>
+<div class="paths"><a id="table" target="_blank" rel="noopener"></a><a id="tex" target="_blank" rel="noopener"></a><a id="paper" target="_blank" rel="noopener">Journal article</a></div>
+<div class="small" id="caption"></div>
+<div id="proofs"></div>
+<footer>
+The statements below the declaration names are the types printed by Lean. A name from Appendix C appears first when available. The other names give definitions and results used in the proof.
+<br><br>
+<a href="CHECKS.md">Checks</a> &nbsp;·&nbsp; <a href="REVIEW.md">Review</a> &nbsp;·&nbsp; <a href="STATEMENTS.md">Principal statements</a>
+</footer>
+</article>
+</main>
+<dialog id="sourcePanel" aria-labelledby="codeFile">
+<div class="line"><strong id="codeFile"></strong><button id="close">Close</button></div>
+<ol id="codeBody"></ol>
+</dialog>
+<script type="application/json" id="data">{{DATA}}</script>
+<script>
+"use strict"
+const $ = name => document.getElementById(name)
+const D = JSON.parse($('data').textContent)
+const text = (id,s) => $(id).textContent=s
+const clean = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9α-ω.]+/g," ").trim()
+const index = new Map(D.items.map(e => [e.id,e]))
+const words = new Map(D.items.map(e => [e.id,clean([e.label,e.title,e.scope,e.owner||'',e.status,...e.names,...e.names.map(n=>D.refs[n][0])].join(' '))]))
+const pdf = n => 'output/pdf/BJ2026.pdf#page='+n
+const paper = $('paper')
+paper.href='https://doi.org/'+D.doi
+let selected=location.hash.slice(1), subset=[]
+if(!index.has(selected)) selected="r41"
+function showSource(name) {
+ const [file,n]=D.refs[name], lines=D.sources[file].split('\n')
+ const list=$('codeBody')
+ text('codeFile',file+' · line '+n)
+ list.replaceChildren(...lines.map((s,i)=>{
+   const item=document.createElement('li')
+   item.textContent=s
+   if(i+1===n) item.className='focus'
+   return item
+ }))
+ $('sourcePanel').showModal()
+ list.scrollTop=Math.max(0,list.children[n-1].offsetTop-list.offsetTop-list.clientHeight*.23)
+}
+function declaration(name,e,open) {
+ const [file,n]=D.refs[name], row=document.createElement('details')
+ const summary=document.createElement('summary'), at=document.createElement('span')
+ summary.textContent=name
+ at.textContent=file.slice(7)+' · line '+n+(e.citations.includes(name)?' · Appendix C':'')
+ summary.append(at)
+ const code=document.createElement('pre')
+ code.textContent=D.types[name]
+ const links=document.createElement('div')
+ links.className='refline'
+ const view=document.createElement('button')
+ view.textContent='Read source at line '+n
+ view.addEventListener('click',()=>showSource(name))
+ const a=document.createElement('a')
+ a.textContent='Open .lean file'
+ a.href=file+'#L'+n
+ a.rel='noopener'
+ a.target='_blank'
+ links.append(view,a)
+ row.append(summary,code,links)
+ row.open=open
+ return row
+}
+function position(){
+ const y=$('page').offsetTop+$('page').offsetHeight*D.locations[selected]/100
+ $('folio').scrollTop=Math.max(0,y-$('folio').clientHeight*.16)
+ $('folio').scrollLeft=0
+}
+function show(id) {
+ selected=id
+ const e=index.get(id), i=subset.findIndex(r=>r.id===id)
+ if(!e||i===-1) return
+ if(location.hash.slice(1)!==id) history.replaceState(null,"","#"+id)
+ $('pick').value=id
+ text('tally',(i+1)+' of '+subset.length)
+ $('prev').disabled=i===0
+ $('next').disabled=i===subset.length-1
+ text('sub',e.status+'  ·  '+(e.equation?'Formula':e.label)+(e.owner?'  ·  '+e.owner:''))
+ text('title',e.title)
+ text('scope',e.scope)
+ const rule=id==='r71'||e.names.includes('BJ2026.divergenceDomainPoisson')
+ $('qual').hidden=!rule
+ text('qual',rule?'In divergenceDomainPoisson, the hypothesis hv uses the product of the Poisson σ-field and the mark σ-field. Lean leaves that choice implicit in the printed type. See PoissonSpace.lean, lines 25–26 and 109–113.':'')
+ text('pdflink','Notes · p. '+(e.page-1))
+ $('pdflink').href=pdf(e.page)
+ text('journal', e.journal ? 'Journal p. '+e.journal : 'Notes numbering')
+ text('table','Appendix C · p. '+(e.table-1))
+ $('table').href=pdf(e.table)
+ text('tex','LaTeX · line '+e.line)
+ $('tex').href='BJ2026.tex#L'+e.line
+ text('caption',e.names.length===1?'Lean declaration':e.names.length+' Lean declarations')
+ $('proofs').replaceChildren(...e.names.map((n,i)=>declaration(n,e,i===0)))
+ document.querySelector('article').scrollTop=0
+ const img=$('picture')
+ img.alt='Printed page '+(e.page-1)+' of the notes, at '+e.label
+ $('indicator').style.top=D.locations[e.id]+'%'
+ if(img.dataset.page!==String(e.page)){
+    img.dataset.page=String(e.page)
+    img.onload=position
+    img.src='data:image/png;base64,'+D.pages[String(e.page)]
+ }
+ position()
+}
+function filter(){
+ const query=clean($('search').value).split(' ').filter(Boolean)
+ const group=$('kind').value
+ subset=D.items.filter(e=>{
+   const ok=group==='all'||(group==='eq'? e.equation : !e.equation &&
+    (group==='results'?/^(Theorem|Lemma|Corollary|Proposition)/.test(e.label):
+     group==='remarks'?e.label.startsWith('Remark'):
+     group==='examples'?e.label.startsWith('Example'):e.status==='Defined'))
+   return ok&&query.every(word=>words.get(e.id).includes(word))
+ })
+ $('pick').replaceChildren(...subset.map(e=>new Option(e.equation?e.label+'  '+e.scope.slice(0,65)+(e.scope.length>65?'…':''):e.label+'  ·  '+e.title,e.id)))
+ const none=subset.length===0
+ $('nohits').hidden=!none
+ document.querySelector('main').hidden=none
+ $('pick').disabled=none
+ if(none){text('tally','0 of 0');$('prev').disabled=$('next').disabled=true;return}
+ show(subset.some(e=>e.id===selected)? selected : subset[0].id)
+}
+function reset(){ $('kind').value='all';$('search').value='';filter() }
+$('search').addEventListener('input',filter)
+$('kind').addEventListener('change',filter)
+$('pick').onchange=()=>show($('pick').value)
+$('prev').onclick=()=>show(subset[$('pick').selectedIndex-1].id)
+$('next').onclick=()=>show(subset[$('pick').selectedIndex+1].id)
+$('clear').onclick=reset
+$('close').onclick=()=>$('sourcePanel').close()
+$('zoom').onclick=()=>{
+ const active=$('page').classList.toggle('zoom')
+ text('zoom',active?'Fit width':'Enlarge')
+ $('zoom').setAttribute('aria-pressed',active)
+ position()
+}
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(index.has(id)){selected=id;reset()}})
+window.addEventListener('resize',()=>{if(subset.length)position()})
+filter()
+</script>
+</body>
+</html>

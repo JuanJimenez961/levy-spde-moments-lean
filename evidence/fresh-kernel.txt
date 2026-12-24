@@ -1,0 +1,5 @@
+lake env leanchecker --fresh --verbose BJ2026
+
+replaying BJ2026 with --fresh
+
+Exit status 0

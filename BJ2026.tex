@@ -1,0 +1,4102 @@
+% !TeX program = pdflatex
+% Moment estimates for solutions of SPDEs with Levy colored noise.
+% Stamp edition, 23 December 2026. Compile with pdfLaTeX three times.
+% The cover illustration is calculated below. No graphics files are required.
+% Journal numbers are given explicitly so that the concordance is stable.
+\documentclass[a4paper,12pt,oneside]{article}
+% The figure is drawn in TeX. There are no external graphics to convert.
+\providecommand\DoNotLoadEpstopdf{}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{newtxtext}
+\usepackage[scaled=.93]{inconsolata}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxmath}
+\usepackage{mathrsfs}
+% Use the scalable outlines also at the custom title and heading sizes.
+\DeclareFontFamily{U}{rsfs}{\skewchar\font127 }
+\DeclareFontShape{U}{rsfs}{m}{n}{<-6.5>rsfs5<6.5-8>rsfs7<8->rsfs10}{}
+\usepackage[final,protrusion=true,expansion=true]{microtype}
+\usepackage[left=25mm,right=23mm,top=24mm,bottom=23.5mm,
+            headheight=14pt,headsep=14pt,footskip=28pt,
+            marginparwidth=17mm,marginparsep=3mm]{geometry}
+\usepackage{array,booktabs,tabularx,longtable,enumitem,needspace}
+\usepackage{fancyhdr,titlesec}
+\usepackage{tikz}
+\usetikzlibrary{calc,arrows.meta}
+\usepackage{qrcode}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true,linktoc=all,
+            pdfdisplaydoctitle=true,pdfstartview=FitH]{hyperref}
+\usepackage{bookmark}
+\bookmarksetup{open,openlevel=1}
+\hypersetup{
+ pdftitle={Moment estimates for solutions of SPDEs with L\'evy colored noise},
+ pdfsubject={Lean 4 formalization for DOI 10.1007/s40072-026-00412-4. Stamp edition, 23 December 2026},
+ pdfauthor={Prepared under the guidance of Juan Jim\'enez},
+ pdfkeywords={Poisson integral, L\'evy colored noise, stochastic heat equation, stochastic wave equation, Anderson model, Lyapunov exponent}}
+\urlstyle{same}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt plus .35pt}
+\setlength{\emergencystretch}{1.1em}
+\linespread{1.04}
+\raggedbottom
+\clubpenalty=9000 \widowpenalty=9000 \displaywidowpenalty=9000
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=1.95em,
+  itemsep=2pt,parsep=0pt,topsep=4pt}
+\allowdisplaybreaks[1]
+\AtBeginDocument{%
+ \setlength{\abovedisplayskip}{6pt plus 1.5pt minus 1.5pt}
+ \setlength{\belowdisplayskip}{6pt plus 1.5pt minus 1.5pt}
+ \setlength{\abovedisplayshortskip}{3pt plus 1pt}
+ \setlength{\belowdisplayshortskip}{4pt plus 1pt}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\runningtitle}{}
+\newcommand{\running}[1]{\gdef\runningtitle{#1}}
+\fancyhead[L]{\small\strut\runningtitle}
+\fancyhead[R]{\small\scshape L\'evy colored noise}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\fontsize{20}{23}\selectfont\bfseries}
+  {\thesection}{.65em}{}
+\titlespacing*{\section}{0pt}{0pt}{11pt}
+\titleformat{\subsection}{\fontsize{15}{18}\selectfont\bfseries}
+  {\thesubsection}{.7em}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 2pt minus 2pt}{6pt}
+\newcommand{\chapterpage}[2]{%
+  \clearpage\section{#1}\label{sec:#2}\running{\thesection\quad #1}}
+\newcommand{\subpage}[2]{%
+  \clearpage\subsection{#1}\label{sec:#2}\running{\thesubsection\quad #1}}
+\newcommand{\contpage}[1]{\clearpage\running{\thesection\quad #1}}
+\newcommand{\topic}[1]{\par\addvspace{7pt plus 1pt minus 1pt}%
+  \noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\displaytitle}[1]{\par\addvspace{8pt}\noindent
+  {\large\bfseries #1}\par\nobreak\smallskip\noindent\ignorespaces}
+\newcommand{\BJdoi}{https://doi.org/10.1007/s40072-026-00412-4}
+% Each entry relates a printed statement to its page in the journal.
+% Arguments: stable key, kind, journal number, starting page, short title.
+\makeatletter
+% A mark and the corresponding row share a single status.
+\newcommand{\LeanMark}[2]{%
+  \expandafter\gdef\csname lean@status@#1\endcsname{#2}\ignorespaces}
+\newcommand{\LeanStatus}[1]{\csname lean@status@#1\endcsname}
+\newcommand{\LeanJournalMark}[2]{%
+ \llap{\smash{\normalfont\scriptsize
+   \begin{tabular}[t]{@{}r@{}}
+    \hyperlink{lean.#1}{\footnotesize\itshape p.\,#2}\\[-1.1pt]
+    \hyperlink{lean.#1}{Lean}\\[-1.75pt]
+    \hyperlink{lean.#1}{\LeanStatus{#1}}%
+   \end{tabular}}\hspace{3.4mm}}}
+\newcommand{\LeanMarkDisplay}[2]{%
+ \ifmeasuring@\else
+  \LeanMark{eq.#1}{#2}%
+  \tikz[remember picture,overlay]{%
+    \coordinate (edge) at ([xshift=25mm]current page.west);
+    \node[anchor=east,inner sep=0pt,xshift=-3.4mm] at (edge |- 0,0.25em)
+      {\normalfont\scriptsize\begin{tabular}{@{}r@{}}
+        \hyperlink{lean.eq.#1}{Lean}\\[-1.75pt]
+        \hyperlink{lean.eq.#1}{\LeanStatus{eq.#1}}\end{tabular}};}%
+ \fi}
+\newcommand{\entry}[5]{%
+  \par\addvspace{8pt plus 2pt minus 1pt}\Needspace{3.3\baselineskip}%
+  \phantomsection\def\@currentlabel{#3}\def\@currentlabelname{#2 #3}%
+  \hypertarget{bj.#1}{}%
+  \expandafter\gdef\csname bjkind@#1\endcsname{#2~#3}%
+  \ifnum\value{subsection}>0\relax
+    \bookmark[level=3,dest=bj.#1]{#2 #3. #5}%
+  \else
+    \bookmark[level=2,dest=bj.#1]{#2 #3. #5}%
+  \fi
+  \label{bj:#1}\noindent
+  \LeanJournalMark{#1}{#4}%
+  \textbf{#2 #3}\if\relax\detokenize{#5}\relax\else\space\textit{(#5)}\fi.%
+  \nobreak\enspace\ignorespaces}
+\makeatother
+\newcommand{\result}[2]{\hyperref[bj:#1]{#2~\ref*{bj:#1}}}
+\newcommand{\thm}[1]{\result{#1}{Theorem}}
+\newcommand{\lem}[1]{\result{#1}{Lemma}}
+\newcommand{\cor}[1]{\result{#1}{Corollary}}
+\newcommand{\prop}[1]{\result{#1}{Proposition}}
+\newcommand{\ex}[1]{\result{#1}{Example}}
+\newcommand{\defn}[1]{\result{#1}{Definition}}
+\newcommand{\asm}[1]{\result{#1}{Assumption}}
+\newcommand{\hyp}[1]{\result{#1}{Hypothesis}}
+\newcommand{\rem}[1]{\result{#1}{Remark}}
+\newcommand{\goto}[2]{\hyperref[#1]{#2, p.\,\pageref*{#1}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\src}[2]{\nobreak\hspace{.2em}{\small(\code{#1.lean}, #2)}}
+\newcommand{\liurl}{https://github.com/JuanJimenez961/levy-integration-lean}
+\newcommand{\lirev}{4273fef6637568a8d661c60d1fea1f27ef5ed4de}
+\newcommand{\liver}{c5bb211fa5742e239eef8abebff72242c91ed643}
+\newcommand{\leanref}[2]{\href{https://lean-lang.org/doc/reference/4.36.0/#1/}{\emph{#2}}}
+\newcommand{\evid}[1]{\hyperref[sec:checks]{#1}}
+\newcommand{\proofpage}[2]{%
+ \clearpage\phantomsection\label{sec:#1}\running{C\quad Lean 4 formalization}%
+ \pdfbookmark[3]{#2}{app.#1}%
+ \noindent{\fontsize{17}{20}\selectfont\bfseries#2\par}\medskip}
+\newcommand{\sourcestart}[1][5.3pt]{%
+  \begingroup\def\tablegap{#1}\setlength{\tabcolsep}{0pt}\setlength{\parskip}{0pt}%
+  \fontsize{10.7}{12.9}\selectfont\renewcommand{\arraystretch}{1.08}%
+  \noindent\begin{tabular}{@{}L{.192\linewidth}L{.122\linewidth}L{.686\linewidth}@{}}
+  \toprule
+  \textbf{Result} &\textbf{Status} &\textbf{Scope of the formal proof}\\
+  \midrule}
+\newcommand{\sourceend}{\bottomrule\end{tabular}\par\endgroup}
+\newcommand{\LeanRow}[2]{%
+ \leavevmode\hypertarget{lean.#1}{\hyperlink{bj.#1}{\csname bjkind@#1\endcsname}}&
+ \LeanStatus{#1} & #2\par\nobreak\ignorespaces}
+\newcommand{\LeanDisplayRow}[3]{%
+ \leavevmode\hypertarget{lean.eq.#1}{#2}&\LeanStatus{eq.#1}& #3\par\nobreak\ignorespaces}
+\newcommand{\sourceref}[3]{%
+ {\fontsize{9.45}{11.6}\selectfont\noindent
+ \code{#1}\hfill\code{#2.lean}, #3\par}\ignorespaces}
+\newcommand{\loc}[4]{\sourceref{#2}{#3}{#4}}
+\newcommand{\also}[4]{\sourceref{#2}{#3}{#4}}
+\newcommand{\displayloc}[4]{\sourceref{#2}{#3}{#4}}
+\newcommand{\finishrow}{\\[\tablegap]}
+\newcommand{\support}[2]{\par\addvspace{8pt}\Needspace{3\baselineskip}%
+  \phantomsection\label{aux:#1}\noindent\textbf{#2.}\enspace\ignorespaces}
+\newcommand{\aux}[2]{\hyperref[aux:#1]{#2}}
+\renewcommand{\proofname}{Proof}
+\renewcommand{\qedsymbol}{\ensuremath{\square}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Rd}{\mathbb R^d}
+\newcommand{\Rz}{\mathbb R_0}
+\newcommand{\Rp}{\mathbb R_+}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\fH}{\mathfrak H}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\Nt}{\widehat N}
+\newcommand{\FT}{\mathscr F}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dom}{\operatorname{Dom}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\law}{\mathrel{\stackrel{\mathrm{law}}=}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\snorm}[2]{\lVert #1\rVert_{L^{#2}(\Rd)}}
+\newcommand{\gbar}{\overline\gamma}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\dcon}{\mathbin{\star}}
+\newcommand{\dint}{\displaystyle\int}
+\newcommand{\half}{\tfrac12}
+\newcommand{\qdiff}{\mathbin{\setminus}}
+\newcommand{\ur}{\underline r}
+\newcommand{\hr}{\widehat r}
+\newcommand{\ddotprod}{\mathbin{\cdot}}
+\newcommand{\zero}{\mathbf 0}
+\newcommand{\Lipb}{\Lip(b)}
+\newcommand{\Lips}{\Lip(\sigma)}
+\newcommand{\simeqC}{\asymp}
+\newcommand{\HS}{H^1(\Rd)}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\bbZ}{\mathbb Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\rd}{(2\pi)^{-d}}
+\newcommand{\zetaB}{\boldsymbol\zeta}
+\newcommand{\xiB}{\boldsymbol\xi}
+\newcommand{\tB}{\boldsymbol t}
+\newcommand{\xB}{\boldsymbol x}
+\newcommand{\yB}{\boldsymbol y}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\betaH}{\beta_{\mathrm H}}
+\newcommand{\betaW}{\beta_{\mathrm W}}
+\newcommand{\eqdist}{\mathrel{\overset{\mathrm{law}}{=}}}
+\newcommand{\andd}{\qquad\text{and}\qquad}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% Cover plate. On [0,1]^2 plot the sum of the signed heat kernels
+% z_i exp(-|x-y_i|^2/(2s^2)), s = .082. The unit of height is H_{2,s^2}(0).
+% For each mesh square paint the faces from back to front. Only black ink
+% and the white of the page are used. The same data generate the lower plane.
+\ExplSyntaxOn
+\int_const:Nn \c_bj_mesh_int {52}
+\seq_new:N \g_bj_atoms_seq
+\seq_gset_from_clist:Nn \g_bj_atoms_seq
+  {{.145}{.24}{.66},{.145}{.66}{-.53},{.36}{.47}{1.05},
+   {.405}{.82}{.53},{.58}{.165}{-.46},{.675}{.65}{-.79},
+   {.765}{.295}{.74},{.845}{.815}{.86},{.86}{.485}{-.40}}
+\int_new:N \l_bj_atom_int
+\cs_new_protected:Npn \bj_gauss:nnn #1#2#3
+  {
+    \int_incr:N \l_bj_atom_int
+    \int_step_inline:nnn {0}{\c_bj_mesh_int}
+      {
+        \cs_set:cpx {bjx_\int_use:N\l_bj_atom_int _##1}
+          {\fp_eval:n{(#3)*exp(-.5*((##1/\c_bj_mesh_int-#1)/.082)^2)}}
+        \cs_set:cpx {bjy_\int_use:N\l_bj_atom_int _##1}
+          {\fp_eval:n{exp(-.5*((##1/\c_bj_mesh_int-#2)/.082)^2)}}
+      }
+  }
+\cs_new:Npn \bj_value:nnn #1#2#3
+  { +(\use:c{bjx_#3_#1})*(\use:c{bjy_#3_#2}) }
+\cs_new_protected:Npn \bj_vertex:nn #1#2
+  {
+    \tl_clear:N \l_tmpa_tl
+    \int_step_inline:nn {\l_bj_atom_int}
+      {\tl_put_right:Nx \l_tmpa_tl {\bj_value:nnn{#1}{#2}{##1}}}
+    \cs_set:cpx {bjv_#1_#2}
+      {
+        \exp_not:N\pgfqpoint
+          {\fp_eval:n{round(12+(288*#1+164*#2)/\c_bj_mesh_int,3)}pt}
+          {\fp_eval:n{round(287+(-78*#1+101*#2)/\c_bj_mesh_int+91*(0\l_tmpa_tl),3)}pt}
+      }
+  }
+\cs_new:Npn \bj_pt:nn #1#2
+  { \use:c {bjv_\int_eval:n{#1}_\int_eval:n{#2}} }
+\cs_new_protected:Npn \bj_cell:nn #1#2
+  {
+    \pgfpathmoveto{\bj_pt:nn{#1}{#2}}
+    \pgfpathlineto{\bj_pt:nn{#1+1}{#2}}
+    \pgfpathlineto{\bj_pt:nn{#1+1}{#2+1}}
+    \pgfpathlineto{\bj_pt:nn{#1}{#2+1}}
+    \pgfpathclose
+    \pgfusepath{fill,stroke}
+  }
+\cs_new_protected:Npn \bj_mark:nnn #1#2#3
+  {
+    \pgfmathsetmacro{\bju}{12+288*#1+164*#2}
+    \pgfmathsetmacro{\bjv}{102-78*#1+101*#2}
+    \pgfmathsetmacro{\bjr}{1.45+3.0*abs(#3)}
+    \draw[densely~dashed,line~width=.3pt] (\bju,\bjv)--++(0,185);
+    \draw[white,fill=white,line~width=2.9pt] (\bju,\bjv) circle[radius=\bjr pt];
+    \fp_compare:nNnTF {#3}>{0}
+      {\fill (\bju,\bjv) circle[radius=\bjr pt];}
+      {\draw[fill=white,line~width=1.0pt] (\bju,\bjv) circle[radius=\bjr pt];}
+  }
+\cs_new_protected:Npn \BJmarks
+  {\seq_map_inline:Nn \g_bj_atoms_seq {\bj_mark:nnn ##1}}
+\cs_new_protected:Npn \BJmesh
+  {
+    \group_begin:
+    \int_zero:N \l_bj_atom_int
+    \seq_map_inline:Nn \g_bj_atoms_seq {\bj_gauss:nnn ##1}
+    \int_step_inline:nnn {0}{\c_bj_mesh_int}
+      {\int_step_inline:nnn {0}{\c_bj_mesh_int}{\bj_vertex:nn{##1}{####1}}}
+    \pgfsetfillcolor{white}\pgfsetstrokecolor{black}
+    \pgfsetlinewidth{.23pt}\pgfsetroundjoin
+    \int_step_inline:nnn {0}{\c_bj_mesh_int-1}
+      {\int_step_inline:nnnn {\c_bj_mesh_int-1}{-1}{0}{\bj_cell:nn{##1}{####1}}}
+    \pgfsetlinewidth{.58pt}
+    \pgfpathmoveto{\bj_pt:nn{0}{0}}
+    \int_step_inline:nn{\c_bj_mesh_int}{\pgfpathlineto{\bj_pt:nn{##1}{0}}}
+    \int_step_inline:nn{\c_bj_mesh_int}
+      {\pgfpathlineto{\bj_pt:nn{\c_bj_mesh_int}{##1}}}
+    \pgfusepath{stroke}
+    \group_end:
+  }
+\ExplSyntaxOff
+
+\newcommand{\BJplate}{%
+  \begin{tikzpicture}[x=1pt,y=1pt,inner sep=0pt,outer sep=0pt,line cap=round]
+    \path[use as bounding box] (0,0) rectangle (478,425);
+    \foreach \i in {1,...,11}{
+      \draw[line width=.14pt] ({12+288*\i/12},{102-78*\i/12})--++(164,101);
+      \draw[line width=.14pt] ({12+164*\i/12},{102+101*\i/12})--++(288,-78);
+    }
+    \draw[line width=.48pt] (12,102)--++(288,-78)--++(164,101)--++(-288,78)--cycle;
+    \draw[-{Stealth[length=4pt]},line width=.55pt] (300,24)--++(19,-5.15)
+       node[below right=2pt] {$x_1$};
+    \draw[-{Stealth[length=4pt]},line width=.55pt] (464,125)--++(11.5,7.1)
+       node[above=4pt] {$x_2$};
+    \BJmarks
+    \begin{scope}\BJmesh\end{scope}
+    \node[anchor=west,font=\small\scshape] at (12,400) {Spatial convolution};
+    \node[anchor=west,font=\large] at (12,381) {$\kappa * \sum_i z_i \delta_{y_i}$};
+    \node[anchor=west,font=\small\scshape] at (12,44) {Signed atoms};
+    \fill[black] (15,25) circle[radius=3.35pt];
+    \node[anchor=west] at (25,25) {$z_i>0$};
+    \draw[line width=.9pt,fill=white] (76,25) circle[radius=3.35pt];
+    \node[anchor=west] at (86,25) {$z_i<0$};
+  \end{tikzpicture}}
+
+\begin{document}
+\pagenumbering{Alph}
+\thispagestyle{empty}
+\pdfbookmark[1]{Cover}{cover}
+\begin{tikzpicture}[remember picture,overlay]
+  \coordinate (NW) at (current page.north west);
+  \node[anchor=north west,inner sep=0pt] at ([xshift=20mm,yshift=-18.7mm]NW)
+    {\fontsize{14.1}{17}\selectfont Lean 4 formalization for
+      \href{\BJdoi}{DOI 10.1007/s40072-026-00412-4}};
+  \begin{scope}[shift={([xshift=172mm,yshift=-21.4mm]NW)}]
+    \draw[rounded corners=1.2pt,line width=.62pt] (-18mm,-6.8mm) rectangle (18mm,6.8mm);
+    \draw[rounded corners=.9pt,line width=.22pt] (-17.1mm,-5.9mm) rectangle (17.1mm,5.9mm);
+    \node[inner sep=0pt,font=\fontsize{10.2}{12}\selectfont\bfseries] at (0,2.05mm)
+      {\textls[56]{STAMP EDITION}};
+    \node[inner sep=0pt,font=\fontsize{9.6}{11}\selectfont] at (0,-2.04mm)
+      {23 December 2026};
+  \end{scope}
+  \node[anchor=north west,inner sep=0pt,align=left] at ([xshift=20mm,yshift=-37.5mm]NW)
+    {\fontsize{31.8}{37.7}\selectfont\bfseries
+     \begin{tabular}{@{}l@{}}Moment estimates for solutions\\
+       of SPDEs with L\'evy colored noise\end{tabular}};
+  \node[anchor=north west,inner sep=0pt,align=left] at ([xshift=20mm,yshift=-68.5mm]NW)
+    {\fontsize{13.4}{17.1}\selectfont
+      \begin{tabular}{@{}l@{}}This document was generated by AI under the guidance of\\
+      Juan Jim\'enez, who also verified its contents.\end{tabular}};
+  \node[anchor=north,inner sep=0pt] at ([xshift=105mm,yshift=-90mm]NW)
+    {\BJplate};
+  \node[anchor=west,inner sep=0pt,align=left] at ([xshift=20mm,yshift=-267mm]NW)
+    {\textbf{L\'evy colored noise}\\[8pt]
+    $\displaystyle X_t(\varphi)=L_t(\varphi *\kappa)$};
+  \node[anchor=east,inner sep=0pt,align=right,font=\small] at ([xshift=155mm,yshift=-267mm]NW)
+    {R.\,M. Balan and J.\,J. Jim\'enez\\[3pt]
+     \textit{Stoch PDE: Anal Comp}\\[3pt]
+     \textbf{14} (2026), 1910--1969};
+  \node[anchor=east,inner sep=0pt] at ([xshift=190mm,yshift=-267mm]NW)
+    {\href{\BJdoi}{\qrcode[nolink,height=24mm,level=M]{https://doi.org/10.1007/s40072-026-00412-4}}};
+\end{tikzpicture}
+\null\clearpage
+\pagenumbering{arabic}
+
+
+% Disclosure
+\phantomsection\label{sec:disclosure}
+\section*{Disclosure}
+\pdfbookmark[1]{Disclosure}{disclosure}
+\running{Disclosure}
+\begingroup
+\setlength{\parskip}{3pt}
+These notes are based on the article by Raluca M. Balan and Juan J.
+Jim\'enez~\cite{BJ}, \emph{Moment estimates for solutions of SPDEs with
+L\'evy colored noise}, \href{\BJdoi}{doi:10.1007/s40072-026-00412-4}.
+The results retain the numbering of the article. Appendix~\ref{sec:audit}
+summarizes the main changes.
+
+\topic{Use of artificial intelligence}
+Under the guidance of Juan Jim\'enez, artificial intelligence (AI) tools
+were used to prepare the text, check the mathematical arguments, write
+the Lean proofs and compare their statements with the notes. Juan
+Jim\'enez also verified the contents of this document.
+
+\displaytitle{Lean 4 kernel verification and blind review}
+\noindent\textit{Project record for the stamp edition, 23 December 2026.}
+
+\topic{Formal correctness}
+The kernel is the part of Lean that checks whether a proof establishes
+its stated conclusion from its hypotheses. The project was built with
+Lean 4.36.0. The checks covered the 31 numbered results and the axioms
+used by the local declarations. Appendix~\ref{sec:formal} gives the
+sources, the counts and the commands. The correspondence with the
+article requires a separate mathematical comparison.
+
+\topic{How the review was conducted}
+Five reviews used the same AI model in separate sessions. Each had a
+different subject. One examined the proof checks. The other four covered
+stochastic integration, the spatial kernels and linear equations, the
+nonlinear equations and intermittency, and the Poisson expansion and
+Anderson models. Each reviewer received the mathematical text and
+references to the Lean sources. The four mathematical reviewers also
+had the article. The instructions excluded earlier audit conclusions,
+the author's discussions and the other reports.
+
+\topic{What was compared}
+The reviewers looked for counterexamples and compared assumptions, definitions and conclusions.
+The comparison allowed different proofs. We checked the revised statements against the Lean proofs.
+The file \code{REVIEW.md} records the scope of each review.
+\topic{Conclusion}
+The evidence supports full formalization of all 31 numbered results under the hypotheses stated in these notes.
+\topic{Limits of the review}
+The same model can repeat the same error in separate sessions. The
+selection of material and questions can also influence the conclusions.
+Complete independence from the author's choices cannot be guaranteed.
+This record describes the project's own checks. It carries no external
+certification.
+
+\vfill
+\noindent\small
+\textit{Earlier library audit.}
+The \href{\liurl/blob/\lirev/README.md\#lean-4-kernel-verification-and-blind-multi-persona-adversarial-review}{project statement of 20 December 2026}
+for \href{\liurl/tree/\liver}{\code{LevyIntegration} v1.0.0}
+reports checks of 1,253 declarations and five separate reviews.
+Those counts concern the integration library alone.
+The versions used here are listed on page~\pageref{sec:checks}.
+\par\endgroup
+\clearpage
+
+% Introduction
+\phantomsection\label{sec:intro}
+\section*{Introduction and main results}
+\begingroup
+\renewcommand{\theequation}{\Alph{equation}}
+\renewcommand{\theHequation}{intro.\arabic{equation}}
+\pdfbookmark[1]{Introduction and main results}{intro}
+\running{Introduction and main results}
+We study the moments of solutions to the heat and wave equations driven by L\'evy colored
+noise. For the linear equation and the Anderson models the covariance of
+the noise determines the second moment. For higher moments we also have
+to consider the contribution of a single jump.
+
+Let $L$ be a centered L\'evy white noise with L\'evy measure $\nu$. We suppose
+that $0<m_2<\infty$, where $m_p=\int_{\Rz}|z|^p\nu(\dd z)$ and
+$\Rz=\R\setminus\{0\}$. For a spatial test function $\varphi$, we let
+\begin{equation}\LeanMarkDisplay{introcolor}{Defined}\label{e:introcolor}
+ X_t(\varphi)=L_t(\varphi*\kappa),\qquad
+ \mu(\dd\xi)=\rd|\wh\kappa(\xi)|^2\dd\xi .
+\end{equation}
+Here $\kappa$ is a nonnegative symmetric kernel as in Section~\ref{sec:color}.
+We denote by $G_t$ the fundamental solution and write
+\begin{equation}\LeanMarkDisplay{introm}{Defined}\label{e:introm}
+ \cM_p(T)=\int_0^T\int_{\Rd}|(G_s*\kappa)(y)|^p\dd y\dd s .
+\end{equation}
+
+\topic{The linear equation}
+Let $v$ be the solution with additive noise and zero initial data. Then
+$\E|v(t,x)|^2=m_2\cM_2(t)$. If $0<\cM_2(t)<\infty$, then, for $2\le p<\infty$,
+\begin{equation}\LeanMarkDisplay{introcrit}{Covered}\label{e:introcrit}
+ \E|v(t,x)|^p<\infty
+ \quad\Longleftrightarrow\quad m_p<\infty\quad\text{and}\quad\cM_p(t)<\infty .
+\end{equation}
+For instance, if $G$ is the heat kernel and $\kappa$ is the Riesz kernel of
+order $\alpha/2$, with $\max(0,d-2)<\alpha<d$, the estimate in
+\ex{ex10} applies for $2\le p<(2d+4)/(2d-\alpha)$.
+
+\topic{The nonlinear equation}
+Suppose that $b$ and $\sigma$ are globally Lipschitz. With constant initial
+data we consider
+\begin{equation}\LeanMarkDisplay{introspde}{Defined}\label{e:introspde}
+  \cL u(t,x)=\sigma(u(t,x))\dot X(t,x)+b(u(t,x)).
+\end{equation}
+For the heat equation in any dimension and the wave equation in dimensions
+$1,2,3$, Dalang's condition
+\begin{equation}\LeanMarkDisplay{D}{Defined}\label{e:D}
+   \int_{\Rd}\frac{\mu(\dd\xi)}{1+|\xi|^2}<\infty
+\end{equation}
+gives existence and uniqueness in the class \eqref{e:class}.
+If $m_p<\infty$ and \eqref{e:introm} is finite for every
+$T>0$, then $\sup_{t\le T,x\in\Rd}\E|u(t,x)|^p<\infty$ for every $T>0$.
+We use this implication only as a sufficient condition.
+
+\topic{Growth of the moments}
+Under the hypotheses of \thm{r56} we obtain an exponential upper
+bound. A sufficient condition for weak intermittency is given in
+\cor{r62}. For the Anderson models in \eqref{e:am}, the second moment
+agrees with that of the Gaussian equation with covariance
+$m_2\lambda^2 f$, where $f=\kappa*\kappa$.
+For example, take $\kappa=R_{d,\alpha/2}$, so that $f=R_{d,\alpha}$.
+Let $a=d-\alpha\in(0,2)$, $\eta\ne0$ and $\lambda>0$. With $\rho$ given by \eqref{e:rho}, we have
+\begin{equation}\LeanMarkDisplay{introlyap}{Covered}\label{e:introlyap}
+ \lim_{t\to\infty}\frac1t\log\E|u(t,x)|^2
+ =\begin{cases}
+ (m_2\lambda^2\rho)^{2/(2-a)} & \text{for the heat equation},\\[2pt]
+ (2^{1-a}m_2\lambda^2\rho)^{1/(3-a)} & \text{for the wave equation},\ d\le2 .
+ \end{cases}
+\end{equation}
+Here $0<\alpha<\min(d,2)$ as in \cor{r710}. For the homogeneous kernels in
+\cor{r78}, the wave result concerns the upper limit.
+
+\vfill
+\noindent\small
+\textit{Reading the notes.} We follow the published article of Balan and
+Jim\'enez~\cite{BJ}. The results retain their journal numbers. Each
+page number in the margin refers to the journal. The Lean mark below it
+links to the corresponding row in Appendix~\ref{sec:formal}. The equations
+have their own numbering.
+\par\medskip
+\noindent\goto{sec:guide}{Contents}\hfill
+\goto{sec:audit}{Main corrections}\hfill
+\goto{sec:formal}{Lean 4 formalization}\hfill
+\goto{sec:refs}{References}\par\normalsize
+
+\clearpage
+\endgroup
+\phantomsection\label{sec:guide}
+\section*{Contents}
+\pdfbookmark[1]{Contents}{guide}
+\running{Contents}
+\newcommand{\guide}[3]{%
+ \noindent\hyperref[sec:#1]{\makebox[2.4em][l]{\bfseries #2}%
+ \textbf{#3}\hfill\pageref*{sec:#1}}\par\nobreak}
+\newcommand{\subguide}[2]{\noindent\hspace*{2.4em}%
+  \hyperref[sec:#1]{#2\hfill\pageref*{sec:#1}}\par}
+\begingroup\setlength{\parskip}{1.6pt}
+\guide{disclosure}{}{Disclosure}
+\guide{intro}{}{Introduction and main results}
+\guide{equation}{1}{The equation and the initial data}
+\guide{noise}{2}{L\'evy white noise and L\'evy colored noise}
+\subguide{white}{The stochastic integral and its moments}
+\subguide{color}{The spatial kernel and the covariance}
+\subguide{kernels}{Examples of spatial kernels}
+\guide{integral}{3}{Integration with respect to the colored noise}
+\subguide{weighted}{The martingale measure with integrand $Z$}
+\subguide{estimates}{Estimates for the $p$th moment}
+\guide{linear}{4}{The linear equation}
+\subguide{comparison}{Estimates for the convolution}
+\subguide{heat}{The heat equation}
+\subguide{wave}{The wave equation}
+\guide{nonlinear}{5}{The nonlinear equation}
+\subguide{picard}{Existence, uniqueness and stationarity}
+\subguide{moments}{Higher moments}
+\subguide{growth}{Exponential bounds}
+\guide{intermittency}{6}{Weak intermittency}
+\guide{anderson}{7}{The parabolic and hyperbolic Anderson models}
+\subguide{chaos}{The Poisson chaos expansion}
+\subguide{second}{The second moment}
+\subguide{exponents}{The second-order Lyapunov exponent}
+\guide{aux}{A}{Two auxiliary lemmas}
+\guide{audit}{B}{Main corrections}
+\guide{formal}{C}{Lean 4 formalization}
+\subguide{coverage}{Coverage by result}
+\subguide{setting}{Formal setting and checks}
+\guide{refs}{}{References}
+\endgroup
+\bigskip
+\topic{Scope}
+We keep the estimates and the ranges of $p$ studied in~\cite{BJ}.
+Appendix~\ref{sec:audit} summarizes the main corrections.
+Appendix~\ref{sec:formal} explains how to read and check the Lean proofs.
+The question in \ex{ex14} for $d=2$ and $p>2$ remains open here.
+
+\topic{The cover}
+The lower plane shows a finite signed measure $\sum_i z_i\delta_{y_i}$.
+Convolution with a two-dimensional heat kernel gives the surface
+$\sum_i z_i\kappa(x-y_i)$, drawn in units of $\kappa(0)$. This illustrates
+the spatial operation in \eqref{e:introcolor}. The compensated integral
+also includes centering.
+
+
+% 1
+\chapterpage{The equation and the initial data}{equation}
+Let $d\ge1$, $\Rp=[0,\infty)$ and $x\in\Rd$. We consider \eqref{e:introspde}
+for $t>0$. We suppose that the solution of the homogeneous equation with the
+same initial data is the constant $\eta\in\R$. In the two cases of interest,
+\begin{equation}\LeanMarkDisplay{operators}{Defined}\label{e:operators}
+\begin{aligned}
+ \cL&=\partial_t-\tfrac12\Delta,
+       & u(0,x)&=\eta,\\
+ \cL&=\partial_t^2-\Delta,
+       & u(0,x)&=\eta,\qquad \partial_tu(0,x)=0 .
+\end{aligned}
+\end{equation}
+In the second line, the initial velocity is understood through the free wave.
+We do not assume that a sample path has a derivative at zero.
+
+\topic{The coefficients}
+For $a=b,\sigma$ we suppose that $\Lip(a)<\infty$, where
+\[
+ \Lip(a)=\sup_{r\ne r'}\frac{|a(r)-a(r')|}{|r-r'|}.
+\]
+In particular, $|a(r)|\le |a(0)|+\Lip(a)|r|$ for every $r\in\R$.
+
+\topic{The fundamental solution}
+For the nonlinear equation, $G_r$ is a nonnegative finite measure for $r>0$.
+We write $G_r(x-\dd y)$ for its image under $w\mapsto x-w$. In particular,
+$\int a(y)G_r(x-\dd y)=\int a(x-w)G_r(\dd w)$. For fixed $(t,x)$, let $S^{t,x}_s=G_{t-s}(x-\dd y)$ if $0<s<t$ and
+let $S^{t,x}_s=0$ otherwise. For a predictable field $Z$ we use
+\begin{equation}\LeanMarkDisplay{convs}{Defined}\label{e:convs}
+ \begin{aligned}
+  (G\dcon Z)(t,x)&=\int_0^t\int_{\Rd}\Phi_Z^{t,x}(s,w)L(\dd s,\dd w),\\
+  (G*Z)(t,x)&=\int_0^t\int_{\Rd} Z(s,x-w)\,G_{t-s}(\dd w)\dd s .
+ \end{aligned}
+\end{equation}
+In the first line $\Phi_Z^{t,x}$ is the spatial integral in \eqref{e:liftG}.
+We require absolute convergence a.e. in $(s,w,\omega)$ and a predictable,
+square-integrable integrand. Under the hypotheses of \thm{r32} with
+$S=S^{t,x}$, we have $(G\dcon Z)(t,x)=(S^{t,x}\cdot X^Z)_t$.
+The definition in \eqref{e:convs} also applies when comparing two
+solutions without assuming joint stationarity.
+
+\LeanMark{def1}{Defined}
+\entry{def1}{Definition}{1}{1916}{Mild solution}
+A real predictable random field $u$ is a mild solution of \eqref{e:introspde}
+with initial value $\eta$ if both integrals below exist and, for every fixed
+$(t,x)\in\Rp\times\Rd$,
+\begin{equation}\label{e:mild}
+ u(t,x)=\eta+(G\dcon\sigma(u))(t,x)+(G*b(u))(t,x)
+ \qquad\PP\text{-a.s.}
+\end{equation}
+We prove uniqueness up to modification in the class
+\begin{equation}\LeanMarkDisplay{class}{Defined}\label{e:class}
+   \sup_{0\le t\le T}\sup_{x\in\Rd}\E|u(t,x)|^2<\infty
+   \qquad\text{for every } T>0 .
+\end{equation}
+Thus, for any two solutions in this class driven by the same noise,
+$\PP(u(t,x)=v(t,x))=1$ for each $(t,x)$.
+
+\topic{The upper Lyapunov exponent}
+For a spatially stationary field $u$, we let
+\begin{equation}\LeanMarkDisplay{lyap}{Defined}\label{e:lyap}
+ \gbar(p)=\limsup_{t\to\infty}\frac1t\log\E|u(t,x)|^p,
+ \qquad \log 0=-\infty .
+\end{equation}
+The right-hand side is independent of $x$. We say that $u$ is
+\emph{weakly intermittent} if $\gbar(2)>0$ and $\gbar(p)<\infty$
+for every $p\ge2$.
+
+\topic{Notation}
+We write $\norm{Y}_p=(\E|Y|^p)^{1/p}$ for a random variable and
+$\snorm{a}{p}$ for a spatial norm. Unless stated otherwise, $2\le p<\infty$.
+The constants denoted by $C$ may depend on $p,d$, the kernel parameters
+and the indicated moments of $\nu$. Dependence on a time horizon is denoted
+by $C_T$.
+
+
+% 2
+% The main text uses more space around the displays than the synopsis.
+\linespread{1.065}\selectfont
+\setlength{\abovedisplayskip}{9pt plus 1.5pt minus 1.5pt}
+\setlength{\belowdisplayskip}{9pt plus 1.5pt minus 1.5pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{6pt plus 1pt}
+\chapterpage{L\'evy white noise and L\'evy colored noise}{noise}
+Let $N$ be a Poisson random measure on
+$\cZ=(0,\infty)\times\Rd\times\Rz$ with intensity
+\[
+  \mf(\dd s,\dd y,\dd z)=\dd s\dd y\,\nu(\dd z),
+  \qquad \int_{\Rz}(1\wedge |z|^2)\,\nu(\dd z)<\infty .
+\]
+We write $\Nt=N-\mf$ on sets of finite intensity. We take $\cF_a$ to be the completion of the
+$\sigma$-field generated by the counts up to time $a$. We assume the
+filtration is right-continuous. The restriction of $N$ to
+$(a,\infty)\times\Rd\times\Rz$ is independent of $\cF_a$. We use $\mf$ for the intensity and $\mu$ for the spectral measure
+in \eqref{e:introcolor}.
+
+\topic{Centering}
+For a bounded Borel set $A\subset\Rp\times\Rd$, a pure jump L\'evy white
+noise with drift $b_0$ has the form
+\[
+ \Lambda(A)=b_0|A|+
+ \int_{A\times\{0<|z|\le1\}}z\,\Nt(\dd s,\dd y,\dd z)
+ +\int_{A\times\{|z|>1\}}z\,N(\dd s,\dd y,\dd z).
+\]
+The first integral exists in $L^2(\Omega)$ and the second is a finite
+sum almost surely. For $|A|>0$ and $p>0$, $\E|\Lambda(A)|^p<\infty$ if
+and only if $\int_{|z|>1}|z|^p\nu(\dd z)<\infty$. Indeed, the compensated
+small jumps have exponential moments of both signs, since
+$\e^{cz}-1-cz=O_c(z^2)$ near zero. For the large jumps, condition on the
+number of atoms. The event of exactly one atom gives necessity when
+the intensity is positive. Sufficiency follows from the finite moments of
+a Poisson variable and the inequality
+$|\sum_{j=1}^n x_j|^p\le n^{(p-1)\vee0}\sum_{j=1}^n|x_j|^p$ for $n\ge1$.
+
+Throughout the notes we suppose that
+\begin{equation}\LeanMarkDisplay{mr}{Defined}\label{e:mr}
+ m_r=\int_{\Rz}|z|^r\nu(\dd z)\quad(r>0),\qquad 0<m_2<\infty .
+\end{equation}
+Thus $\int_{|z|>1}|z|\nu(\dd z)<\infty$. Taking
+$b_0=-\int_{|z|>1}z\,\nu(\dd z)$, we obtain
+\begin{equation}\LeanMarkDisplay{white}{Covered}\label{e:white}
+ L(A)=\int_{A\times\Rz}z\,\Nt(\dd s,\dd y,\dd z),\qquad
+ \E L(A)=0,\qquad \E[L(A)L(B)]=m_2|A\cap B| .
+\end{equation}
+If $m_2=0$, then $\nu=0$ and $L=0$. This case carries no information
+about the integrability of a deterministic integrand.
+
+\topic{Independent increments}
+The random variables $L(A_j)$ are independent for disjoint $A_j$.
+If their union $A$ is bounded, then $\sum_j L(A_j)=L(A)$ in $L^2$
+and almost surely for this sequence. Indeed, the partial sums form an
+$L^2$-bounded martingale and the variance of the remainder tends to zero
+by \eqref{e:white}. For $u\in\R$,
+\begin{equation}\LeanMarkDisplay{cf}{Covered}\label{e:cf}
+ \E\e^{\ii u L(A)}
+   =\exp\left\{|A|\int_{\Rz}(\e^{\ii uz}-1-\ii uz)\,\nu(\dd z)\right\}.
+\end{equation}
+This follows first on restricting the integral to $|z|>\varepsilon$,
+then by $L^2$ convergence and $|\e^{\ii v}-1-\ii v|\le v^2/2$.
+In particular, $L(A)$ is infinitely divisible.
+
+\contpage{Two examples of white noise}
+{\noindent\Large\bfseries Two examples of white noise\par}
+\LeanMark{ex1}{Covered}
+\entry{ex1}{Example}{1}{1918}{Gamma white noise}
+Let $\gamma$ be an independently scattered Gamma random measure with
+shape $\alpha|A|$ and rate $\beta$ on $A$, where $\alpha,\beta>0$.
+We set $\gamma(A)=0$ when $|A|=0$. For $u\in\R$,
+\[
+ \E\e^{\ii u\gamma(A)}
+ =(1-\ii u/\beta)^{-\alpha|A|}
+ =\exp\left\{\alpha|A|\int_0^\infty
+      (\e^{\ii uz}-1)\e^{-\beta z}\frac{\dd z}{z}\right\}.
+\]
+The last identity follows by differentiation in $u$ and evaluation at
+$u=0$. The centered measure $L(A)=\gamma(A)-\alpha|A|/\beta$ has the
+form \eqref{e:white}, with
+\begin{equation}\label{e:gamma}
+ \nu(\dd z)=\alpha\ind_{\{z>0\}}\e^{-\beta z}\frac{\dd z}{z},
+ \qquad m_p=\alpha\,\Gamma(p)\beta^{-p}\quad(p>0).
+\end{equation}
+
+\LeanMark{ex2}{Covered}
+\entry{ex2}{Example}{2}{1918}{Variance Gamma white noise}
+Let $\theta\in\R$, $\sigma_0>0$ and $v>0$. We use $v$ for the variance
+rate of the Gamma clock. Set
+\[
+  c_\pm=\tfrac12\big(\sqrt{\theta^2+2\sigma_0^2/v}\ \pm\theta\big)>0 .
+\]
+Let $\gamma_+$ and $\gamma_-$ be independent Gamma white noises with
+shape per unit volume $1/v$ and rates $1/(v c_+)$ and $1/(v c_-)$,
+respectively. Their mean rates are $c_\pm$ and their variance rates are
+$v c_\pm^2$. For $U(A)=\gamma_+(A)-\gamma_-(A)$, independence gives
+\begin{align}
+ \E\e^{\ii u U(A)}
+ &=\big[(1-\ii u v c_+)(1+\ii u v c_-)\big]^{-|A|/v}\notag\\
+ &=\big(1-\ii u\theta v+\tfrac12u^2\sigma_0^2 v\big)^{-|A|/v}.
+ \label{e:vg}
+\end{align}
+Since $c_+-c_-=\theta$ and $2v c_+c_-=\sigma_0^2$, we have
+\begin{equation}\label{e:vgvar}
+ \E U(A)=\theta|A|,\qquad
+ \Var U(A)=v(c_+^2+c_-^2)|A|=(\sigma_0^2+v\theta^2)|A|.
+\end{equation}
+The centered noise $L(A)=U(A)-\theta|A|$ has L\'evy measure
+\[
+ \nu(\dd z)=\left(\ind_{\{z>0\}}\e^{-z/(v c_+)}
+              +\ind_{\{z<0\}}\e^{-|z|/(v c_-)}\right)\frac{\dd z}{v|z|}.
+\]
+Both half-lines enter the characteristic exponent. By \eqref{e:gamma}
+all positive moments of $L(A)$ are finite.
+
+\topic{Subordination}
+Let $B_s=\theta s+\sigma_0 W_s$, where $W$ is a standard Brownian motion
+independent of a Gamma white noise $\gamma$ of mean rate $1$ and variance
+rate $v$. Conditioning on $\gamma(A)$ gives \eqref{e:vg} for $B_{\gamma(A)}$.
+This is an identity in law for each $A$. For disjoint sets $A,D$ of
+positive volume, use the same Brownian motion for both sets. Then
+\[
+ \Cov(B_{\gamma(A)},B_{\gamma(D)})
+    =\sigma_0^2\,\E[\gamma(A)\wedge\gamma(D)]>0,
+\]
+whereas $\Cov(U(A),U(D))=0$. Thus the two families have different
+finite-dimensional distributions.
+
+\subpage{The stochastic integral and its moments}{white}
+Let $\cP$ denote the predictable $\sigma$-field on $\Omega\times\Rp$.
+Predictability of a field with spatial variable $y$ refers to
+$\cP\otimes\cB(\Rd)$. For integrands depending on $z$ as well we use
+the additional factor $\cB(\Rz)$. See \lem{ra2}.
+
+\topic{Elementary integrands}
+Let $H(s,y)=Y\ind_{(a,b]}(s)\ind_D(y)$, where $0\le a<b$, $D$ is a
+bounded Borel set and $Y$ is bounded and $\cF_a$-measurable. Put
+$L_t(D)=L((0,t]\times D)$. We define
+\[
+  (H\cdot L)_t=Y\big(L_{t\wedge b}(D)-L_{t\wedge a}(D)\big).
+\]
+By independence of future increments and \eqref{e:white}, this definition
+extends by linearity and completion to all predictable $H$ such that
+$\E\int_0^T\int_{\Rd}|H(s,y)|^2\dd y\dd s<\infty$. For $t\le T$,
+\begin{align}
+ \LeanMarkDisplay{ito}{Covered} (H\cdot L)_t
+ &=\int_0^t\int_{\Rd}H(s,y)L(\dd s,\dd y)
+   =\int_{(0,t]\times\Rd\times\Rz} H(s,y)z\,\Nt(\dd s,\dd y,\dd z),
+   \label{e:ito}\\
+ \E|(H\cdot L)_t|^2
+ &=m_2\E\int_0^t\int_{\Rd}|H(s,y)|^2\dd y\dd s .\label{e:isom}
+\end{align}
+Indeed, both sides of \eqref{e:ito} agree on elementary integrands
+and have the same isometry. We use the c\`adl\`ag version of this martingale.
+For a deterministic $\varphi\in L^2(\Rd)$, $L_t(\varphi)=(\varphi\cdot L)_t$
+is also a L\'evy process. For complex deterministic space-time functions,
+the extension is complex linear and
+$\E[L(\varphi)\overline{L(\psi)}]=m_2\int\varphi\overline\psi$.
+
+\LeanMark{r21}{Covered}
+\entry{r21}{Proposition}{2.1}{1922}{Rosenthal's inequality}
+Let $H$ be as above and $m_p<\infty$. For $D_t=(0,t]\times\Rd$,
+\begin{equation}\label{e:ros}
+ \E|(H\cdot L)_t|^p
+ \le \cC_p\left\{\E\left(\int_{D_t}|H|^2\right)^{p/2}
+                   +\E\int_{D_t}|H|^p\right\},
+ \quad
+ \cC_p=2^{p-1}B_p^p\max(m_2^{p/2},m_p).
+\end{equation}
+Here $D_t$ carries Lebesgue measure. We fix a finite $B_p>0$ depending
+only on $p$ for which \eqref{e:ros} holds. The right-hand side may be infinite.
+
+\begin{proof}
+One possible choice is a constant in the following inequality for a
+square-integrable c\`adl\`ag martingale $M$ starting at zero
+\cite[Proposition 2.1]{BJ},
+\[
+ \Big\|\sup_{s\le t}|M_s|\Big\|_p
+ \le B_p\left(\norm{\langle M\rangle_t^{1/2}}_p+
+                  \Big\|\sup_{s\le t}|\Delta M_s|\Big\|_p\right).
+\]
+For $M=H\cdot L$, the predictable bracket equals $m_2\int_{D_t}|H|^2$.
+There are almost surely no simultaneous atoms, by diffuseness in time
+and a countable exhaustion by sets of finite intensity. Thus the $p$th
+power of the largest jump is bounded by the sum of the $p$th powers
+of the jumps. Its expectation is at most $m_p\E\int_{D_t}|H|^p$ by
+the compensation formula for nonnegative predictable integrands.
+Apply $(a+b)^p\le2^{p-1}(a^p+b^p)$.
+One can first stop and truncate the integral and then use \eqref{e:isom}
+and Fatou's lemma. See also \cite{MR}.
+\end{proof}
+
+\contpage{Deterministic integrands}
+{\noindent\Large\bfseries Deterministic integrands\par\medskip}
+\noindent
+For a real deterministic $\Phi\in L^2(D_T)$, put $F(s,y,z)=z\Phi(s,y)$
+and $I=L(\Phi)=(\Phi\cdot L)_T$. By \eqref{e:ito},
+\begin{equation}\LeanMarkDisplay{cfphi}{Covered}\label{e:cfphi}
+ \E\e^{\ii uI}
+  =\exp\left\{\int_{D_T\times\Rz}(\e^{\ii uF}-1-\ii uF)\dd\mf\right\}.
+\end{equation}
+To pass from simple functions to $\Phi$, use \eqref{e:isom} on the left.
+On the right the difference of the two integrands is bounded by
+$u^2(|F|+|F'|)|F-F'|$ for two arguments $F,F'$. This is integrable
+by Cauchy--Schwarz.
+
+\LeanMark{r22}{Covered}
+\entry{r22}{Theorem}{2.2}{1922}{Large jumps of the integral}
+Let $g:\R\to[0,\infty)$ be a finite Borel, locally integrable function.
+Suppose that for some $a>0$,
+$g(x+y)\le a g(x)g(y)$ for all $x,y\in\R$. Then
+\begin{equation}\label{e:submult}
+ \E g(I)<\infty\quad\Longrightarrow\quad
+ \int_{\{|F|>1\}}g(F)\dd\mf<\infty .
+\end{equation}
+
+\begin{proof}
+Let $A=\{|F|>1\}$. Since $\int F^2\dd\mf=m_2\norm{\Phi}_{L^2(D_T)}^2$,
+both $\mf(A)$ and $\int_A|F|\dd\mf$ are finite. Write
+\[
+ I=V+Y,\qquad
+ V=\int_{A^c}F\dd\Nt-\int_A F\dd\mf,\qquad Y=\int_A F\dd N ,
+\]
+where complements are taken in $D_T\times\Rz$. The variables $V$ and $Y$
+are independent. The assertion is immediate if $\mf(A)=0$. Otherwise,
+by Tonelli's theorem there is $v\in\R$ with $\E g(v+Y)<\infty$.
+On the event $N(A)=1$ the single atom has conditional law
+$\mf|_A/\mf(A)$. Hence
+\[
+ \e^{-\mf(A)}\int_A g(v+F)\dd\mf
+   =\E[g(v+Y)\ind_{\{N(A)=1\}}]<\infty .
+\]
+Now use $g(F)\le a g(-v)g(v+F)$. This also explains why the truncation
+is on $|z\Phi(s,y)|$.
+\end{proof}
+
+\LeanMark{r23}{Covered}
+\entry{r23}{Corollary}{2.3}{1924}{The moment criterion}
+For $p\ge2$,
+\begin{equation}\label{e:criterion}
+ \E|I|^p<\infty
+ \quad\Longleftrightarrow\quad
+ \int_{D_T\times\Rz}|z\Phi(s,y)|^p\dd\mf<\infty .
+\end{equation}
+If $\Phi\ne0$ in $L^2(D_T)$ and $\nu\ne0$, the last condition is equivalent
+to $m_p<\infty$ and $\Phi\in L^p(D_T)$. If $\Phi=0$ a.e.
+or $\nu=0$, then $I=0$ almost surely.
+
+\begin{proof}
+Take $g(x)=(1+x^2)^{p/2}$ in \thm{r22}. It satisfies the hypothesis with
+$a=2^{p/2}$, and $g(I)$ is integrable when $\E|I|^p<\infty$. On $A^c$,
+$|F|^p\le |F|^2$. This proves necessity. In the nonzero case, Tonelli's
+theorem factors the integral in \eqref{e:criterion} into two strictly
+positive factors, $m_p$ and $\int_{D_T}|\Phi|^p$. If both are finite,
+apply \prop{r21}. The zero cases follow from \eqref{e:isom}.
+\end{proof}
+
+
+\subpage{The spatial kernel and the covariance}{color}
+Let $\cS=\cS(\Rd)$ be the Schwartz space and $\cS'$ its dual. We use
+$\widetilde\varphi(x)=\varphi(-x)$ and the Fourier convention
+\begin{equation}\LeanMarkDisplay{ft}{Covered}\label{e:ft}
+ \wh\varphi(\xi)=\int_{\Rd}\e^{-\ii\xi\cdot x}\varphi(x)\dd x,
+ \qquad
+ \FT^{-1}\varphi(x)=\rd\wh\varphi(-x).
+\end{equation}
+Distribution pairings are bilinear. Thus
+$\pair{\wh S}{\varphi}=\pair{S}{\wh\varphi}$.
+In an $L^2$ inner product we conjugate the second factor.
+
+\LeanMark{def2}{Defined}
+\entry{def2}{Definition}{2}{1926}{Tempered function}
+A measurable function $k$ is tempered if, for some $\ell>0$,
+\[
+ \int_{\Rd}(1+|x|^2)^{-\ell}|k(x)|\dd x<\infty .
+\]
+Such a function is locally integrable and defines a tempered distribution.
+Values on a Lebesgue null set do not affect this distribution.
+
+\LeanMark{a1}{Defined}
+\entry{a1}{Assumption}{A1}{1926}{Fourier transforms}
+Let $\kappa$ be a real tempered function. Suppose that
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item $\wh\kappa=h$ in $\cS'$, where $h$ is a tempered function,
+ \item $|h|^2$ is tempered,
+ \item $\wh f=|h|^2$ in $\cS'$ for a nonnegative tempered function $f$.
+\end{enumerate}
+Since $\kappa$ is real, $h(-\xi)=\overline{h(\xi)}$ a.e. In particular
+$\mu(\dd\xi)=\rd|h(\xi)|^2\dd\xi$ is symmetric. We have
+\begin{equation}\LeanMarkDisplay{pairing}{Covered}\label{e:pairing}
+ \pair{\kappa}{\varphi}=\rd\int_{\Rd}h(\xi)\wh\varphi(-\xi)\dd\xi,
+ \qquad
+ \pair{f}{\varphi}=\int_{\Rd}\wh\varphi(\xi)\mu(\dd\xi).
+\end{equation}
+
+\LeanMark{r24}{Covered}
+\entry{r24}{Lemma}{2.4}{1927}{Convolution with a test function}
+Let $\varphi\in\cS$. Under \asm{a1}(a),
+$\wh{\varphi*\kappa}=\wh\varphi\,h$ in $\cS'$. If (b) also holds,
+then $\varphi*\kappa\in L^2(\Rd)$ and the identity holds in $L^2(\Rd)$.
+\begin{proof}
+Apply \eqref{e:pairing} to $y\mapsto\varphi(x-y)$. This gives
+\begin{equation}\LeanMarkDisplay{inverse}{Covered}\label{e:inverse}
+ (\varphi*\kappa)(x)=\rd\int_{\Rd}
+       \e^{\ii\xi\cdot x}\wh\varphi(\xi)h(\xi)\dd\xi .
+\end{equation}
+The integrand is absolutely integrable by (a), and
+$\int|\wh\varphi|^2|h|^2<\infty$ by (b). The result follows by Fourier
+inversion and \lem{ra1}.
+\end{proof}
+
+\topic{The colored noise}
+Set $\wh L_t(\phi)=L_t(\FT^{-1}\phi)$ for $\phi\in L^2(\Rd)$.
+Then $X_t(\varphi)=L_t(\varphi*\kappa)=\wh L_t(\wh\varphi h)$.
+By \eqref{e:isom}, Plancherel's theorem and \eqref{e:pairing},
+\begin{align}
+ \LeanMarkDisplay{cov}{Covered} \E[X_t(\varphi)\overline{X_s(\psi)}]
+ &=m_2(t\wedge s)\int_{\Rd}\wh\varphi(\xi)\overline{\wh\psi(\xi)}
+           \mu(\dd\xi)\notag\\
+ &=m_2(t\wedge s)\int_{\Rd}\int_{\Rd}
+       \varphi(x)\overline{\psi(y)} f(x-y)\dd x\dd y .\label{e:cov}
+\end{align}
+In particular the norm of $X_t(\varphi)$ contains the factor $\sqrt t$.
+
+\contpage{Covariance and spatial integrals}
+{\noindent\Large\bfseries Covariance and spatial integrals\par}
+\LeanMark{rm1}{Covered}
+\entry{rm1}{Remark}{1}{1928}{Fractional spatial covariance}
+For measurable $h$, the spectral construction in~\cite{B15} requires
+$|h|^2$ to be tempered and $h$ to have Hermitian symmetry for real noise.
+In dimension one, $h(\xi)=c_H|\xi|^{1/2-H}$, $c_H>0$, $0<H<1$, gives the covariance
+of the increments of fractional Brownian motion, up to normalization.
+For $H>1/2$, $\kappa(x)=c'_H|x|^{H-3/2}$ and
+$f(x)=c''_H|x|^{2H-2}$ by \ex{ex4}. For $H<1/2$, the inverse transform
+of $h$ is a distribution of degree $H-3/2<-1$, so it cannot be a locally
+integrable function. At $H=1/2$ it is a multiple of $\delta_0$.
+
+\LeanMark{a2}{Defined}
+\entry{a2}{Assumption}{A2}{1928}{Spatial representatives}
+Take $h\ge0$ and nonnegative even Borel representatives of $\kappa$ and $f$.
+We assume that these representatives are finite and continuous off
+the origin. Their values at the origin may be finite. For products
+as in \ex{ex7} we impose this condition on each one-dimensional
+factor. For integration against a measure that can charge Lebesgue
+null sets we specify the representative of $f$ by
+\begin{equation}\label{e:autocorr}
+ f(r)=\int_{\Rd}\kappa(w)\kappa(w+r)\dd w\in[0,\infty].
+\end{equation}
+To verify that \eqref{e:autocorr} gives a representative, apply
+Tonelli's theorem to the spatial
+inner product of $\varphi*\kappa$ and $\psi*\kappa$ for nonnegative
+smooth functions of compact support. By \eqref{e:cov}, the two kernels
+have the same integrals against $\varphi(x)\psi(y)$. Both are locally
+integrable in $(x,y)$, as is seen by taking test functions at least one
+on a given compact set. These product tests determine the measures.
+Changing variables to $(x-y,y)$ proves equality a.e. in $r$.
+
+\topic{Energy identities}
+Let $k$ be $\kappa$ or $f$ and let $\mu_k(\dd\xi)=\rd\wh k(\xi)\dd\xi$.
+For nonnegative $\varphi\in L^1(\Rd)$,
+\begin{equation}\LeanMarkDisplay{energy}{Covered}\label{e:energy}
+ \cE_k^{\,0}(\varphi):=
+ \int_{\Rd}\int_{\Rd}\varphi(x)\varphi(y)k(x-y)\dd x\dd y
+   =\int_{\Rd}|\wh\varphi(\xi)|^2\mu_k(\dd\xi)
+\end{equation}
+with both sides allowed to be infinite. For signed or complex
+$\varphi,\psi\in L^1$ with finite energies of their absolute values, the
+corresponding identity holds with $\varphi(x)\overline{\psi(y)}$ and
+$\wh\varphi\,\overline{\wh\psi}$.
+
+\begin{proof}
+For bounded functions of bounded support, mollify and use dominated
+convergence in the spatial integrals, also for differences. The Fourier
+transforms are then Cauchy in $L^2(\mu_k)$ and converge pointwise by
+$L^1$ convergence. If the spatial energy is finite, the same argument
+applies to increasing bounded truncations on balls. Polarization gives
+the mixed identity, using Cauchy--Schwarz first on the truncations of
+the absolute values. Conversely, replace $k$ by $k*H_{d,\varepsilon}$,
+where $H$ is the heat kernel. The Fourier measure acquires the factor
+$\e^{-\varepsilon|\xi|^2/2}$ and is finite, so Fubini's theorem applies.
+Fatou's lemma at Lebesgue points of $k$ bounds the spatial energy by the
+spectral one. This proves the assertion also when an energy is infinite.
+\end{proof}
+
+\contpage{Indicators and space-time test functions}
+{\noindent\Large\bfseries Indicators and space-time test functions\par}
+\LeanMark{r25}{Covered}
+\entry{r25}{Lemma}{2.5}{1929}{Indicators}
+Under \asm{a1} and \asm{a2}, for every bounded Borel set $A\subset\Rd$,
+$\ind_A*\kappa\in L^2(\Rd)$ and
+$\wh{\ind_A*\kappa}=\wh{\ind_A}\,h$ in $L^2(\Rd)$.
+\begin{proof}
+By \eqref{e:autocorr} and Tonelli's theorem,
+\[
+ \snorm{\ind_A*\kappa}{2}^2=\int_A\int_A f(y-z)\dd y\dd z<\infty ,
+\]
+since $f$ is locally integrable. The Fourier identity holds in $\cS'$
+because $\ind_A$ has compact support. Apply \lem{ra1}, or mollify
+$\ind_A$ as in the proof of \eqref{e:energy}.
+\end{proof}
+
+From now on we assume \asm{a1} and \asm{a2}. We can therefore let
+$X_t(A)=L_t(\ind_A*\kappa)$. For bounded Borel sets $A,B$,
+\begin{equation}\LeanMarkDisplay{covset}{Covered}\label{e:covset}
+ \E[X_t(A)X_s(B)]=m_2(t\wedge s)\int_A\int_B f(x-y)\dd x\dd y .
+\end{equation}
+For fixed $A$, $X_t(A)$ is a square integrable martingale. The predictable
+covariation with $X_t(B)$ is the right-hand side of \eqref{e:covset}
+at $s=t$, by independence of future increments. Additivity in $L^2$
+follows from \eqref{e:covset} by dominated convergence. These facts give
+the martingale measure of~\cite{Walsh}, with dominating measure
+$m_2\,\dd t\, f(x-y)\dd x\dd y$.
+
+\LeanMark{r26}{Covered}
+\entry{r26}{Lemma}{2.6}{1930}{Space-time test functions}
+Under \asm{a1}, for $\varphi\in C_c^\infty(\Rp\times\Rd)$ the function
+$(s,y)\mapsto(\varphi(s,\cdot)*\kappa)(y)$ belongs to $L^2(\Rp\times\Rd)$.
+\begin{proof}
+The spatial transforms $\wh\varphi(s,\xi)$ decrease faster than any power
+of $|\xi|$, uniformly in $s$, by integration by parts and compact support.
+By \lem{r24} and Plancherel's theorem,
+\begin{equation}\LeanMarkDisplay{space}{Covered}\label{e:space}
+ \int_0^\infty\snorm{\varphi(s,\cdot)*\kappa}{2}^2\dd s
+   =\int_0^\infty\int_{\Rd}|\wh\varphi(s,\xi)|^2\mu(\dd\xi)\dd s<\infty .
+\end{equation}
+Only the spatial Fourier transform is needed.
+\end{proof}
+
+\topic{The deterministic integral}
+Let $\wh L(a)=L(\FT^{-1}a)$, with the inverse applied in space.
+By \eqref{e:space},
+\begin{equation}\LeanMarkDisplay{test}{Covered}\label{e:test}
+ X(\varphi)=L(\varphi*\kappa)=\wh L(\wh\varphi h),\qquad
+ \E|X(\varphi)|^2=m_2\int_0^T\int_{\Rd}
+                |\wh\varphi(s,\xi)|^2\mu(\dd\xi)\dd s
+\end{equation}
+for $\varphi$ supported in time in $[0,T]$. Take the completion of test
+functions for this seminorm after identifying functions of zero distance.
+In Fourier coordinates this is the Hermitian part of
+$L^2(m_2\,\dd s\,\mu)$ for real integrands. Indeed, smooth compactly
+supported functions are dense in frequency, and the inverse transforms
+can be approximated in $\cS$ by smooth spatial cutoffs. Tensor products
+with time tests are dense. Hence \eqref{e:test} extends to measurable
+Fourier representatives of finite norm, including those of spatial
+distributions. Write $\cP_{0,d}$ for this deterministic space and $\cP_{0,d}(\Rd)$
+for its spatial counterpart, the completion of $C_c^\infty(\Rd)$
+for $\norm{\wh\varphi}_{L^2(m_2\mu)}$. At fixed $t$, $X_t$ extends
+to the latter space with operator norm at most $\sqrt{t}$ by
+\eqref{e:cov}. In particular $\ind_A$ and any real spatial distribution
+whose transform is a function in $L^2(\mu)$ represent elements of this
+space. We have $X(\ind_{(0,t]}\varphi)=X_t(\varphi)$, including
+$X(\ind_{(0,t]\times A})=X_t(A)$.
+
+\subpage{Examples of spatial kernels}{kernels}
+In Examples~\ref{bj:ex3}--\ref{bj:ex6}, $\kappa$ has parameter $\alpha/2$ and the covariance
+kernel $f$ has parameter $\alpha$. The factor $\rd$ belongs to the
+density of $\mu$ in \eqref{e:introcolor}.
+
+\LeanMark{ex3}{Covered}
+\entry{ex3}{Example}{3}{1929}{Heat kernel}
+For $r>0$ let
+\begin{equation}\label{e:heatkernel}
+ H_{d,r}(x)=(2\pi r)^{-d/2}\exp(-|x|^2/(2r)).
+\end{equation}
+By the Gaussian integral, $\wh H_{d,r}(\xi)=\e^{-r|\xi|^2/2}$. For
+$\kappa=H_{d,\alpha/2}$, $\alpha>0$, one has
+$f=H_{d,\alpha}$ and $|h(\xi)|^2=\e^{-\alpha|\xi|^2/2}$.
+
+\LeanMark{ex4}{Covered}
+\entry{ex4}{Example}{4}{1929}{Riesz kernel}
+For $0<r<d$ set
+\begin{equation}\label{e:riesz}
+ R_{d,r}(x)=C_{d,r}|x|^{r-d},\qquad
+ C_{d,r}=\frac{\Gamma((d-r)/2)}{2^r\pi^{d/2}\Gamma(r/2)} .
+\end{equation}
+Here $\wh R_{d,r}(\xi)=|\xi|^{-r}$. For $\kappa=R_{d,\alpha/2}$
+and $0<\alpha<d$ we have $f=R_{d,\alpha}$ and $|h(\xi)|^2=|\xi|^{-\alpha}$.
+
+\LeanMark{ex5}{Covered}
+\entry{ex5}{Example}{5}{1929}{Bessel kernel}
+For $r>0$ set
+\begin{equation}\label{e:bessel}
+ B_{d,r}(x)=\frac{1}{\Gamma(r/2)}
+       \int_0^\infty w^{r/2-1}\e^{-w}H_{d,2w}(x)\dd w .
+\end{equation}
+Its integral is one and $\wh B_{d,r}(\xi)=(1+|\xi|^2)^{-r/2}$.
+For $\kappa=B_{d,\alpha/2}$, $\alpha>0$, we obtain
+$f=B_{d,\alpha}$ and $|h(\xi)|^2=(1+|\xi|^2)^{-\alpha/2}$.
+In particular $B_{d,r}(0)<\infty$ precisely when $r>d$.
+
+To verify both transforms, remove $\e^{-w}$ in \eqref{e:bessel} to
+obtain \eqref{e:riesz} by the substitution $v=|x|^2/(4w)$. After
+Fourier transformation the Gamma integral has rate $|\xi|^2$ or
+$1+|\xi|^2$, respectively. For the Riesz kernel the calculation is
+valid against Schwartz tests since $r<d$. Adding the two heat times and integrating their ratio by the beta
+integral gives, for $r,s>0$,
+\[
+ B_{d,r}*B_{d,s}=B_{d,r+s},\qquad
+ R_{d,r}*R_{d,s}=R_{d,r+s}\quad(r+s<d).
+\]
+
+\LeanMark{ex6}{Covered}
+\entry{ex6}{Example}{6}{1930}{Poisson kernel}
+For $r>0$,
+\[
+ P_{d,r}(x)=\frac{\Gamma((d+1)/2)}{\pi^{(d+1)/2}}\,
+             \frac{r}{(r^2+|x|^2)^{(d+1)/2}},\qquad
+ \wh P_{d,r}(\xi)=\e^{-r|\xi|}.
+\]
+This is the density of the isotropic Cauchy law of scale $r$.
+Writing the power as a Gamma integral and using the Gaussian transform
+gives the stated transform, hence $P_{d,r}*P_{d,s}=P_{d,r+s}$ for
+$r,s>0$. Thus $\kappa=P_{d,\alpha/2}$ gives
+$f=P_{d,\alpha}$ for every $\alpha>0$.
+
+\LeanMark{ex7}{Covered}
+\entry{ex7}{Example}{7}{1930}{Product kernels}
+If $\kappa(x)=\prod_{j=1}^d\kappa_j(x_j)$, with one-dimensional factors
+as in \asm{a1} and \asm{a2}, then $h(\xi)=\prod_j h_j(\xi_j)$ and
+$f(x)=\prod_j f_j(x_j)$ a.e. This follows by tensor products and Tonelli's
+theorem. A singularity of one factor may occur on the whole hyperplane
+$x_j=0$. At such points use \eqref{e:autocorr}.
+
+
+% 3
+\chapterpage{Integration with respect to the colored noise}{integral}
+Fix $T>0$. For $H=Y\ind_{(a,b]}\ind_D$ as in Section~\ref{sec:white},
+let $(H\cdot X)_t=Y(X_{t\wedge b}(D)-X_{t\wedge a}(D))$. By
+\eqref{e:covset} the map $H\mapsto(H\cdot X)_T$ is an isometry on
+finite sums of elementary fields for the seminorm
+\begin{equation}\LeanMarkDisplay{pzero}{Covered}\label{e:pzero}
+ \norm{H}_0^2=m_2\E\int_0^T\int_{\Rd}\int_{\Rd}
+     H(s,x)H(s,y)f(x-y)\dd x\dd y\dd s .
+\end{equation}
+Here and below the random integrands are real. Let $\cP_0$ be the
+completion after identifying fields of zero distance. Let $\cP_+$ consist
+of the predictable fields $H$ with $\norm H_+:=\norm{|H|}_0<\infty$,
+where the integral defining the square is nonnegative.
+
+\LeanMark{r31}{Covered}
+\entry{r31}{Lemma}{3.1}{1933}{Reduction to white noise}
+If $H\in\cP_+$, then $H\in\cP_0$ and
+$(s,w)\mapsto (H_s*\kappa)(w)$ has a predictable representative in
+$L^2(\Omega\times D_T)$. For each $t\le T$,
+\begin{equation}\label{e:transfer}
+  (H\cdot X)_t
+   =\int_0^t\int_{\Rd}(H_s*\kappa)(w)\,L(\dd s,\dd w).
+\end{equation}
+Here $H_s(y)=H(s,y)$.
+\begin{proof}
+By Tonelli's theorem and \eqref{e:autocorr},
+\[
+ m_2\,\E\int_{D_T}(|H_s|*\kappa)(w)^2\dd s\dd w=\norm H_+^2.
+\]
+Thus the convolution is absolutely convergent for almost every
+$(\omega,s,w)$. Define it to be zero where absolute convergence fails.
+Measurability follows by integration with respect to $y$. Fubini's
+theorem now gives
+\begin{equation}\LeanMarkDisplay{energyH}{Covered}\label{e:energyH}
+ m_2\,\E\int_{D_T}|(H_s*\kappa)(w)|^2\dd s\dd w
+     =\norm H_0^2\le \norm H_+^2 .
+\end{equation}
+
+First restrict $H$ to a ball and truncate its values. These truncations
+converge in $\norm\cdot_+$ by dominated convergence in \eqref{e:pzero}
+applied to the absolute error. On a fixed ball $B$, the inequality
+$2|uv|\le u^2+v^2$ and local integrability of $f$ bound the squared
+plus norm by $m_2\int_{B-B}f(r)\dd r$ times the squared
+$L^2(\Omega\times D_T)$ norm for fields supported on $B$.
+By \lem{ra2}, finite sums of predictable rectangles are dense in this
+last space on $B$. Hence the elementary fields approximate $H$ in
+$\norm\cdot_+$ and in $\norm\cdot_0$. For each elementary field
+\eqref{e:transfer} follows from \lem{r25} and the definition of $X_t(D)$.
+Equations \eqref{e:isom} and \eqref{e:energyH} allow us to pass to the limit.
+\end{proof}
+
+The same approximation, using smooth cutoffs for the spatial indicators,
+allows spatial Schwartz functions in the elementary fields. The random
+coefficients remain measurable with respect to the past.
+
+\contpage{Fourier representatives and products}
+{\noindent\Large\bfseries Fourier representatives and products\par}
+\LeanMark{rm2}{Covered}
+\entry{rm2}{Remark}{2}{1933}{Distribution-valued integrands}
+A predictable family of spatial tempered distributions $S_s$ represents
+an element of $\cP_0$ if $\wh S_s(\xi)$ is a function, jointly measurable
+for $\cP\otimes\cB(\Rd)$, and
+\begin{equation}\label{e:dist}
+ m_2\E\int_0^T\int_{\Rd}|\wh S_s(\xi)|^2\mu(\dd\xi)\dd s<\infty .
+\end{equation}
+Indeed, \eqref{e:test} extends by the same density argument to predictable
+coefficients. Thus the Fourier transform identifies $\cP_0$ with the
+Hermitian subspace of $L^2(\PP\otimes m_2\,\dd s\otimes\mu)$ on the
+predictable product $\sigma$-field. We identify functions that agree
+for this measure.
+
+Conversely, write $\mu(\dd\xi)=q(\xi)\dd\xi$. If
+$\ind_{\{q>0\}}/q$, extended by zero, is tempered, every element has
+such a distributional representative. In fact, set a representative $a$
+in Fourier coordinates equal to zero where $q=0$. For a.e. $(\omega,s)$
+choose the same $\ell$ as in \defn{def2} for the reciprocal. Then
+\[
+ \int_{\Rd}|a(\xi)|(1+|\xi|^2)^{-\ell/2}\dd\xi
+ \le \left(\int_{\Rd}|a|^2q\right)^{1/2}
+     \left(\int_{\{q>0\}}\frac{(1+|\xi|^2)^{-\ell}}{q(\xi)}\dd\xi\right)^{1/2}.
+\]
+Its inverse transform is tempered. Testing it by \eqref{e:pairing} gives
+predictable pairings. On the predictable set where the first factor is
+infinite use zero. This is the sense of the equality of spaces in
+\cite[Remark 2]{BJ}.
+
+\LeanMark{rm3}{Covered}
+\entry{rm3}{Remark}{3}{1933}{Multiplication by a random field}
+Suppose $Z$ is predictable and
+\begin{equation}\label{e:z2}
+   \sup_{0\le s\le T,\,y\in\Rd}\E|Z(s,y)|^2<\infty .
+\end{equation}
+If $H$ is \emph{deterministic} and belongs to $\cP_+$, then $HZ\in\cP_+$.
+Indeed, in the integral for $\norm{HZ}_+^2$, apply Cauchy--Schwarz to
+$\E|Z(s,x)Z(s,y)|$. The same conclusion holds for random $H\in\cP_+$
+if $Z$ is bounded by a deterministic constant.
+
+For two random fields the assertion with only \eqref{e:z2} can fail.
+For example, let $Y$ be $\cF_a$-measurable with $\E Y^2<\infty$ and
+$\E Y^4=\infty$. Take $H=Z=Y\ind_{(a,b]}\ind_D$ with
+$0<a<b\le T$ and $0<\int_D\int_D f(x-y)\dd x\dd y<\infty$.
+Then $H\in\cP_+$ and \eqref{e:z2} holds, but
+$\norm{HZ}_+^2=\infty$. Such a $Y$ exists even for a Poisson variable
+$K$ of positive finite mean observed by time $a$. For $p_n=\PP(K=n)$,
+take $Y=p_K^{-1/4}$. Then $\sum_n\sqrt{p_n}<\infty$ by the ratio test.
+
+\subpage{The martingale measure with integrand \texorpdfstring{$Z$}{Z}}{weighted}
+Let $Z$ satisfy \eqref{e:z2} and be predictable. For a bounded Borel set $D$,
+\[
+ X^Z_t(D)=\int_0^t\int_D Z(s,y)X(\dd s,\dd y).
+\]
+This is well defined by \rem{rm3}. By \eqref{e:transfer},
+\[
+ \langle X^Z(D),X^Z(D')\rangle_t
+ =m_2\int_0^t\int_D\int_{D'}Z(s,y)Z(s,y')f(y-y')\dd y\dd y'\dd s .
+\]
+Write
+$\norm H_{0,Z}=\norm{HZ}_0$ and $\norm H_{+,Z}=\norm{HZ}_+$.
+Let $\cP_{0,Z}$ be the completion of elementary fields in the first
+seminorm and $\cP_{+,Z}$ the predictable fields with finite second
+seminorm. Then
+\begin{equation}\LeanMarkDisplay{weighted}{Covered}\label{e:weighted}
+ \cP_{+,Z}\subset\cP_{0,Z},\qquad
+ (H\cdot X^Z)_t=((HZ)\cdot X)_t,\qquad
+ \E|(H\cdot X^Z)_T|^2=\norm H_{0,Z}^2 .
+\end{equation}
+For an element of the completion, $HZ$ denotes the image under the
+continuous extension of multiplication on elementary fields. For the
+inclusion, truncate $H$ as in \lem{r31}. On a ball approximate in
+$L^2(|Z|^2\dd\PP\dd s\dd y)$ by predictable rectangles and use
+$2|uv|\le u^2+v^2$ on the two factors of the product with $Z$.
+
+\LeanMark{hypa}{Defined}
+\entry{hypa}{Hypothesis}{A}{1934}{Spatial covariance}
+For every $0<s\le T$, $\E[Z(s,x)Z(s,y)]=g_s(x-y)$ for all $x,y\in\Rd$.
+We use the uncentered second moment.
+
+For fixed $s$, the function $g_s$ is positive definite and continuous.
+Indeed, for a ball $B$ of positive volume,
+\[
+ 2|B|\big(g_s(0)-g_s(h)\big)
+ =\int_B\E|Z(s,y+h)-Z(s,y)|^2\dd y\longrightarrow0
+\]
+by continuity of translations in local $L^2(\PP\otimes\dd y)$.
+Cauchy--Schwarz then gives continuity at each point. By Bochner's
+theorem, $g_s(r)=\int\e^{\ii r\cdot\xi}\,\tau_s(\dd\xi)$ for a finite
+symmetric measure $\tau_s$ of mass $g_s(0)$. These measures form a
+measurable kernel. Indeed, their integrals against Schwartz functions
+are measurable by inversion, and a monotone class argument gives the
+assertion for Borel sets.
+
+The spectral measure of $f g_s$ is $\mu_s^Z=\mu*\tau_s$. For a deterministic,
+jointly measurable family of real Schwartz functions $\varphi_s$ with
+$\varphi Z\in\cP_+$, we have
+\begin{equation}\LeanMarkDisplay{weightediso}{Covered}\label{e:weightediso}
+ \norm{\varphi}_{0,Z}^2
+ =m_2\int_0^T\int_{\Rd}|\wh\varphi_s(\xi)|^2\mu_s^Z(\dd\xi)\dd s .
+\end{equation}
+This follows by inserting the representation of $g_s$ in
+\eqref{e:pzero} and applying \eqref{e:cov} to the modulated test.
+The spatial integral is absolutely bounded using $|g_s|\le g_s(0)$.
+In particular, $\mu_s^Z$ is tempered. To see this, test it on translates
+of a fixed nonnegative smooth function of compact support that dominates
+the indicator of a unit cube. The corresponding spatial tests differ
+only by a phase, so the masses of unit cubes are uniformly bounded.
+
+\LeanMark{rm4}{Covered}
+\entry{rm4}{Remark}{4}{1934}{The integrand spaces}
+With the filtration, $f$ and $Z$ fixed, the factor $m_2>0$ only rescales
+the seminorms in \eqref{e:pzero} and \eqref{e:weighted}. The higher
+moments of $\nu$ do not enter the construction.
+
+\contpage{Integration of a deterministic measure}
+{\noindent\Large\bfseries Integration of a deterministic measure\par}
+\LeanMark{r32}{Covered}
+\entry{r32}{Theorem}{3.2}{1934}{Isometry and representation}
+Suppose that $Z$ is predictable and satisfies \eqref{e:z2} and
+\hyp{hypa}. Let $s\mapsto S_s$ be a deterministic measurable kernel
+of nonnegative rapidly decreasing distributions on $\Rd$. Such a
+distribution is a finite positive measure with moments of every order.
+Suppose that
+\begin{equation}\label{e:senergy}
+  \int_0^T k_2(s)\dd s<\infty,\qquad
+  k_2(s)=\int_{\Rd}|\wh S_s(\xi)|^2\mu(\dd\xi).
+\end{equation}
+Then $S_s*\kappa$ belongs to $L^2(D_T)$ as a function of $(s,w)$,
+and $S\in\cP_{0,Z}$. For $0\le t\le T$,
+\begin{align}
+  \E|(S\cdot X^Z)_t|^2
+    &=m_2\int_0^t\int_{\Rd}|\wh S_s(\xi)|^2\mu_s^Z(\dd\xi)\dd s \notag\\
+    &\le m_2\int_0^t \sup_{y\in\Rd}\E|Z(s,y)|^2\, k_2(s)\dd s .
+       \label{e:measure}
+\end{align}
+There is a predictable $\Phi\in L^2(\Omega\times D_T)$ such that
+$(S\cdot X^Z)_t=(\Phi\cdot L)_t$. For a spatial Schwartz density $S_s$,
+$\Phi(s,\cdot)=(S_s Z_s)*\kappa$ almost everywhere.
+
+\begin{proof}
+A positive distribution is a Radon measure. For a nonnegative
+smooth test $\psi$ of compact support and integral one,
+$S_s*\psi$ is Schwartz. Integrating it against $(1+|x|)^j$ and
+using Tonelli's theorem shows that $S_s$ has finite moments of
+every integer order $j\ge0$. The convolution $S_s*\kappa$ has
+transform $\wh S_s h$. This follows by testing against a Schwartz
+function and translating the test under the integral. All its Schwartz
+seminorms grow at most polynomially in the translation. By \lem{ra1},
+Plancherel's theorem and \eqref{e:autocorr}, for a.e. $s$,
+\begin{equation}\LeanMarkDisplay{measureenergy}{Covered}\label{e:measureenergy}
+  k_2(s)=\snorm{S_s*\kappa}{2}^2
+       =\int_{\Rd}\int_{\Rd} f(y-y') S_s(\dd y)S_s(\dd y').
+\end{equation}
+For the last identity we use Tonelli's theorem. For any $\zeta\in\Rd$,
+replace $S_s(\dd y)$ by $\e^{\ii\zeta\cdot y}S_s(\dd y)$ in the
+convolution. Its absolute value after convolution is bounded by
+$S_s*\kappa$. Applying Plancherel again and integrating in
+$\tau_s(\dd\zeta)$ yields
+\begin{equation}\LeanMarkDisplay{twisted}{Covered}\label{e:twisted}
+ \int_{\Rd}|\wh S_s|^2\dd\mu_s^Z
+  =\int_{\Rd}\int_{\Rd} f(y-y')g_s(y-y') S_s(\dd y)S_s(\dd y')
+  \le g_s(0)k_2(s).
+\end{equation}
+The sign of the frequency shift is immaterial by symmetry of $\tau_s$.
+
+Take $S_{s,n}=S_s*\psi_n$ with $\psi_n$ nonnegative, smooth, even,
+of integral one and supported in the ball of radius $1/n$.
+The functions $S_{s,n}$ are Schwartz in space. By \eqref{e:measureenergy}
+and $|\wh\psi_n|\le1$ they belong to $\cP_+$, and hence also to
+$\cP_{+,Z}$ by \rem{rm3}. In \eqref{e:weightediso} their Fourier
+transforms converge in the indicated norm to $\wh S_s$, by
+\eqref{e:twisted} and dominated convergence. This proves membership
+in the completion and \eqref{e:measure}, also after restriction to $(0,t]$.
+
+Let $\Phi_n=(S_{\cdot,n}Z)*\kappa$, where $*$ acts in space.
+By \eqref{e:energyH},
+\[
+  m_2\norm{\Phi_n-\Phi_j}_{L^2(\Omega\times D_T)}^2
+     =\norm{S_{\cdot,n}-S_{\cdot,j}}_{0,Z}^2 .
+\]
+The predictable $L^2$ limit $\Phi$ gives the asserted representation by
+\eqref{e:transfer} and \eqref{e:isom}. For Schwartz densities one can
+apply \lem{r31} directly to $SZ$.
+\end{proof}
+
+
+\contpage{The integrand against white noise}
+{\noindent\Large\bfseries The integrand against white noise\par\medskip}
+\noindent
+The wave kernel in dimension three is supported on a sphere. In this case
+we need to know which values of $Z$ enter the integral of \thm{r32}.
+We give the details of the approximation used in its proof.
+
+\support{represent}{Identification of the integrand}
+Under the assumptions of \thm{r32}, the limit in that proof has the
+representative
+\begin{equation}\LeanMarkDisplay{rep}{Covered}\label{e:rep}
+ \Phi(s,w)=\int_{\Rd}\kappa(w-y)Z(s,y)S_s(\dd y) .
+\end{equation}
+Here $Z$ is a predictable field defined at each $y$. By \eqref{e:z2},
+\eqref{e:measureenergy} and Minkowski's inequality, this integral is
+absolutely convergent almost everywhere and defines an element of
+$L^2(\Omega\times D_T)$. Set it equal to zero on the exceptional set.
+Predictability follows by integration against a deterministic measurable
+kernel, first for nonnegative simple functions and then by monotone
+convergence.
+
+Indeed, for $\Phi_n$ in the proof of \thm{r32} we have
+\[
+ \Phi_n(s,w)
+ =\int_{\Rd}\psi_n(v)\int_{\Rd}
+       \kappa(w-v-y)Z(s,y+v)S_s(\dd y)\dd v .
+\]
+Replace $Z(s,y+v)$ by $Z(s,y)$ in this formula. The resulting function
+is $\psi_n*\Phi$, which tends to $\Phi$ in $L^2(\Omega\times D_T)$
+by continuity of spatial translations. For fixed $s$, the $L^2(\Omega)$
+norm of the difference $Z(s,y+v)-Z(s,y)$ is
+$\sqrt{2(g_s(0)-g_s(v))}$, independently of $y$. By Minkowski's
+inequality, the $L^2(\Omega\times\Rd)$ norm of the error of this
+replacement is at most
+\[
+ \sqrt{k_2(s)}
+     \int_{\Rd}\psi_n(v)\sqrt{2(g_s(0)-g_s(v))}\dd v .
+\]
+This converges to zero for a.e. $s$. Its square is dominated by
+$4g_s(0)k_2(s)$, which is integrable by \eqref{e:z2} and
+\eqref{e:senergy}. This proves \eqref{e:rep}.
+
+\topic{The stochastic convolution}
+With $S^{t,x}$ as in Section~\ref{sec:equation}, take $y=x-r$ in
+\eqref{e:rep}. For $0<s<t$, we obtain
+\begin{equation}\LeanMarkDisplay{liftG}{Covered}\label{e:liftG}
+ \begin{aligned}
+   \Phi^{t,x}_Z(s,w)
+     &=\int_{\Rd}\kappa(w-x+r) Z(s,x-r)G_{t-s}(\dd r),\\
+   (G\dcon Z)(t,x)&=\int_0^t\int_{\Rd}\Phi^{t,x}_Z(s,w)L(\dd s,\dd w).
+ \end{aligned}
+\end{equation}
+In general we use \eqref{e:liftG} directly, with the integrability
+conditions in Section~\ref{sec:equation}. A modification of $Z$ leaves
+the integral unchanged in $L^2(\Omega)$ at each fixed $(t,x)$, by
+Fubini's theorem. Agreement for Lebesgue-a.e. spatial point need not
+suffice. In dimension three the wave measure integrates the values of
+$Z$ on a sphere of Lebesgue measure zero.
+
+\subpage{Estimates for the \texorpdfstring{$p$}{p}th moment}{estimates}
+In addition to the hypotheses of \thm{r32}, let $m_p<\infty$ and suppose
+that
+\begin{equation}\LeanMarkDisplay{zp}{Defined}\label{e:zp}
+ \sup_{s\le T}M_p(s)<\infty,\qquad
+ M_p(s)=\sup_{y\in\Rd}\norm{Z(s,y)}_p,\qquad
+ \int_0^T k_p(s)\dd s<\infty ,
+\end{equation}
+where $k_p(s)=\snorm{S_s*\kappa}{p}^p$. For $p=2$ this agrees a.e.
+with \eqref{e:senergy}. We use Lebesgue completion in $s$. Indeed,
+$\{s:M_p(s)>c\}$ is the projection of the Borel set
+$\{(s,y):\E|Z(s,y)|^p>c^p\}$ for $c\ge0$ and hence is Lebesgue measurable.
+We may also use a measurable upper bound for $M_p$ in the proofs below.
+
+\LeanMark{r33}{Covered}
+\entry{r33}{Theorem}{3.3}{1936}{The estimate on a finite interval}
+Put $a_t=\int_0^t k_2(s)\dd s$. For $0\le t\le T$,
+\begin{equation}\label{e:finite}
+ \E|(S\cdot X^Z)_t|^p
+ \le\cC_p\max\{1,a_t^{p/2-1}\}
+       \int_0^t M_p(s)^p\big(k_2(s)+k_p(s)\big)\dd s .
+\end{equation}
+For $p=2$ take the maximum to be one, including at $a_t=0$.
+
+\LeanMark{r34}{Covered}
+\entry{r34}{Theorem}{3.4}{1938}{A constant independent of time}
+With the same assumptions and the constant of \prop{r21},
+\begin{equation}\label{e:main}
+ \E|(S\cdot X^Z)_t|^p\le\cC_p
+ \left\{\left(\int_0^t M_p(s)^2 k_2(s)\dd s\right)^{p/2}
+         +\int_0^t M_p(s)^p k_p(s)\dd s\right\}.
+\end{equation}
+
+\begin{proof}[Proof of Theorems~\ref{bj:r33} and \ref{bj:r34}]
+By nonnegativity of $S_s$ and $\kappa$, Minkowski's inequality in
+\eqref{e:rep} gives
+$\norm{\Phi(s,w)}_p\le M_p(s)(S_s*\kappa)(w)$ a.e. In the first
+term of \eqref{e:ros} use Minkowski's inequality in $L^{p/2}(\Omega)$,
+\[
+ \left\|\int_{D_t}|\Phi(s,w)|^2\dd s\dd w\right\|_{p/2}
+ \le\int_{D_t}\norm{\Phi(s,w)}_p^2\dd s\dd w
+ \le\int_0^t M_p(s)^2 k_2(s)\dd s .
+\]
+For the second term integrate the $p$th power of the pointwise bound.
+This gives \eqref{e:main}. If $a_t>0$, apply Jensen's inequality with
+respect to $k_2(s)\dd s/a_t$ on $(0,t)$ to obtain
+\[
+ \left(\int_0^t M_p(s)^2 k_2(s)\dd s\right)^{p/2}
+ \le a_t^{p/2-1}\int_0^t M_p(s)^p k_2(s)\dd s .
+\]
+If $a_t=0$, the first term vanishes. This proves \eqref{e:finite}.
+\end{proof}
+
+\LeanMark{rm5}{Covered}
+\entry{rm5}{Remark}{5}{1939}{The additional term}
+For $Z=1$, \eqref{e:rep} is deterministic. Under the assumptions
+of \thm{r32}, if $a_t>0$, \cor{r23} gives
+\[
+ \E|(S\cdot X)_t|^p<\infty
+ \quad\Longleftrightarrow\quad m_p<\infty\quad\text{and}\quad
+                 \int_0^t k_p(s)\dd s<\infty .
+\]
+If $a_t=0$, the stochastic integral vanishes almost surely.
+
+
+% 4
+\chapterpage{The linear equation}{linear}
+We first consider $\cL v=\dot X$ with zero initial data. For $s>0$,
+let $G_s$ be a real distribution with rapid decrease. This means that
+convolution by $G_s$ acts continuously from $\cS$ into $\cS$. In particular
+$\wh G_s$ is a smooth multiplier of $\cS$. Convolution with a tempered
+distribution is defined by transposition,
+\[
+ \pair{G_s*S}{\varphi}=\pair{S}{\widetilde G_s*\varphi},
+ \qquad \wh{G_s*S}=\wh G_s\,\wh S .
+\]
+Suppose that $(s,\xi)\mapsto\wh G_s(\xi)$ is measurable and
+\begin{equation}\LeanMarkDisplay{linear}{Defined}\label{e:linear}
+  \int_0^T\int_{\Rd}|\wh G_s(\xi)|^2\mu(\dd\xi)\dd s<\infty
+     \qquad\text{for every } T>0 .
+\end{equation}
+
+\LeanMark{def3}{Defined}
+\entry{def3}{Definition}{3}{1939}{Linear mild solution}
+For $t>0$ and $x\in\Rd$, let $v(t,x)=X(S^{t,x})$, where
+$S_s^{t,x}=\ind_{\{0<s<t\}}G_{t-s}(x-\cdot)$ is interpreted as a
+distribution in space. Set $v(0,x)=0$.
+
+In fact $\wh S_s^{t,x}(\xi)=\ind_{\{0<s<t\}}\e^{-\ii\xi\cdot x}
+\wh G_{t-s}(-\xi)$. Since $h$ is even, \eqref{e:test} yields
+\begin{equation}\LeanMarkDisplay{linearL}{Covered}\label{e:linearL}
+ v(t,x)=\int_0^t\int_{\Rd}(G_{t-s}*\kappa)(x-y)L(\dd s,\dd y).
+\end{equation}
+The space-time $L^2$ representative is obtained by inverse Fourier
+transformation of $\wh G_s h$, using \eqref{e:linear} and \lem{ra1}.
+This argument applies also when $G_s$ is not a measure. Translation
+of $x$ in any finite collection of integrals in \eqref{e:linearL}
+leaves their joint law unchanged by \eqref{e:cfphi}. Translation in
+space and time of the kernel, extended by zero on negative lags and
+cut off above $T$, is continuous in $L^2$. Hence $v$ is $L^2(\Omega)$
+continuous on $[0,T]\times\Rd$ and admits a predictable modification
+as explained on page~\pageref{aux:version}.
+
+\LeanMark{rm6}{Covered}
+\entry{rm6}{Remark}{6}{1940}{The functions \texorpdfstring{$J_p$}{Jp}}
+Using this representative for a.e. $s$, put
+\begin{equation}\label{e:J}
+ J_p(s)=\snorm{G_s*\kappa}{p}^{\,2},\qquad
+ \cM_p(t)=\int_0^t J_p(s)^{p/2}\dd s .
+\end{equation}
+By Plancherel's theorem $J_2(s)=\int|\wh G_s|^2\dd\mu$ for a.e. $s$.
+By \eqref{e:isom}, $\E|v(t,x)|^2=m_2\cM_2(t)$.
+If $\cM_2(t)>0$, \cor{r23} gives \eqref{e:introcrit}. If $\cM_2(t)=0$,
+$v(t,x)=0$ almost surely. For $m_p<\infty$, \prop{r21} gives
+\begin{equation}\LeanMarkDisplay{addbound}{Covered}\label{e:addbound}
+ \E|v(t,x)|^p
+    \le\cC_p\left\{\cM_2(t)^{p/2}+\cM_p(t)\right\}.
+\end{equation}
+The power in the integral defining $\cM_p(t)$ in \eqref{e:J} is needed because
+$J_p$ is the square of a norm.
+
+\subpage{Estimates for the convolution}{comparison}
+\LeanMark{a3}{Defined}
+\entry{a3}{Assumption}{A3}{1941}{The kernel \texorpdfstring{$K_p$}{Kp}}
+For the fixed $p$, suppose that the function $K_p$ defined a.e. by
+\begin{equation}\label{e:K}
+ K_p(r)=\left(\int_{\Rd}\kappa(w)^{p/2}
+                  \kappa(w+r)^{p/2}\dd w\right)^{2/p}
+\end{equation}
+is tempered and $\mu_p=\rd\wh K_p$ is a nonnegative tempered measure.
+Thus $K_2=f$ and $\mu_2=\mu$. The factor $\rd$ is the same as in
+\eqref{e:introcolor}.
+
+\LeanMark{ex8}{Covered}
+\entry{ex8}{Example}{8}{1941}{Heat kernel}
+For $\kappa=H_{d,\alpha/2}$, raising to the power $p/2$ gives a constant
+times $H_{d,\alpha/p}$. Convolution adds the two time parameters.
+Taking the power $2/p$ in \eqref{e:K} gives
+$K_p=C H_{d,\alpha}$ and
+$\mu_p(\dd\xi)=C\rd\e^{-\alpha|\xi|^2/2}\dd\xi$.
+The calculation holds for any $p>0$.
+
+\LeanMark{r41}{Covered}
+\entry{r41}{Theorem}{4.1}{1941}{Three convolution estimates}
+Fix $t>0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Suppose that \asm{a3} holds, $p\ge2$ and $G_t$ is a
+rapidly decreasing distribution. If $p>2$, assume also that $G_t$
+is \emph{nonnegative}. For the wave equation this means $d\le3$. Then
+\begin{equation}\label{e:Kcomp}
+ J_p(t)\le J'_p(t):=\int_{\Rd}|\wh G_t(\xi)|^2\mu_p(\dd\xi)
+     \quad\text{if } J'_p(t)<\infty .
+\end{equation}
+\item Let $\kappa=R_{d,\alpha/2}$, $0<\alpha<d$, and $G_t\in L^q(\Rd)$.
+If $1<q<2d/\alpha$ and $1/p=1/q-\alpha/(2d)$, then
+\begin{equation}\label{e:hls}
+ J_p(t)\le C_{d,\alpha,p}\snorm{G_t}{q}^{\,2}.
+\end{equation}
+\item Let $\kappa=B_{d,\alpha/2}$, $\alpha>0$, and $G_t\in L^p(\Rd)$,
+$1\le p<\infty$. Then
+\begin{equation}\label{e:besselcomp}
+ J_p(t)\le C_{d,\alpha,p}\snorm{G_t}{p}^{\,2}.
+\end{equation}
+\end{enumerate}
+\begin{proof}
+For $p=2$ part (a) is Plancherel's identity. For $p>2$ and a
+nonnegative Schwartz density $G_t$, expand the square and apply
+Minkowski's inequality in $L^{p/2}(\Rd)$,
+\[
+ J_p(t)\le\int_{\Rd}\int_{\Rd}G_t(y)G_t(z)
+  \norm{\kappa(\cdot-y)\kappa(\cdot-z)}_{L^{p/2}}\dd y\dd z
+ =\int_{\Rd}|\wh G_t|^2\dd\mu_p .
+\]
+For a positive measure replace $G_t$ by $G_t*\psi_n$ as in \thm{r32}.
+The right-hand side is bounded by $J'_p(t)$. On the left the convolutions
+converge in $\cS'$ to $G_t*\kappa$. A weakly convergent subsequence in
+$L^p$ has this distributional limit. Weak lower semicontinuity proves
+\eqref{e:Kcomp}. Part (b) is the Hardy--Littlewood--Sobolev theorem
+\cite[Chapter V]{Stein}. Part (c) follows from Young's inequality
+and $\int B_{d,\alpha/2}=1$. In (b) and (c) we use the ordinary
+convolution. Applying the bound to $|G_t|$ gives $|G_t|*\kappa\in L^p$.
+Thus $\int |\varphi|(|G_t|*\kappa)<\infty$ for $\varphi\in\cS$.
+Fubini's theorem gives the transposition identity whenever $G_t$
+acts by convolution on $\cS$.
+\end{proof}
+
+\LeanMark{rm7}{Covered}
+\entry{rm7}{Remark}{7}{1942}{Sufficiency}
+These upper bounds give sufficient conditions in \eqref{e:addbound}.
+Divergence of an upper bound does not imply divergence of the moment.
+
+\subpage{The heat equation}{heat}
+For $\cL=\partial_t-\frac12\Delta$, $G_t=H_{d,t}$ and
+$\wh G_t(\xi)=\e^{-t|\xi|^2/2}$. For every $T>0$,
+\[
+ \int_0^T|\wh G_s(\xi)|^2\dd s
+ =\frac{1-\e^{-T|\xi|^2}}{|\xi|^2},
+\]
+with value $T$ at zero. The product of this expression with
+$1+|\xi|^2$ is positive and continuous and tends to one at infinity.
+Thus \eqref{e:linear} is equivalent to \eqref{e:D}.
+
+\LeanMark{rm8}{Covered}
+\entry{rm8}{Remark}{8}{1943}{Dalang's condition}
+For a nonnegative tempered covariance function $f$, \eqref{e:D} always
+holds in dimension one. For $d=2$ it is equivalent to
+$\int_{|x|<1}f(x)\log(1/|x|)\dd x<\infty$, and for $d\ge3$ to
+$\int_{|x|<1}f(x)|x|^{2-d}\dd x<\infty$. Indeed, by \eqref{e:pairing}
+and Tonelli's theorem the integral in \eqref{e:D} is
+\[
+ \int_{\Rd} f(x)\left(\int_0^\infty
+       \e^{-s}H_{d,2s}(x)\dd s\right)\dd x .
+\]
+The inner integral decreases exponentially at infinity, by splitting
+$s+|x|^2/(4s)$ into two equal parts and using $s+|x|^2/(4s)\ge|x|$.
+Near zero the part $s\ge1$ is bounded. In the remaining integral
+the substitution $u=|x|^2/(4s)$ gives the stated alternatives.
+See also \cite[Remark 10]{Dalang}.
+
+\topic{The three kernels}
+In Examples~\ref{bj:ex9}--\ref{bj:ex14} we suppose $m_p<\infty$ for the
+exponent under consideration. By polar coordinates in \eqref{e:D},
+the restrictions on the covariance parameter are
+\begin{equation}\LeanMarkDisplay{alpha}{Covered}\label{e:alpha}
+\begin{array}{ll}
+ H_{d,\alpha/2}:&\alpha>0,\\
+ R_{d,\alpha/2}:&\max(0,d-2)<\alpha<d,\\
+ B_{d,\alpha/2}:&\alpha>\max(0,d-2).
+\end{array}
+\end{equation}
+In the Riesz case the radial integrand is proportional to
+$r^{d-1-\alpha}/(1+r^2)$. For the Bessel kernel it is proportional
+to $r^{d-1}(1+r^2)^{-1-\alpha/2}$.
+
+\LeanMark{ex9}{Covered}
+\entry{ex9}{Example}{9}{1943}{Heat kernel}
+Let $\kappa=H_{d,\alpha/2}$, $\alpha>0$. For every $d\ge1$ and $p\ge2$,
+\[
+ J_p(t)\le C\int_{\Rd}\e^{-(t+\alpha/2)|\xi|^2}\dd\xi
+           \le C(t+\alpha/2)^{-d/2},
+\]
+by \ex{ex8} and \eqref{e:Kcomp}. Thus for each $T>0$,
+\begin{equation}\label{e:hh}
+ \sup_{0\le t\le T,\,x\in\Rd}\E|v(t,x)|^p\le C_T .
+\end{equation}
+The dependence on $T$ matters. At $p=2$, \eqref{e:J} gives a constant
+times $\int_0^T(s+\alpha/2)^{-d/2}\dd s$ for the variance, which is
+unbounded as $T\to\infty$ in dimensions one and two.
+
+\contpage{The heat equation with Riesz or Bessel kernel}
+{\noindent\Large\bfseries The heat equation with Riesz or Bessel kernel\par}
+\LeanMark{ex10}{Covered}
+\entry{ex10}{Example}{10}{1943}{Riesz kernel}
+Let $\kappa=R_{d,\alpha/2}$, $\max(0,d-2)<\alpha<d$. Put
+$1/q=1/p+\alpha/(2d)$. Since $p\ge2$ and $\alpha<d$,
+$1<q<2d/\alpha$. By \eqref{e:hls} and the change of variables
+$x=\sqrt{t}\,y$ in the heat kernel,
+\begin{equation}\label{e:hrJ}
+ J_p(t)\le C\snorm{H_{d,t}}{q}^{\,2}
+       =C t^{d(1/p+\alpha/(2d)-1)} .
+\end{equation}
+To obtain the time integral raise both sides of \eqref{e:hrJ}
+to the power $p/2$. In the notation of \eqref{e:J},
+\begin{align*}
+ \cM_p(t)&\le C\int_0^t s^{\frac{dp}{2}(\frac1p+\frac{\alpha}{2d}-1)}\dd s
+     =C\int_0^t s^{d(1-p)/2+\alpha p/4}\dd s\\
+ &\le C t^{1+d(1-p)/2+\alpha p/4}
+\end{align*}
+provided the exponent of $s$ is greater than $-1$. This means
+\[
+  1+\frac{d(1-p)}2+\frac{\alpha p}4>0
+  \quad\Longleftrightarrow\quad
+  p<\frac{2d+4}{2d-\alpha}.
+\]
+At $p=2$ this is the condition $\alpha>d-2$ already required
+in \eqref{e:alpha}. The power of $t$ in the bound for $\cM_2(t)$ is then
+$1-(d-\alpha)/2$. Substitution in \eqref{e:addbound} gives
+\begin{equation}\label{e:hr}
+ \E|v(t,x)|^p
+ \le C\left(t^{\frac p2(1-\frac{d-\alpha}{2})}
+    +t^{1+\frac{d(1-p)}2+\frac{\alpha p}4}\right),
+ \qquad 2\le p<\frac{2d+4}{2d-\alpha}.
+\end{equation}
+
+\LeanMark{ex11}{Covered}
+\entry{ex11}{Example}{11}{1943}{Bessel kernel}
+Let $\kappa=B_{d,\alpha/2}$, $\alpha>\max(0,d-2)$. By
+\eqref{e:besselcomp},
+\begin{equation}\label{e:hbJ}
+ J_p(t)\le C\snorm{H_{d,t}}{p}^{\,2}=C t^{d(1-p)/p} .
+\end{equation}
+Consequently,
+\[
+ \cM_p(t)\le C\int_0^t s^{d(1-p)/2}\dd s
+      \le C t^{1+d(1-p)/2},\qquad p<1+2/d .
+\]
+Since $p\ge2$ the range is nonempty only when $d=1$. In this
+dimension the two powers in \eqref{e:addbound} are
+\[
+ \frac p2\left(1-\frac12\right)=\frac p4
+ \qquad\text{and}\qquad
+ 1+\frac{1-p}{2}=\frac{3-p}{2}.
+\]
+For $m_p<\infty$ we conclude that
+\begin{equation}\label{e:hb}
+  \E|v(t,x)|^p\le C\big(t^{p/4}+t^{(3-p)/2}\big),
+  \qquad 2\le p<3 .
+\end{equation}
+The restriction to $d=1$ here comes from using the $L^p$ norm of $G_t$
+alone. The assertion on the second moment in \rem{rm6} still holds
+in every dimension under \eqref{e:D}.
+
+\topic{The endpoints}
+At the upper endpoints in \eqref{e:hr} and \eqref{e:hb}, the integral
+of the power used in the proof becomes $\int_0^t s^{-1}\dd s$. Neither
+argument includes its endpoint. In Sections~\ref{sec:moments}
+and~\ref{sec:growth} we use the same open ranges.
+
+
+\subpage{The wave equation}{wave}
+For $\cL=\partial_t^2-\Delta$ with zero initial position and velocity,
+the spatial Fourier transform of the fundamental solution is
+\begin{equation}\LeanMarkDisplay{waveFT}{Covered}\label{e:waveFT}
+ \wh G_t(\xi)=\frac{\sin(t|\xi|)}{|\xi|},\qquad \wh G_t(0)=t .
+\end{equation}
+This follows by solving the scalar equation
+$\partial_t^2\wh G_t=-|\xi|^2\wh G_t$ with initial values $0,1$.
+For $T>0$ and $r=|\xi|>0$,
+\[
+ \int_0^T|\wh G_s(\xi)|^2\dd s
+       =\frac{T}{2r^2}-\frac{\sin(2Tr)}{4r^3}.
+\]
+At $r=0$ the value is $T^3/3$. Multiplying by $1+r^2$ again gives a
+positive continuous function with positive finite limit at infinity.
+Thus \eqref{e:D} is equivalent to \eqref{e:linear} in any dimension.
+
+\topic{The measure cases}
+For $t>0$, let $\sigma_t$ denote surface measure on the sphere of
+radius $t$. The fundamental solutions in the first three dimensions are
+\begin{equation}\LeanMarkDisplay{wavekern}{Covered}\label{e:wavekern}
+ G_t(\dd x)=
+ \begin{cases}
+  \frac12\ind_{\{|x|<t\}}\dd x & d=1,\\[3pt]
+  \displaystyle\frac{\ind_{\{|x|<t\}}}{2\pi\sqrt{t^2-|x|^2}}\dd x
+       & d=2,\\[6pt]
+  \displaystyle\frac{1}{4\pi t}\,\sigma_t(\dd x)&d=3 .
+ \end{cases}
+\end{equation}
+The density in dimension two is taken to be zero for $|x|\ge t$.
+The total mass in each case is $t$.
+
+\topic{Higher dimensions}
+For completeness we give the distributional formulas with normalized
+averages. Write $\omega_j=|\mathbb S^{j-1}|$,
+$D=t^{-1}\partial_t$ and $n!!=n(n-2)\cdots1$ for odd positive $n$.
+For a test function $\varphi$ let
+\[
+ \Sigma_t(\varphi)=\frac{1}{\omega_d}\int_{\mathbb S^{d-1}}
+                    \varphi(ty)\dd\sigma_1(y),\qquad
+ U_t(\varphi)=\frac{2}{\omega_{d+1}}\int_{|y|<1}
+                    \frac{\varphi(ty)}{\sqrt{1-|y|^2}}\dd y .
+\]
+For $d\ge4$,
+\begin{equation}\LeanMarkDisplay{wavehigh}{Covered}\label{e:wavehigh}
+ \pair{G_t}{\varphi}=
+ \begin{cases}
+  \displaystyle\frac{D^{(d-2)/2}\big(t^{d-1}U_t(\varphi)\big)}
+                      {(d-1)!!} & d\ \text{even},\\[6pt]
+  \displaystyle\frac{D^{(d-3)/2}\big(t^{d-2}\Sigma_t(\varphi)\big)}
+                      {(d-2)!!} & d\ \text{odd}.
+ \end{cases}
+\end{equation}
+The odd formula is the spherical mean formula for the wave equation
+\cite[Theorem 5.28]{Folland}. The even formula follows from the odd
+one in dimension $d+1$ by taking functions independent of the last
+coordinate. The two hemispheres contribute equally. Both averages of
+the constant one equal one, so \eqref{e:wavehigh} gives
+$\wh G_t(0)=t$ as required. In these dimensions we use the deterministic
+integral of \defn{def3}.
+
+\contpage{The three kernels for the wave equation}
+{\noindent\Large\bfseries The three kernels for the wave equation\par}
+\LeanMark{ex12}{Covered}
+\entry{ex12}{Example}{12}{1945}{Heat kernel}
+Let $1\le d\le3$ and $\kappa=H_{d,\alpha/2}$ with $\alpha>0$.
+For $p\ge2$ and $m_p<\infty$,
+\begin{equation}\label{e:wh}
+ J_p(t)\le Ct^2,\qquad \cM_p(t)\le Ct^{p+1},\qquad
+ \E|v(t,x)|^p\le C\big(t^{3p/2}+t^{p+1}\big).
+\end{equation}
+Indeed, $G_t$ is a positive measure by \eqref{e:wavekern}.
+By \ex{ex8}, $\mu_p$ is finite. Since $|\wh G_t(\xi)|\le t$
+by \eqref{e:waveFT}, \thm{r41}(a) gives
+\[
+ J_p(t)\le\int_{\Rd}|\wh G_t(\xi)|^2\mu_p(\dd\xi)
+          \le t^2\mu_p(\Rd).
+\]
+The other two bounds follow from \eqref{e:J} and \eqref{e:addbound}.
+
+\LeanMark{ex13}{Covered}
+\entry{ex13}{Example}{13}{1945}{Riesz kernel}
+Let $\kappa=R_{d,\alpha/2}$ with $d=1,2$ and $0<\alpha<d$. Take
+$1/q=1/p+\alpha/(2d)$. In dimension one,
+$\norm{G_t}_{L^q(\R)}=2^{1/q-1}t^{1/q}$. Hence \eqref{e:hls} gives
+\[
+ J_p(t)\le Ct^{2/p+\alpha},\qquad
+ \cM_p(t)\le C t^{2+\alpha p/2}.
+\]
+For $m_p<\infty$ and $p\ge2$, we conclude that
+\begin{equation}\label{e:wr1}
+ \E|v(t,x)|^p\le C\big(t^{p(\alpha+2)/2}+t^{2+\alpha p/2}\big).
+\end{equation}
+
+In dimension two the radial integral for $\norm{G_t}_{L^q}^q$ is a
+constant times $\int_0^t r(t^2-r^2)^{-q/2}\dd r$. It is finite exactly
+when $q<2$, in which case $\norm{G_t}_{L^q}=C_q t^{2/q-1}$.
+Here $q<2$ means $p<4/(2-\alpha)$. For such $p$,
+\begin{equation}\label{e:wr2J}
+ J_p(t)\le C t^{4/p+\alpha-2},\qquad
+ \cM_p(t)\le C\int_0^t s^{2+\alpha p/2-p}\dd s
+            =C t^{3+\alpha p/2-p}.
+\end{equation}
+Indeed, $p<4/(2-\alpha)$ implies $p<6/(2-\alpha)$.
+By \eqref{e:addbound}, when $m_p<\infty$,
+\begin{equation}\label{e:wr2}
+ \E|v(t,x)|^p\le C\big(t^{p(\alpha+1)/2}+t^{3+\alpha p/2-p}\big),
+ \qquad 2\le p<\frac4{2-\alpha}.
+\end{equation}
+
+\LeanMark{ex14}{Covered}
+\entry{ex14}{Example}{14}{1946}{Bessel kernel}
+For $\kappa=B_{1,\alpha/2}$, $\alpha>0$, \eqref{e:besselcomp} gives
+$J_p(t)\le Ct^{2/p}$, so $\cM_p(t)\le Ct^2$. Thus
+\begin{equation}\label{e:wb}
+ \E|v(t,x)|^p\le C(t^p+t^2),\qquad p\ge2,\quad m_p<\infty .
+\end{equation}
+For $d=2$, $\norm{G_t}_{L^p}=\infty$ for $p\ge2$. Hence
+\eqref{e:besselcomp} gives no conclusion about higher moments in this
+case. The second moment is finite under \eqref{e:D}.
+
+
+% 5
+\chapterpage{The nonlinear equation}{nonlinear}
+We return to \eqref{e:mild}. The free solution is $\eta$ and $b,\sigma$
+are globally Lipschitz. We use the following assumptions on the
+fundamental solution, as in \cite[Hypothesis C]{DalangErr}.
+
+\LeanMark{hypb}{Defined}
+\entry{hypb}{Hypothesis}{B}{1946}{The fundamental solution}
+The family $G$ is a deterministic measurable kernel on positive time
+lags satisfying the following conditions.
+\begin{enumerate}[label=\textup{(\alph*)}]
+ \item Each $G_t$, $t>0$, is a nonnegative finite measure with rapid
+ decrease. Condition \eqref{e:linear} holds and, for every $T>0$,
+ \begin{equation}\label{e:mass}
+   K_T:=\sup_{0<t\le T}G_t(\Rd)<\infty .
+ \end{equation}
+ \item For every $\xi\in\Rd$, $t\mapsto\wh G_t(\xi)$ is continuous on
+ $[0,\infty)$, with the continuous extension at zero.
+ \item There are $\varepsilon>0$ and a measurable family of nonnegative
+ rapidly decreasing distributions $k_t$ such that
+ \begin{equation}\label{e:domG}
+   |\wh G_{t+h}(\xi)-\wh G_t(\xi)|\le|\wh k_t(\xi)|
+   \qquad(0\le h\le\varepsilon,\ t>0,\ \xi\in\Rd)
+ \end{equation}
+ and $\int_0^T\int_{\Rd}|\wh k_t(\xi)|^2\mu(\dd\xi)\dd t<\infty$
+ for every $T>0$.
+\end{enumerate}
+
+\LeanMark{rm9}{Covered}
+\entry{rm9}{Remark}{9}{1947}{Heat and wave kernels}
+Under \eqref{e:D} these conditions hold for the heat equation in every
+dimension and for the wave equation in dimensions $1,2,3$. For the
+heat equation $G_0=\delta_0$, $G_t(\Rd)=1$ and one can take $k_t=G_t$.
+For the wave equation $G_0=0$ and $G_t(\Rd)=t$ by \eqref{e:wavekern}.
+For $0\le h\le1$, \eqref{e:waveFT} gives
+\[
+  |\wh G_{t+h}(\xi)-\wh G_t(\xi)|
+  \le \min(1,2/|\xi|)\le 3(1+|\xi|^2)^{-1/2},
+\]
+with the first bound read as one at zero. Hence $k_t=3B_{d,1}$
+satisfies \eqref{e:domG} and the required integrability follows from
+\eqref{e:D}. Formula \eqref{e:bessel} shows that this is a positive
+measure with finite moments of every order.
+
+\LeanMark{r51}{Covered}
+\entry{r51}{Theorem}{5.1}{1947}{Existence and uniqueness}
+Under \hyp{hypb}, for every $\eta\in\R$ there is a predictable mild
+solution $u$ of \eqref{e:mild} satisfying \eqref{e:class}. It is unique
+up to modification among solutions satisfying \eqref{e:class}. The map
+$(t,x)\mapsto u(t,x)$ is continuous with values in $L^2(\Omega)$.
+In particular the theorem applies in the cases of \rem{rm9}.
+For $d=1$ the condition on $\mu$ follows from \rem{rm8}.
+
+\topic{Picard iterations}
+For $t\ge0$ and $x\in\Rd$, let $u_0(t,x)=\eta$ and
+\begin{equation}\LeanMarkDisplay{picard}{Covered}\label{e:picard}
+ u_{n+1}(t,x)=\eta+(G\dcon\sigma(u_n))(t,x)+(G*b(u_n))(t,x).
+\end{equation}
+We first check the spatial invariance used at each iteration.
+
+\subpage{Existence, uniqueness and stationarity}{picard}
+\LeanMark{def4}{Defined}
+\entry{def4}{Definition}{4}{1947}{Property (S)}
+For $a\in\Rd$, put $Z^{(a)}(t,x)=Z(t,x+a)$ and
+$X^{(a)}_t(D)=X_t(D+a)$. A field $Z$ has property (S) with respect
+to $X$ if $(Z^{(a)},X^{(a)})$ and $(Z,X)$ have the same
+finite-dimensional distributions for each $a\in\Rd$.
+
+\LeanMark{r52}{Covered}
+\entry{r52}{Lemma}{5.2}{1948}{Spatial homogeneity of the noise}
+The finite-dimensional distributions of $X^{(a)}$ are independent of $a$.
+\begin{proof}
+Translation preserves $\mf$, so the translated measure
+$N^{(a)}(\dd s,\dd y,\dd z)=N(\dd s,\dd(y+a),\dd z)$ has the same law
+as $N$. In this notation a spatial set $D$ on the left is replaced
+by $D+a$ on the right. Since
+$(\ind_{D+a}*\kappa)(y)=(\ind_D*\kappa)(y-a)$, the field obtained
+from $N^{(a)}$ is $X^{(a)}$. This holds for any finite list of
+times and sets, by \eqref{e:ito} and $L^2$ approximation.
+\end{proof}
+
+\LeanMark{r53}{Covered}
+\entry{r53}{Lemma}{5.3}{1948}{Stationarity of the solution}
+The solution in \thm{r51} has property (S). In particular, for every
+$k\ge1$, $t_i\ge0$, $x_i\in\Rd$ and $a\in\Rd$,
+\begin{equation}\label{e:station}
+   \big(u(t_i,x_i+a)\big)_{i=1}^k\law
+   \big(u(t_i,x_i)\big)_{i=1}^k .
+\end{equation}
+
+\topic{Translations of the iterates}
+On the canonical Poisson space let $T_a$ act on random variables by
+replacing $N$ by $N^{(a)}$. It preserves expectations and $L^2$ norms.
+Equivalently one may first define $T_a$ on bounded functions of finitely
+many Poisson variables and then extend by density. This gives the same
+operator for the usual augmentation, on equivalence classes. For
+predictable $H\in L^2(\Omega\times D_T)$,
+\begin{equation}\LeanMarkDisplay{shift}{Covered}\label{e:shift}
+ T_a\big((H\cdot L)_t\big)
+   =\int_0^t\int_{\Rd} (T_a H)(s,y-a)L(\dd s,\dd y).
+\end{equation}
+This follows for elementary $H$ by translation of sets. Then use
+\eqref{e:isom}. The map $T_a$ preserves past measurability and commutes
+with deterministic integration, by approximation.
+
+We prove inductively that $T_a u_j(t,x)=u_j(t,x+a)$ in $L^2$ for
+each $j\le n$. The assertion holds for $u_0$. Suppose that the iterates
+through $u_n$ have been constructed and satisfy this identity and
+\eqref{e:class}. Then $\sigma(u_n)$ satisfies \hyp{hypa}, as does
+$\sigma(u_n)-\sigma(u_{n-1})$ when $n\ge1$. This uses the \emph{joint}
+translation of the iterates. Substitution of \eqref{e:liftG} in
+\eqref{e:shift} gives the identity for the stochastic term of
+\eqref{e:picard}. The drift follows by ordinary integration.
+Consequently every finite family of constructed iterates has property
+(S) jointly with $X$.
+
+\contpage{Continuity and predictability of the iterates}
+{\noindent\Large\bfseries Continuity and predictability of the iterates\par\medskip}
+\noindent
+Suppose in addition that $u_n$ is continuous in $L^2(\Omega)$.
+For $Z=\sigma(u_n)$ or $Z=b(u_n)$, the second moments are uniformly
+bounded on $[0,T]\times\Rd$. This follows from linear growth and
+\eqref{e:class}. By \eqref{e:station} for the iterate, we have
+\begin{equation}\LeanMarkDisplay{translationZ}{Covered}\label{e:translationZ}
+ \norm{Z(s,y+h)-Z(s',y)}_2=\norm{Z(s,h)-Z(s',0)}_2 .
+\end{equation}
+The right-hand side tends to zero uniformly for $s,s'\le T$ as
+$|s-s'|+|h|\to0$, by uniform continuity on compact sets.
+
+\topic{The stochastic term}
+By \eqref{e:measure}, the second moment of $G\dcon Z$ is bounded on
+$[0,T]\times\Rd$ by $m_2\cM_2(T)\sup_{s,y}\E|Z(s,y)|^2$, with
+$s\le T$. To prove continuity, approximate $Z$ by fields that have
+value $Z(q,\cdot)$ on each interval $(q,q']$ of a deterministic
+partition. The error tends to zero uniformly in the $L^2(\Omega)$ norm
+by \eqref{e:translationZ}. The same holds for the convolutions by
+\eqref{e:measure}, since the error field is stationary in space.
+
+For one interval define, for $0<r<T$,
+\[
+ F_{q,x}(r,w)=\int_{\Rd}\kappa(w+y) Z(q,x-y)G_r(\dd y)
+\]
+and extend by zero in $r$. This function belongs to
+$L^2(\Omega\times\R\times\Rd)$ by \eqref{e:measureenergy} and
+Minkowski's inequality. In this norm, $F_{q,x+h}\to F_{q,x}$ by
+\eqref{e:translationZ}, since one can bound the norm of the difference by
+$\cM_2(T)^{1/2}\norm{Z(q,h)-Z(q,0)}_2$. In \eqref{e:liftG} the
+corresponding integrand is
+$\ind_{(q,q']}(s)F_{q,x}(t-s,w-x)$ almost everywhere. Translations
+in $(r,w)$ are continuous in $L^2$. Thus \eqref{e:isom} gives joint
+continuity of this term in $(t,x)$. Sum over the partition and pass to
+the uniform limit.
+
+\topic{The drift}
+Write the drift as
+$\int_0^t\int Z(t-r,x-y)G_r(\dd y)\dd r$. Its $L^2$ norm is at most
+$TK_T\sup_{s\le T,y}\norm{Z(s,y)}_2$. On the common interval of
+integration use \eqref{e:translationZ}. The contribution from the
+remaining interval tends to zero by \eqref{e:mass}.
+
+\support{version}{Predictable modification}
+Each term is adapted by construction. An adapted field continuous in
+$L^2(\Omega)$ has a predictable modification. Indeed, on
+$[0,n]\times[-n,n]^d$ approximate it by values at the left time
+endpoints and at spatial grid points. Use intervals open on the left
+and closed on the right and take the initial section separately. Choose
+the mesh so that the $L^2$ error is at most $2^{-n}$ throughout this
+compact set. Extend by zero outside. At each fixed point, the approximants
+converge almost surely by Chebyshev's inequality and Borel--Cantelli.
+Their limit where it exists, and zero elsewhere, is predictable by
+\lem{ra2}. This completes the construction of $u_{n+1}$.
+
+\contpage{Convergence and uniqueness}
+{\noindent\Large\bfseries Convergence and uniqueness\par\medskip}
+\noindent
+We finish the proof of \thm{r51} and \lem{r53}.
+For $n\ge1$ set
+\[
+ D_n(t)=\sup_{x\in\Rd}\E|u_n(t,x)-u_{n-1}(t,x)|^2 .
+\]
+These functions are continuous, since the difference is stationary and
+we can take $x=0$. The first difference is
+\begin{equation}\LeanMarkDisplay{first}{Covered}\label{e:first}
+  u_1(t,x)-u_0(t,x)
+   =\sigma(\eta)v(t,x)+b(\eta)\int_0^tG_r(\Rd)\dd r ,
+\end{equation}
+with $v$ as in \defn{def3}. It follows from \eqref{e:linear} and
+\eqref{e:mass} that $\sup_{t\le T}D_1(t)<\infty$.
+
+Subtract two successive iterations in \eqref{e:picard}. Apply
+\eqref{e:measure} to the difference of the noise coefficients.
+For the drift apply Cauchy--Schwarz for the measure $G_r(\dd y)\dd r$
+of mass at most $TK_T$ on $0<r<t\le T$. With
+$|a+b|^2\le2|a|^2+2|b|^2$, we get
+\begin{equation}\LeanMarkDisplay{rec2}{Covered}\label{e:rec2}
+ D_{n+1}(t)\le C_T\int_0^t D_n(s)\big(J_2(t-s)+1\big)\dd s ,
+ \qquad n\ge1 .
+\end{equation}
+
+\support{volterra}{Summability of the differences}
+For the iteration in \eqref{e:rec2}, write $k=C_T(J_2+1)$.
+More generally, let $k\ge0$ be integrable on $(0,T)$ and suppose
+$D_{n+1}\le k*D_n$ there, with the inequality at every $t\le T$.
+Choose $c>0$ such that $q=\int_0^T\e^{-cr}k(r)\dd r<1$, by dominated
+convergence. Multiplying the inequality by $\e^{-ct}$ and taking suprema,
+\[
+  \sup_{t\le T}\e^{-ct}D_{n+1}(t)
+       \le q\sup_{t\le T}\e^{-ct}D_n(t).
+\]
+If $D_1$ is bounded and all $D_n$ are nonnegative, the geometric
+series gives, for fixed $p\ge2$,
+\begin{equation}\LeanMarkDisplay{summable}{Covered}\label{e:summable}
+ \sum_{n\ge1}\left(\sup_{t\le T}D_n(t)\right)^{1/p}<\infty .
+\end{equation}
+We first use \eqref{e:summable} with $p=2$.
+
+Thus the iterates converge in $L^2(\Omega)$ uniformly over
+$[0,T]\times\Rd$. Their limit is continuous in $L^2$, satisfies
+\eqref{e:class} and has a predictable modification by the preceding
+argument. Passing to the limit in the joint translation identities gives
+\defn{def4} for $u$ and \eqref{e:station}. The same bounds used in
+\eqref{e:rec2} allow passage to the limit in both integrals in
+\eqref{e:picard}, proving \eqref{e:mild}. The construction uses one
+sequence on all finite time intervals.
+
+For two solutions in \eqref{e:class}, put $D(t)=\sup_x\E|u(t,x)-w(t,x)|^2$.
+In \eqref{e:liftG} apply Minkowski directly to the difference of the
+coefficients and then \eqref{e:isom}. This gives \eqref{e:rec2} with
+$D$ on both sides, without assuming joint stationarity. The weighted
+supremum is bounded by $q$ times itself, so $D=0$.\hfill$\square$
+
+
+\subpage{Higher moments}{moments}
+\LeanMark{r54}{Covered}
+\entry{r54}{Theorem}{5.4}{1948}{Uniform moments on finite intervals}
+Suppose that \hyp{hypb} holds, $p\ge2$, $m_p<\infty$ and
+$\cM_p(T)<\infty$ for every $T>0$. Then the solution of
+\eqref{e:mild} satisfies
+\begin{equation}\label{e:up}
+  \sup_{0\le t\le T}\sup_{x\in\Rd}\E|u(t,x)|^p<\infty
+       \qquad\text{for every } T>0 .
+\end{equation}
+
+\begin{proof}
+Fix $T>0$. For $n\ge1$, let
+$H_n(t)=\sup_x\E|u_n(t,x)-u_{n-1}(t,x)|^p$.
+By joint stationarity we may take $x=0$. By \eqref{e:first} and
+\eqref{e:addbound}, $H_1$ is bounded on $[0,T]$. Suppose $H_n$ is
+bounded there. Write $u_{n+1}-u_n=U_{n+1}+V_{n+1}$ for the stochastic
+and drift terms in the difference of \eqref{e:picard}.
+
+By joint stationarity the field $\sigma(u_n)-\sigma(u_{n-1})$
+satisfies \hyp{hypa}. Apply \eqref{e:finite} with $S=S^{t,x}$.
+Since $a_t=\cM_2(t)\le \cM_2(T)$, we obtain
+\begin{align}
+ \LeanMarkDisplay{udiff}{Covered} \E|U_{n+1}(t,x)|^p
+  &\le C_{p,T}\Lips^p\int_0^t H_n(s)
+       \big(J_2(t-s)+J_p(t-s)^{p/2}\big)\dd s ,
+       \label{e:udiff}\\
+ C_{p,T}&=\cC_p\max\{1,\cM_2(T)^{p/2-1}\}.\notag
+\end{align}
+For $p=2$ use $C_{2,T}=\cC_2$. Let $b_T^G=\int_0^T G_s(\Rd)\dd s$.
+H\"older's inequality with respect to $G_s(\dd y)\dd s$ gives
+\begin{align}
+ \LeanMarkDisplay{vdiff}{Covered} \E|V_{n+1}(t,x)|^p
+ &\le (b_T^G)^{p-1}\Lipb^p\int_0^tG_s(\Rd)H_n(t-s)\dd s\notag\\
+ &\le (b_T^G)^{p-1}\Lipb^p K_T\int_0^t H_n(s)\dd s .
+ \label{e:vdiff}
+\end{align}
+Combining \eqref{e:udiff} and \eqref{e:vdiff}, we get
+\begin{equation}\LeanMarkDisplay{Hrec}{Covered}\label{e:Hrec}
+ H_{n+1}(t)\le C'_{p,T}\int_0^t H_n(s)
+       \big(J_2(t-s)+J_p(t-s)^{p/2}+1\big)\dd s ,
+\end{equation}
+where one can take
+\[
+ C'_{p,T}=2^{p-1}
+       \max\{C_{p,T}\Lips^p,(b_T^G)^{p-1}\Lipb^p K_T\}.
+\]
+The kernel is integrable by \eqref{e:linear} and the assumption on
+$\cM_p(T)$. Thus $H_{n+1}$ is bounded, which proves the induction step.
+
+Apply \eqref{e:summable} to \eqref{e:Hrec}. The sum of
+$(\sup_{t\le T}H_n(t))^{1/p}$ is finite. The triangle inequality now
+shows that $u_n$ is Cauchy in $L^p(\Omega)$ uniformly over
+$[0,T]\times\Rd$. At each point the limit is $u(t,x)$ by
+\thm{r51}, since $L^p$ convergence implies $L^2$ convergence.
+This proves \eqref{e:up}.
+\end{proof}
+
+\contpage{Moment ranges for the nonlinear equations}
+{\noindent\Large\bfseries Moment ranges for the nonlinear equations\par\medskip}
+\noindent
+We give the cases in Examples~\ref{bj:ex15} and~\ref{bj:ex16}
+of~\cite{BJ}. In both examples, fix $p\ge2$ and assume $m_p<\infty$.
+The drift $b$ is allowed. Each row gives a sufficient condition for
+\eqref{e:up}, with the same exponent $p$ in the noise moment and in
+the solution moment.
+
+\LeanMark{ex15}{Covered}
+\entry{ex15}{Example}{15}{1949}{Heat equation}
+Let $\cL=\partial_t-\frac12\Delta$. Under the conditions in each row,
+the solution of \eqref{e:mild} satisfies \eqref{e:up}.
+\begin{center}
+\renewcommand{\arraystretch}{1.52}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+ \textit{Kernel} & \textit{Dimension} & \textit{Parameter} & \textit{Moment order}\\
+ $H_{d,\alpha/2}$& $d\ge1$ & $\alpha>0$ & $2\le p<\infty$\\
+ $R_{d,\alpha/2}$& $d\ge1$ & $\max(0,d-2)<\alpha<d$
+    & $\displaystyle 2\le p<\frac{2d+4}{2d-\alpha}$\\
+ $B_{1,\alpha/2}$& $d=1$ & $\alpha>0$ & $2\le p<3$
+\end{tabular*}
+\end{center}
+Indeed, \eqref{e:alpha} and \rem{rm9} give \hyp{hypb}. The estimates
+for $\cM_p(T)$ in \ex{ex9}, \ex{ex10} and \ex{ex11} give the remaining
+condition of \thm{r54}.
+
+\LeanMark{ex16}{Covered}
+\entry{ex16}{Example}{16}{1950}{Wave equation}
+Let $\cL=\partial_t^2-\Delta$. The following cases give \eqref{e:up}.
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+ \textit{Kernel} & \textit{Dimension} & \textit{Parameter} & \textit{Moment order}\\
+ $H_{d,\alpha/2}$& $d=1,2,3$ & $\alpha>0$ & $2\le p<\infty$\\
+ $R_{1,\alpha/2}$& $d=1$ & $0<\alpha<1$ & $2\le p<\infty$\\
+ $R_{2,\alpha/2}$& $d=2$ & $0<\alpha<2$
+   & $\displaystyle 2\le p<\frac{4}{2-\alpha}$\\
+ $B_{1,\alpha/2}$& $d=1$ & $\alpha>0$ & $2\le p<\infty$
+\end{tabular*}
+\end{center}
+Apply \thm{r54} using \rem{rm9} and the estimates for $\cM_p(T)$ in
+\ex{ex12}, \ex{ex13} and \ex{ex14}. In dimension three with the heat
+kernel as spatial color, the physical integral in \eqref{e:liftG}
+uses surface measure on the sphere of radius $t-s$.
+
+\topic{Reading the ranges}
+With the heat kernel as spatial color, both \ex{ex12} and the first row
+of \ex{ex16} use the positivity of the wave measure in dimensions $1,2,3$. In the other rows the estimates
+in \thm{r41}(b),(c) use a density of $G_t$. The tables concern the
+higher moment argument. The $L^2$ assertion of \thm{r51} applies in
+every case of \rem{rm9}.
+
+\subpage{Exponential bounds}{growth}
+From now on $b=0$. For $\beta>0$, define
+\begin{equation}\LeanMarkDisplay{norm}{Covered}\label{e:norm}
+  \norm Z_{\beta,p}
+   =\sup_{t\ge0,\,x\in\Rd}\e^{-\beta t}\norm{Z(t,x)}_p .
+\end{equation}
+This expression makes sense for any family of random variables.
+The predictable fields of finite norm, identified up to modification,
+form a Banach space. Indeed, from a Cauchy sequence take a subsequence
+whose successive differences have summable norms. At each fixed point
+the sum of their absolute values is integrable. The pointwise limit,
+set to zero where it fails to exist, is predictable. The tail of the
+series of norms bounds the error in \eqref{e:norm} by Minkowski's
+inequality and Fatou's lemma.
+
+\LeanMark{r55}{Covered}
+\entry{r55}{Proposition}{5.5}{1951}{Stochastic Young inequality}
+Suppose $m_p<\infty$. Let $G_t$ be a measurable family of nonnegative
+rapidly decreasing distributions satisfying \eqref{e:linear}. Suppose
+$\cM_p(T)<\infty$ for all $T>0$. For some $\beta>0$ assume that
+\begin{equation}\label{e:A}
+ A_{\beta,p}=
+ \left(\int_0^\infty \e^{-2\beta r}J_2(r)\dd r\right)^{p/2}
+  +\int_0^\infty \e^{-p\beta r}J_p(r)^{p/2}\dd r<\infty .
+\end{equation}
+Let $Z$ be predictable and satisfy \hyp{hypa} and
+$\norm Z_{\beta,p}<\infty$. Then
+\begin{equation}\label{e:young}
+  \norm{G\dcon Z}_{\beta,p}^p
+    \le \cC_p A_{\beta,p}\norm Z_{\beta,p}^p .
+\end{equation}
+In particular, $\sup_{s\le T,y}\norm{Z(s,y)}_p\le
+\e^{\beta T}\norm Z_{\beta,p}<\infty$ for every $T>0$.
+
+\begin{proof}
+At fixed $(t,x)$, apply \eqref{e:main} to $S^{t,x}$. The functions
+$k_2(s)$ and $k_p(s)$ on $(0,t)$ are $J_2(t-s)$ and $J_p(t-s)^{p/2}$.
+Since $M_p(s)\le \e^{\beta s}\norm Z_{\beta,p}$, changing variables to
+$r=t-s$ gives
+\begin{align*}
+ &\e^{-p\beta t}\E|(G\dcon Z)(t,x)|^p\\
+ &\quad\le\cC_p\norm Z_{\beta,p}^p
+ \left\{\left(\int_0^t\e^{-2\beta r}J_2(r)\dd r\right)^{p/2}
+   +\int_0^t\e^{-p\beta r}J_p(r)^{p/2}\dd r\right\}.
+\end{align*}
+Increasing both upper limits to infinity and taking the supremum over
+$(t,x)$ proves \eqref{e:young}.
+\end{proof}
+
+\topic{The linear term}
+For $Z=1$ we have $G\dcon Z=v$. Thus $A_{\beta,p}<\infty$ already
+implies $\norm v_{\beta,p}<\infty$ by \eqref{e:young}. This verifies
+the second requirement of \cite[(64)]{BJ} for every admissible
+$\beta$, which is needed when taking the infimum below.
+
+\contpage{The upper Lyapunov exponent}
+{\noindent\Large\bfseries The upper Lyapunov exponent\par}
+\LeanMark{r56}{Covered}
+\entry{r56}{Theorem}{5.6}{1951}{Exponential growth}
+Under \hyp{hypb}, suppose $m_p<\infty$ and $\cM_p(T)<\infty$ for
+every $T>0$. Let
+\begin{equation}\label{e:admissible}
+ \cB_p=\{\beta>0:A_{\beta,p}<\infty,\quad
+                     \Lips^p\cC_p A_{\beta,p}<1\}.
+\end{equation}
+If $\cB_p\ne\varnothing$, the solution of \eqref{e:mild} with $b=0$
+satisfies
+\begin{equation}\label{e:upper}
+   \frac{\gbar(p)}{p}\le\beta^*:=\inf\cB_p .
+\end{equation}
+
+\begin{proof}
+Fix $\beta\in\cB_p$ and set $\gamma=\Lips(\cC_p A_{\beta,p})^{1/p}$.
+Then $\gamma<1$. By \eqref{e:first},
+\[
+ \norm{u_1-u_0}_{\beta,p}=|\sigma(\eta)|\,\norm v_{\beta,p}<\infty .
+\]
+For $n\ge1$, $u_{n+1}-u_n=G\dcon(\sigma(u_n)-\sigma(u_{n-1}))$.
+The two iterates are jointly stationary by Section~\ref{sec:picard}.
+The proof of \thm{r54} gives the local $p$th moment bounds.
+By \prop{r55} and the Lipschitz property,
+\[
+ \norm{u_{n+1}-u_n}_{\beta,p}
+ \le(\cC_p A_{\beta,p})^{1/p}
+        \norm{\sigma(u_n)-\sigma(u_{n-1})}_{\beta,p}
+ \le\gamma\norm{u_n-u_{n-1}}_{\beta,p}.
+\]
+By induction these norms are summable. The limit in \eqref{e:norm}
+agrees at each point with the solution in \thm{r51}. If
+$K=\norm u_{\beta,p}^p>0$, then
+\[
+  \frac1t\log\E|u(t,x)|^p\le\frac{\log K}t+p\beta .
+\]
+Take the upper limit as $t\to\infty$ and then the infimum over
+$\beta\in\cB_p$. If $K=0$, \eqref{e:upper} holds with $\gbar(p)=-\infty$.
+\end{proof}
+
+\topic{Choice of $\beta$}
+If $A_{\beta_0,p}<\infty$ for some $\beta_0>0$, dominated convergence
+in \eqref{e:A} shows that $A_{\beta,p}\to0$ as $\beta\to\infty$.
+Thus \eqref{e:admissible} holds for all sufficiently large $\beta$.
+For the heat and wave equations we use
+\begin{equation}\LeanMarkDisplay{gammaint}{Covered}\label{e:gammaint}
+ \int_0^\infty\e^{-c\beta r}r^\delta\dd r
+ =\frac{\Gamma(1+\delta)}{(c\beta)^{1+\delta}},
+ \qquad c,\beta>0,\quad \delta>-1 .
+\end{equation}
+Apply \eqref{e:gammaint} to $J_2$ before taking the power $p/2$.
+In the other term first raise $J_p$ to $p/2$ and then integrate.
+This order accounts for the two exponents in each row below.
+
+\contpage{Exponential bounds for the heat and wave equations}
+{\noindent\Large\bfseries Exponential bounds for the two equations\par\medskip}
+\noindent
+In the following tables we give the powers in the estimates of
+\cite[Examples 17 and 18]{BJ}. In each row,
+\begin{equation}\LeanMarkDisplay{rates}{Covered}\label{e:rates}
+ A_{\beta,p}\le C\big(\beta^{-a}+\beta^{-b}\big),\qquad \beta>0 .
+\end{equation}
+Here $a,b$ denote exponents only. The constant $C$ is independent of
+$\beta$. In the indicated ranges both exponents are positive. Thus
+\eqref{e:upper} holds whenever $m_p<\infty$ at the given order.
+
+\LeanMark{ex17}{Covered}
+\entry{ex17}{Example}{17}{1952}{Heat equation}
+Use the parameters and dimensions of \ex{ex15}.
+\begin{center}
+\renewcommand{\arraystretch}{1.72}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+ \textit{Kernel}& \textit{Moment order}& $a$ & $b$\\
+ $H_{d,\alpha/2}$& $2\le p<\infty$ & $p/2$ & $1$\\
+ $R_{d,\alpha/2}$& $\displaystyle 2\le p<\frac{2d+4}{2d-\alpha}$
+   & $\displaystyle \frac p2\left(1-\frac{d-\alpha}2\right)$
+   & $\displaystyle 1+\frac{d(1-p)}2+\frac{\alpha p}4$\\
+ $B_{1,\alpha/2}$& $2\le p<3$ & $p/4$ & $(3-p)/2$
+\end{tabular*}
+\end{center}
+For the first row we use boundedness of $J_2$ and $J_p$ in \ex{ex9}.
+For the second, \eqref{e:hrJ} gives powers $-(d-\alpha)/2$ for $J_2$
+and $d(1-p)/2+\alpha p/4$ for $J_p^{p/2}$. For the last row
+\eqref{e:hbJ} gives $-1/2$ and $(1-p)/2$. Insert these powers
+in \eqref{e:gammaint}.
+
+\LeanMark{ex18}{Covered}
+\entry{ex18}{Example}{18}{1953}{Wave equation}
+Use the parameters and dimensions of \ex{ex16}.
+\begin{center}
+\renewcommand{\arraystretch}{1.65}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llll@{}}
+ \textit{Kernel}&\textit{Moment order}&$a$&$b$\\
+ $H_{d,\alpha/2}$& $2\le p<\infty$ & $3p/2$ & $p+1$\\
+ $R_{1,\alpha/2}$ & $2\le p<\infty$ & $p(\alpha+2)/2$ & $2+\alpha p/2$\\
+ $R_{2,\alpha/2}$& $\displaystyle 2\le p<\frac4{2-\alpha}$
+   & $p(\alpha+1)/2$ & $3+\alpha p/2-p$\\
+ $B_{1,\alpha/2}$ & $2\le p<\infty$ & $p$ & $2$
+\end{tabular*}
+\end{center}
+For the first row the powers of $r$ are $2,p$ by \eqref{e:wh}.
+For the second they are $1+\alpha,1+\alpha p/2$ by \ex{ex13}.
+In the third row \eqref{e:wr2J} gives the power $\alpha$ for $J_2$
+and
+\[
+  \frac p2\left(\frac4p+\alpha-2\right)=2+\frac{\alpha p}{2}-p
+\]
+for $J_p^{p/2}$. Integration adds one to this last exponent.
+In the fourth row both powers of $r$ equal one by \ex{ex14}.
+This gives \eqref{e:rates} in all four cases.
+
+
+% 6
+\chapterpage{Weak intermittency}{intermittency}
+Throughout this section $b=0$. We consider the heat equation in
+dimension $d\ge1$ and the wave equation in dimensions $d=1,2$. We
+suppose that \eqref{e:D} holds. Let $u$ be the solution given by
+\thm{r51}, with constant initial value $\eta$ as in \eqref{e:operators}.
+
+For $\beta>0$ and $\xi\in\Rd$, let
+\begin{equation}\LeanMarkDisplay{lapG}{Covered}\label{e:lapG}
+ \cI_\beta(\xi)=\int_0^\infty \e^{-\beta t}|\wh G_t(\xi)|^2\dd t
+ =\begin{cases}
+ \displaystyle\frac{1}{\beta+|\xi|^2}
+      &\text{for the heat equation},\\[6pt]
+ \displaystyle\frac{1}{2\beta}\frac{1}{\beta^2/4+|\xi|^2}
+      &\text{for the wave equation}.
+ \end{cases}
+\end{equation}
+The first identity follows by integrating $\e^{-t(\beta+|\xi|^2)}$.
+For the second, use $2\sin^2 r=1-\cos(2r)$. At $\xi=0$ the wave
+integral is $\int_0^\infty\e^{-\beta t}t^2\dd t=2/\beta^3$.
+In particular $\int_{\Rd}\cI_\beta\dd\mu<\infty$ by \eqref{e:D}.
+
+For $\mathbf a=(a_1,\ldots,a_d)$ with $a_k>0$ for all $k$, set
+\begin{equation}\LeanMarkDisplay{box}{Defined}\label{e:box}
+ D_{\mathbf a}=\prod_{k=1}^d[a_k,2a_k],\qquad
+ \Upsilon_{\mathbf a}(q)=\int_{D_{\mathbf a}}
+         \frac{\mu(\dd\xi)}{q+|\xi|^2},\qquad q\ge0 .
+\end{equation}
+
+\LeanMark{r61}{Covered}
+\entry{r61}{Theorem}{6.1}{1955}{Positivity of the upper exponent}
+Suppose that $\eta\ne0$ and that, for some $L_\sigma>0$,
+\begin{equation}\label{e:sigmalower}
+       \sigma(r)\ge L_\sigma |r|\qquad\text{for every }r\in\R .
+\end{equation}
+Suppose that $h=\wh\kappa$ has a representative in $[0,\infty]$, finite
+a.e., which depends only on $|\xi_1|,\ldots,|\xi_d|$ and is nonincreasing
+in each variable. If there is a box as in \eqref{e:box} such that
+\begin{equation}\label{e:lowcond}
+ \begin{aligned}
+ m_2 L_\sigma^2\,\Upsilon_{\mathbf a}(0)&>1
+                       &&\text{for the heat equation},\\
+ \Upsilon_{\mathbf a}(0)&>0
+                       &&\text{for the wave equation},
+ \end{aligned}
+\end{equation}
+then $\gbar(2)>0$.
+
+\topic{The initial value}
+If $\eta=0$ and $\sigma(r)=L_\sigma|r|$, then $u=0$ by uniqueness.
+For instance, take the heat equation in dimension one and
+$\kappa=H_{1,\alpha/2}$. We check below that \eqref{e:lowcond}
+holds in this case. Thus the assumptions on the noise and on $\sigma$
+alone do not imply the conclusion for zero initial data.
+
+\topic{The sign of the coefficient}
+Condition \eqref{e:sigmalower} holds for $\sigma(r)=L_\sigma|r|$.
+The coefficient $\sigma(r)=\lambda r$, $\lambda>0$, changes sign.
+For this coefficient we use the second moment identity of
+\cor{r74}.
+
+\contpage{The two-point function}
+{\noindent\Large\bfseries The two-point function\par\medskip}
+\noindent\textit{Proof of \thm{r61}.}\enspace
+Put $H(t,x,y)=\E|u(t,x)u(t,y)|$ and $c=m_2 L_\sigma^2$.
+By \eqref{e:mild} and polarization of the isometry,
+\begin{align*}
+ H(t,x,y)&\ge \E[u(t,x)u(t,y)]\\
+ &=\eta^2+m_2\int_0^t\int_{\Rd}\int_{\Rd}
+      G_{t-s}(x-z)G_{t-s}(y-z')f(z-z')\\[-2pt]
+ &\hspace{38mm}\cdot\E[\sigma(u(s,z))\sigma(u(s,z'))]\dd z\dd z'\dd s .
+\end{align*}
+The cross terms with $\eta$ vanish by centering. The last expectation
+is at least $L_\sigma^2 H(s,z,z')$ by \eqref{e:sigmalower}.
+Both $G$ and $f$ are nonnegative. By stationarity, the function
+\[
+   H_\beta(x-y)=\int_0^\infty \e^{-\beta t}H(t,x,y)\dd t
+\]
+depends only on the difference and may take the value $+\infty$.
+For a nonnegative measurable $P$ put
+\begin{equation}\LeanMarkDisplay{Top}{Covered}\label{e:Top}
+ (\cT_\beta P)(r)=\int_0^\infty \e^{-\beta s}
+   \int_{\Rd}\int_{\Rd}(fP)(r-v+w)\,G_s(\dd v)G_s(\dd w)\dd s .
+\end{equation}
+Tonelli's theorem gives $H_\beta\ge\eta^2/\beta+c\,\cT_\beta H_\beta$.
+Iteration gives, for each $n\ge0$,
+\begin{equation}\LeanMarkDisplay{Hiter}{Covered}\label{e:Hiter}
+ H_\beta\ge\frac{\eta^2}{\beta}\sum_{j=0}^n c^j \cT_\beta^j\ind ,
+ \qquad \ind(r)=1 .
+\end{equation}
+
+\topic{Fourier representation of the iterates}
+Suppose $P\ge0$ and $P(r)=\int\e^{\ii\zeta\cdot r}\rho_0(\dd\zeta)$
+for a finite positive measure $\rho_0$. Then
+\begin{equation}\LeanMarkDisplay{Tspectral}{Covered}\label{e:Tspectral}
+ (\cT_\beta P)(r)=\int_{\Rd}\int_{\Rd}
+ \e^{\ii(\xi+\zeta)\cdot r}\cI_\beta(\xi+\zeta)
+                 \mu(\dd\xi)\rho_0(\dd\zeta).
+\end{equation}
+To see this, fix $s$ with $J_2(s)<\infty$ and insert one exponential
+$\e^{\ii\zeta\cdot(r-v+w)}$ in \eqref{e:Top}. By \eqref{e:autocorr},
+the spatial integral is the inner product of the convolutions with
+$\kappa$ of the two measures $G_s(x-\dd z)$ and $G_s(y-\dd z)$,
+each multiplied by $\e^{\ii\zeta\cdot z}$. Each convolution has squared
+$L^2$ norm at most $J_2(s)$, since the phase has modulus one.
+By Plancherel's theorem and the symmetry of $\mu$ the inner product is
+\[
+  \int_{\Rd}\e^{\ii(\xi+\zeta)\cdot r}
+              |\wh G_s(\xi+\zeta)|^2\mu(\dd\xi),\qquad r=x-y .
+\]
+Its integral in absolute value before cancellation is bounded by
+$J_2(s)$, by the same argument with $x=y$. Since
+$\int_0^\infty\e^{-\beta s}J_2(s)\dd s=\int\cI_\beta\dd\mu<\infty$,
+we may integrate in $s$ and $\zeta$. This proves \eqref{e:Tspectral}
+and shows that the new spectral measure is finite.
+
+
+\contpage{The lower bound on a box}
+{\noindent\Large\bfseries The lower bound on a box\par\medskip}
+\noindent
+Starting with $\rho_0=\delta_0$ in \eqref{e:Tspectral} and iterating,
+we obtain $Q_0(\beta)=1$ and, for $n\ge1$,
+\begin{equation}\LeanMarkDisplay{Q}{Covered}\label{e:Q}
+ Q_n(\beta):=(\cT_\beta^n\ind)(0)
+ =\int_{(\Rd)^n}\prod_{j=1}^n \cI_\beta(\xi_1+\cdots+\xi_j)
+                      \prod_{j=1}^n\mu(\dd\xi_j).
+\end{equation}
+Use this monotone representative in the density $g=\rd h^2$ of $\mu$. As in the correction
+of Foondun and Khoshnevisan~\cite{FKErr}, change variables to
+$\zeta_j=\sum_{i=1}^j\xi_i$, with $\zeta_0=0$. The Jacobian is one.
+Restrict each $\zeta_j$ to $D_{\mathbf a}$. For all $j,k$,
+$|\zeta_j^{(k)}-\zeta_{j-1}^{(k)}|\le|\zeta_j^{(k)}|$.
+Hence $g(\zeta_j-\zeta_{j-1})\ge g(\zeta_j)$ and
+\begin{equation}\LeanMarkDisplay{Qbox}{Covered}\label{e:Qbox}
+ Q_n(\beta)\ge
+ \left(\int_{D_{\mathbf a}}\cI_\beta(\xi)\mu(\dd\xi)\right)^n .
+\end{equation}
+By \eqref{e:Hiter}, \eqref{e:Qbox} and \eqref{e:lapG},
+\begin{equation}\LeanMarkDisplay{geometric}{Covered}\label{e:geometric}
+ H_\beta(0)\ge\frac{\eta^2}{\beta}\sum_{n=0}^\infty
+ \begin{cases}
+  \big[c\,\Upsilon_{\mathbf a}(\beta)\big]^n
+       &\text{for the heat equation},\\[3pt]
+  \big[\dfrac{c}{2\beta}\,\Upsilon_{\mathbf a}(\beta^2/4)\big]^n
+       &\text{for the wave equation}.
+ \end{cases}
+\end{equation}
+As $q\downarrow0$, $\Upsilon_{\mathbf a}(q)\uparrow\Upsilon_{\mathbf a}(0)$.
+By \eqref{e:lowcond} we can choose $\beta>0$ so that the ratio of the
+series is greater than one. Hence $H_\beta(0)=\infty$. If
+$\gbar(2)<\beta$, choose $b'<\beta$ above $\gbar(2)$. Then
+$\E|u(t,x)|^2\le\e^{b't}$ for all sufficiently large $t$. Together
+with \eqref{e:class} this implies $H_\beta(0)<\infty$, a contradiction.
+Thus $\gbar(2)\ge\beta>0$.\hfill$\square$
+
+\LeanMark{r62}{Covered}
+\entry{r62}{Corollary}{6.2}{1957}{Weak intermittency}
+Suppose $\eta\ne0$, $m_p<\infty$ for every $p\ge2$, and
+\eqref{e:sigmalower} holds. Then $u$ is weakly intermittent in the
+following cases.
+\begin{enumerate}
+ \item Heat equation, $d=1$ and $\kappa=H_{1,\alpha/2}$, $\alpha>0$.
+ \item Wave equation, $d=1,2$ and $\kappa=H_{d,\alpha/2}$, $\alpha>0$.
+ \item Wave equation, $d=1$ and either $\kappa=R_{1,\alpha/2}$,
+ $0<\alpha<1$, or $\kappa=B_{1,\alpha}$, $\alpha>0$.
+\end{enumerate}
+\begin{proof}
+Examples~\ref{bj:ex17} and~\ref{bj:ex18} give $\gbar(p)<\infty$ for
+all $p\ge2$. In the Bessel case replace the parameter of \ex{ex18}
+by $2\alpha$. Set $h(0)=+\infty$ for Riesz color. In each case $h$ satisfies
+the monotonicity assumption and
+$\Upsilon_{\mathbf a}(0)>0$. For the heat equation, as $a\downarrow0$,
+\[
+ \Upsilon_a(0)=\frac{1}{2\pi}\int_a^{2a}
+        \frac{\e^{-\alpha\xi^2/2}}{\xi^2}\dd\xi
+ \ge\frac{\e^{-2\alpha a^2}}{8\pi a}\longrightarrow\infty .
+\]
+Thus \eqref{e:lowcond} holds. Apply \thm{r61}.
+\end{proof}
+
+
+% 7
+\chapterpage{The parabolic and hyperbolic Anderson models}{anderson}
+Suppose that \eqref{e:D} holds. We take $b=0$ and $\sigma(r)=\lambda r$,
+where $\lambda\ne0$. With the initial conditions in \eqref{e:operators},
+the mild equation is
+\begin{equation}\LeanMarkDisplay{am}{Defined}\label{e:am}
+ u(t,x)=\eta+\lambda\int_0^t\int_{\Rd}
+                     G_{t-s}(x-y)u(s,y)X(\dd s,\dd y) .
+\end{equation}
+We call \eqref{e:am} the parabolic Anderson model for the heat equation
+in dimension $d\ge1$, and the hyperbolic Anderson model for the wave
+equation in dimensions $d=1,2$. In both cases $G_s$ has a density
+for $s>0$. We allow $\eta=0$ in the expansion \eqref{e:uexp} and in
+\eqref{e:second}. For the assertions on growth we take $\eta\ne0$.
+
+\displaytitle{Multiple Poisson integrals}
+Let $\fH=L^2(\cZ,\mf)$ and $\fH^{\otimes n}=L^2(\cZ^n,\mf^{\otimes n})$.
+We denote its symmetric subspace by $\fH^{\odot n}$. For $n=0$ both
+spaces are $\R$. Write $\Sym_n$ for the average over all permutations
+of the $n$ variables. We use real kernels.
+
+Let $I_n$ be the multiple integral of order $n$ with respect to $\Nt$.
+For pairwise disjoint sets $A_i\subset\cZ$ of finite intensity,
+\[
+ I_n(\ind_{A_1}\otimes\cdots\otimes\ind_{A_n})
+            =\prod_{j=1}^n\Nt(A_j).
+\]
+We set $I_0(c)=c$ and $I_n(h)=I_n(\Sym_n h)$. The isometry and
+the chaos expansion on Poisson space give, for symmetric kernels,
+\begin{align}
+ \LeanMarkDisplay{multi}{Covered} \E[I_n(h) I_j(k)]&=
+ \begin{cases}n!\pair{h}{k}_{\fH^{\otimes n}}& n=j,\\
+               0& n\ne j,\end{cases}\label{e:multi}\\
+ F&=\sum_{n=0}^\infty I_n(f_n),\quad
+ f_0=\E F,\quad f_n\in\fH^{\odot n},\qquad
+ \E F^2=\sum_{n=0}^\infty n!\norm{f_n}^2 .
+ \label{e:chaos}
+\end{align}
+Here $F\in L^2(\Omega,\sigma(N),\PP)$, with completion understood.
+The kernels are unique in their $L^2$ spaces and the series converges
+in $L^2(\Omega)$. We use the Poisson chaos theorem in~\cite[Chapters 12
+and 18]{LP}.
+
+\topic{The derivative and its adjoint}
+For $F$ as in \eqref{e:chaos} let
+\begin{equation}\LeanMarkDisplay{diff}{Covered}\label{e:diff}
+ D_\zeta F=\sum_{n\ge1}n I_{n-1}(f_n(\cdot,\zeta)),\qquad
+ F\in\dom D\ \Longleftrightarrow\
+       \sum_{n\ge1}n\,n!\norm{f_n}^2<\infty .
+\end{equation}
+For $F\in\dom D$, the series converges in $L^2(\Omega,\fH)$ by
+\eqref{e:multi} and in $L^2(\Omega)$ for $\mf$-a.e. $\zeta$ by
+orthogonality and Tonelli's theorem. Let $V\in L^2(\Omega,\fH)$ have
+a $\sigma(N)\otimes\cB(\cZ)$-measurable representative up to
+$\PP\otimes\mf$-null sets. The divergence $\delta$ is the adjoint of
+$D$. Thus $V\in\dom\delta$ if there is a $Y\in L^2(\Omega,\sigma(N),\PP)$
+such that $\E[FY]=\E\pair{DF}{V}_{\fH}$ for all $F\in\dom D$.
+In this case $\delta(V)=Y$.
+
+\contpage{The divergence and the predictable integral}
+{\noindent\Large\bfseries The divergence and the predictable integral\par}
+\LeanMark{r71}{Covered}
+\entry{r71}{Lemma}{7.1}{1960}{Domain of the divergence}
+Let $V\in L^2(\Omega,\fH)$ and write
+\[
+  V(\zeta)=\sum_{n\ge0}I_n(h_n(\cdot\,;\zeta)),\qquad
+  h_n\in\fH^{\odot n}\otimes\fH,\quad h_0(\zeta)=\E V(\zeta).
+\]
+For $\zetaB=(\zeta_1,\ldots,\zeta_{n+1})$, denote by
+$\zetaB_{\setminus i}$ the tuple with its $i$th entry omitted. Put
+\begin{equation}\label{e:sym}
+ \wt h_n(\zetaB)=\Sym_{n+1}h_n(\zetaB)
+   =\frac{1}{n+1}\sum_{i=1}^{n+1}h_n(\zetaB_{\setminus i}\,;\zeta_i).
+\end{equation}
+Then
+\begin{equation}\label{e:domain}
+ V\in\dom\delta\quad\Longleftrightarrow\quad
+        \sum_{n\ge0}(n+1)!\norm{\wt h_n}_{\fH^{\otimes(n+1)}}^2<\infty .
+\end{equation}
+In this case $\delta(V)=\sum_{n\ge0}I_{n+1}(\wt h_n)$ in $L^2(\Omega)$.
+
+\begin{proof}
+Apply \eqref{e:chaos} in the random variable, with values in $\fH$.
+The formula \eqref{e:sym} follows by grouping permutations according
+to the last argument. In particular $\wt h_0=h_0$.
+For a symmetric test kernel $q$ of order $n+1$, \eqref{e:diff} gives
+\[
+ \E\pair{D I_{n+1}(q)}{V}_{\fH}
+ =(n+1)!\pair{q}{h_n}=(n+1)!\pair{q}{\wt h_n}.
+\]
+Testing also with constants gives $\E\delta(V)=0$ whenever the
+divergence exists. Thus \eqref{e:multi} forces the indicated kernels
+and \eqref{e:domain}. Conversely, under the summability condition
+the series defines an $L^2$ random variable. Duality holds first for
+finite chaos expansions and then for all $F\in\dom D$, by truncating
+\eqref{e:chaos} and \eqref{e:diff}. See also~\cite[Lemma 2.12]{BZ}.
+\end{proof}
+
+\LeanMark{r72}{Covered}
+\entry{r72}{Lemma}{7.2}{1961}{Predictable integrands}
+If $V\in L^2(\Omega,\fH)$ is predictable, then $V\in\dom\delta$ and
+\begin{equation}\label{e:divito}
+       \delta(V)=\int_{\cZ}V(s,y,z)\,\Nt(\dd s,\dd y,\dd z).
+\end{equation}
+\begin{proof}
+First let $V=Y\ind_A$, where $A=(a,b]\times D\times B$ has finite
+intensity and $Y\in L^2(\cF_a)$. The kernels of $Y$ are supported
+on tuples of times at most $a$. This follows by applying the chaos
+theorem to the restriction of $N$ to the past. For a past kernel $q$,
+\[
+ I_n(q)\,\Nt(A)=I_{n+1}\big(\Sym_{n+1}(q\otimes\ind_A)\big).
+\]
+Indeed, the sets are disjoint for elementary past kernels, and independence
+gives the $L^2$ passage to the limit. By \lem{r71} we get \eqref{e:divito}
+for truncations of the chaos expansion of $Y$. The conclusion follows
+by closedness of the adjoint, first for $Y$ and then by predictable
+simple approximation and the It\^o isometry for $V$.
+See~\cite[Lemma 2.9(ii)]{BZ}.
+\end{proof}
+
+
+\subpage{The Poisson chaos expansion}{chaos}
+For $n\ge1$ let $\zeta_j=(t_j,x_j,z_j)\in\cZ$ and put
+\[
+  T_n(t)=\{\tB:0<t_1<\cdots<t_n<t\},\qquad
+  t_{n+1}=t,\quad y_{n+1}=x .
+\]
+For $\tB\in T_n(t)$ set
+\begin{equation}\LeanMarkDisplay{ordered}{Covered}\label{e:ordered}
+ f_n^*(\zetaB\,;t,x)
+ =\eta\lambda^n\left(\prod_{j=1}^n z_j\right)
+  \int_{(\Rd)^n}\prod_{j=1}^n
+  G_{t_{j+1}-t_j}(y_{j+1}-y_j)\kappa(x_j-y_j)\dd\yB .
+\end{equation}
+The spatial integral is finite for $\mf^{\otimes n}$-a.e. marked tuple.
+Set $f_n^*=0$ on the exceptional set and off the simplex, and $f_0^*=\eta$.
+Here $x_j$ is the jump location and $y_j$ is integrated against $G$.
+
+\LeanMark{r73}{Covered}
+\entry{r73}{Theorem}{7.3}{1961}{The symmetric kernels}
+Under the assumptions of \eqref{e:am}, for each $t>0$ and $x\in\Rd$,
+\begin{equation}\label{e:uexp}
+ u(t,x)=\eta+\sum_{n\ge1}I_n(k_n(\cdot\,;t,x)),\qquad
+ k_n(\cdot\,;t,x)=\Sym_n f_n^*(\cdot\,;t,x).
+\end{equation}
+The series converges in $L^2(\Omega)$. The identity of kernels holds
+in $\fH^{\odot n}$. For $n=1$ we have, for $\mf$-a.e. $(s,w,z)$,
+\[
+   k_1((s,w,z)\,;t,x)
+     =\eta\lambda\ind_{\{0<s<t\}}z\,(G_{t-s}*\kappa)(x-w).
+\]
+
+\begin{proof}
+Use the Picard iterates in \eqref{e:picard}. For fixed $(t,x)$ put
+\begin{equation}\LeanMarkDisplay{Vchaos}{Covered}\label{e:Vchaos}
+ V_j^{t,x}(s,w,z)=\ind_{\{0<s<t\}}\,z
+   \int_{\Rd}G_{t-s}(x-y)\kappa(w-y)u_j(s,y)\dd y .
+\end{equation}
+By \eqref{e:liftG} and \eqref{e:class} for $u_j$, this is a predictable
+element of $L^2(\Omega,\fH)$. By \lem{r72},
+\[
+             u_{j+1}(t,x)=\eta+\lambda\delta(V_j^{t,x}).
+\]
+We claim that $u_j$ has the expansion in \eqref{e:uexp} through
+order $j$, starting with $u_0=\eta$. Assume this for $u_j$.
+Project \eqref{e:Vchaos} on chaos $n$, $0\le n\le j$.
+This projection commutes with the integral in $y$. Indeed, the integral
+of the $L^2(\Omega)$ norms is finite for a.e. $(s,w,z)$ by the local
+bound on $u_j$ and \eqref{e:J}. Its square is integrable in $\mf$.
+The projection and the map from chaos $n$ to its kernel are continuous.
+
+After multiplication by $\lambda$, the resulting kernel is
+$f_{n+1}^*$ symmetrized in the first $n$ variables. The new time $s$ is
+the last time. In particular $f_{n+1}^*$ is square integrable, since
+its $n!$ permutations in the first $n$ variables have disjoint time
+supports. Full symmetrization in \lem{r71} gives $k_{n+1}$.
+This proves the claim by induction. Finally $u_j(t,x)\to u(t,x)$
+in $L^2$ by \thm{r51}, so the finite expansions converge to
+\eqref{e:uexp}. Uniqueness follows from \eqref{e:multi}.
+\end{proof}
+
+\subpage{The second moment}{second}
+\LeanMark{r74}{Covered}
+\entry{r74}{Corollary}{7.4}{1962}{A series of nonnegative terms}
+Under the assumptions of \thm{r73}, let $t_{n+1}=t$ and put
+\begin{equation}\label{e:jn}
+  J^{(n)}(t)=\int_{T_n(t)}\int_{(\Rd)^n}
+  \prod_{j=1}^n\big|\wh G_{t_{j+1}-t_j}(\xi_1+\cdots+\xi_j)\big|^2
+               \prod_{j=1}^n\mu(\dd\xi_j)\dd\tB .
+\end{equation}
+Then
+\begin{equation}\label{e:second}
+ \E|u(t,x)|^2=\eta^2\left(1+\sum_{n\ge1}
+                              (m_2\lambda^2)^n J^{(n)}(t)\right).
+\end{equation}
+
+\begin{proof}
+By \eqref{e:multi} and \eqref{e:uexp},
+$\E|u(t,x)|^2=\eta^2+\sum_{n\ge1}n!\norm{k_n}^2$.
+The $n!$ permutations of $f_n^*$ have disjoint supports in the
+time variables, up to a null set. Thus
+\begin{equation}\LeanMarkDisplay{factorial}{Covered}\label{e:factorial}
+ n!\norm{k_n}^2_{\fH^{\otimes n}}
+    =\norm{f_n^*}^2_{\fH^{\otimes n}} .
+\end{equation}
+The integral of $\prod_j z_j^2$ is $m_2^n$. For fixed
+$\tB\in T_n(t)$, set
+\[
+ F_{\tB}(\yB)=\prod_{j=1}^nG_{t_{j+1}-t_j}(y_{j+1}-y_j).
+\]
+Its convolution with $\kappa^{\otimes n}$ is the spatial integral
+in \eqref{e:ordered}. Write $v_j=y_{j+1}-y_j$. Since
+$y_j=x-\sum_{i=j}^n v_i$, the Jacobian is one and
+\[
+ \wh{F_{\tB}}(\xiB)=\e^{-\ii x\cdot\sum_j\xi_j}
+          \prod_{j=1}^n\wh G_{t_{j+1}-t_j}(-\xi_1-\cdots-\xi_j).
+\]
+Here $F_{\tB}$ is integrable. For heat it is a Schwartz function
+and for wave it has compact support. The distributional convolution
+formula therefore holds in either case. Since the kernels $G_s$ are
+real, Plancherel's theorem gives
+\[
+ \int_{(\Rd)^n}|F_{\tB}*\kappa^{\otimes n}|^2\dd\xB
+    =\int_{(\Rd)^n}|\wh{F_{\tB}}(\xiB)|^2\prod_{j=1}^n\mu(\dd\xi_j).
+\]
+Each factor $\mu$ includes $(2\pi)^{-d}$. The equality holds also
+with both sides infinite by \lem{ra1} and injectivity on $\cS'$.
+Integration in $\tB$ gives \eqref{e:second} for $\eta\ne0$.
+The integrals $J^{(n)}(t)$ do not depend on $\eta$, and are finite
+by taking $\eta=1$. For $\eta=0$ the solution vanishes.
+\end{proof}
+
+\topic{The Laplace transform}
+For $\eta\ne0$ and $\beta>0$, Tonelli's theorem gives
+\begin{equation}\LeanMarkDisplay{lapseries}{Covered}\label{e:lapseries}
+ \int_0^\infty\e^{-\beta t}\E|u(t,x)|^2\dd t
+   =\frac{\eta^2}{\beta}\sum_{n=0}^\infty(m_2\lambda^2)^n Q_n(\beta) .
+\end{equation}
+Indeed, the change of variables from $(t_1,\ldots,t_n,t)$ to
+$(t_1,t_2-t_1,\ldots,t-t_n)$ has Jacobian one. Integrating in $t_1$
+gives $1/\beta$. The other $n$ integrals give \eqref{e:Q}.
+
+
+\contpage{Intermittency and comparison with Gaussian noise}
+{\noindent\Large\bfseries Intermittency for the Anderson models\par}
+\LeanMark{r75}{Covered}
+\entry{r75}{Corollary}{7.5}{1963}{Positivity of the upper exponent}
+Suppose $\eta\ne0$ and $\lambda\ne0$. Under \eqref{e:D}, suppose
+$h$ satisfies the symmetry and monotonicity conditions of \thm{r61}.
+If there is a box $D_{\mathbf a}$ such that
+\begin{equation}\label{e:amcond}
+ \begin{aligned}
+  m_2\lambda^2\,\Upsilon_{\mathbf a}(0)&>1
+                             &&\text{for the heat equation},\\
+  \Upsilon_{\mathbf a}(0)&>0 &&\text{for the wave equation},
+ \end{aligned}
+\end{equation}
+then the solution of \eqref{e:am} satisfies $\gbar(2)>0$.
+\begin{proof}
+In \eqref{e:lapseries} apply the lower bound \eqref{e:Qbox}.
+We obtain \eqref{e:geometric} with $c=m_2\lambda^2$. The last step
+of the proof of \thm{r61} applies verbatim. The identity
+\eqref{e:lapseries} is what allows us to dispense with the sign
+condition \eqref{e:sigmalower}.
+\end{proof}
+
+\LeanMark{r76}{Covered}
+\entry{r76}{Corollary}{7.6}{1963}{Weak intermittency}
+Suppose $\eta\ne0$, $\lambda>0$ and $m_p<\infty$ for every $p\ge2$.
+Then the solution of \eqref{e:am} is weakly intermittent in all the
+cases of \cor{r62}.
+\begin{proof}
+The calculation in the proof of \cor{r62} gives \eqref{e:amcond}.
+Apply \cor{r75} for the lower bound and Examples~\ref{bj:ex17}
+and~\ref{bj:ex18} for the upper bounds.
+\end{proof}
+
+\displaytitle{Comparison with Gaussian noise}
+On a possibly different filtered probability space take Gaussian white
+noise $W_0$ with future increments independent of the past. Put
+$W(\varphi)=W_0(\varphi*\kappa)$, with convolution in space. Then
+\begin{equation}\LeanMarkDisplay{gauss}{Covered}\label{e:gauss}
+ \E[W(\varphi)W(\psi)]
+ =\int_0^\infty\int_{\Rd}
+      \wh\varphi(s,\xi)\overline{\wh\psi(s,\xi)}\mu(\dd\xi)\dd s
+\end{equation}
+for real tests. For $\theta>0$ let $u_\theta$ be the predictable mild
+solution in \eqref{e:class}, with the same initial data, of
+\begin{equation}\LeanMarkDisplay{gaussam}{Covered}\label{e:gaussam}
+                   \cL u_\theta=\theta u_\theta\dot W .
+\end{equation}
+In the notation of \eqref{e:am} we have
+\begin{equation}\LeanMarkDisplay{compare}{Covered}\label{e:compare}
+  \E|u(t,x)|^2=\E|u_\theta(t,x)|^2
+     \qquad\text{when }\theta^2=m_2\lambda^2 .
+\end{equation}
+
+Indeed, let $C_j(t,x,y)=\E[u_j(t,x)u_j(t,y)]$ for the Picard
+iterates of \eqref{e:am}. Then $C_0=\eta^2$ and
+\begin{align*}
+ C_{j+1}(t,x,y)=\eta^2+m_2\lambda^2\int_0^t\int_{\Rd}\int_{\Rd}
+ &G_{t-s}(x-z)G_{t-s}(y-z')\\[-2pt]
+ &{}\cdot f(z-z')C_j(s,z,z')\dd z\dd z'\dd s .
+\end{align*}
+By the Gaussian isometry the recursion for \eqref{e:gaussam} has
+$\theta^2$ in place of $m_2\lambda^2$. The two recursions agree
+under \eqref{e:compare}. Take $x=y$ and pass to the $L^2$ limits
+using \thm{r51} and the Gaussian existence theorem~\cite{Dalang,DalangErr}.
+The comparison concerns the second moments only.
+
+\subpage{The second-order Lyapunov exponent}{exponents}
+For $k\ge1$ put $\cF_k^1=\{g\in H^1(\R^k;\R):\norm g_{L^2(\R^k)}=1\}$.
+Define the variational constants
+\begin{align}
+ \LeanMarkDisplay{E}{Covered} \cE(f)&=\sup_{g\in\cF_d^1}
+       \left\{\int_{\Rd} f(x)g(x)^2\dd x
+             -\frac12\int_{\Rd}|\nabla g(x)|^2\dd x\right\},\label{e:E}\\
+ \cE_2(f)&=\sup_{g\in\cF_{2d}^1}
+       \left\{\int_{\R^{2d}} f(x_1-x_2)g(\xB)^2\dd\xB
+             -\frac12\int_{\R^{2d}}|\nabla g(\xB)|^2\dd\xB\right\}.
+             \label{e:E2}
+\end{align}
+In \eqref{e:E2}, $\xB=(x_1,x_2)$ and the gradient is taken in
+both variables. We write $a$ for the exponent of spatial homogeneity,
+reserving $\alpha$ for the order of a Riesz kernel. In \eqref{e:hom}
+and \eqref{e:kappascale} the equalities hold for a.e. $x$ for each
+fixed $c>0$. A nonzero kernel is one that does not vanish a.e.
+
+\LeanMark{r77}{Covered}
+\entry{r77}{Theorem}{7.7}{1964}{Homogeneous Gaussian covariance}
+Let $\eta\ne0$ and $\theta>0$. Suppose \eqref{e:D} holds and
+\begin{equation}\label{e:hom}
+ f(cx)=c^{-a}f(x),\qquad c>0,\qquad 0<a<\min(d,2).
+\end{equation}
+For the solution of \eqref{e:gaussam}, in the dimensions of
+\eqref{e:am}, we have
+\begin{align}
+ \lim_{t\to\infty}\frac1t\log\E|u_\theta(t,x)|^2
+    &=\theta^{4/(2-a)}\,2^{-a/(2-a)}\cE(f)
+                    &&\text{for heat},\label{e:GaussH}\\
+ \limsup_{t\to\infty}\frac1t\log\E|u_\theta(t,x)|^2
+    &=\theta^{2/(3-a)}\,2^{\frac{2-3a}{6-2a}}\,
+             \cE(f)^{\frac{2-a}{6-2a}}
+                    &&\text{for wave}.\label{e:GaussW}
+\end{align}
+
+\begin{proof}
+Linearity gives $u_\theta=\eta u_\theta^{(1)}$, where the superscript
+denotes unit initial value. The contribution of $\eta$ to the quotient
+is $t^{-1}\log\eta^2\to0$. The noise $\theta W$ has spatial covariance
+$\theta^2 f$. Put $q=\theta^2$.
+
+For heat we use the constant initial data result of Huang, L\^e and
+Nualart~\cite{HLN} for two particles, which gives the limit
+$\cE_2(qf)$. For wave we use \cite[Theorem 1.1, case (i)]{BS},
+which gives the upper limit $2^{(2-3a)/(6-2a)}\cE(qf)^{(2-a)/(6-2a)}$.
+Their assumptions hold since $qf$ is nonnegative and locally integrable
+and $q\mu$ satisfies \eqref{e:D}.
+
+For $g\in\cF_d^1$ the map $g(x)\mapsto r^{d/2}g(rx)$ preserves the
+constraint. It multiplies the potential term by $r^a$ and the
+Dirichlet term by $r^2$. Take $r=q^{1/(2-a)}$ to obtain
+\begin{equation}\LeanMarkDisplay{scaling}{Covered}\label{e:scaling}
+       \cE(qf)=q^{2/(2-a)}\cE(f),\qquad
+       \cE_2(qf)=2^{-a/(2-a)}\cE(qf) .
+\end{equation}
+For the second equality set $v=(x_1-x_2)/\sqrt2$,
+$w=(x_1+x_2)/\sqrt2$. The potential becomes $q2^{-a/2}f(v)$.
+Apply the one-variable supremum to each $v$-section, after normalization,
+and drop the nonpositive gradient term in $w$. Conversely, use products
+$g(v)R^{-d/2}h(w/R)$ with $g,h\in\cF_d^1$ and let $R\to\infty$.
+This gives $\cE_2(qf)=\cE(q2^{-a/2}f)$. Substitution proves both formulas.
+\end{proof}
+
+
+\contpage{Homogeneous spatial kernels}
+{\noindent\Large\bfseries Homogeneous spatial kernels\par\medskip}
+\noindent
+If $f$ is nonzero and homogeneous of degree $-a$ with $a>0$, then
+local integrability forces $a<d$. Indeed, the integral of $f$ over
+$2^{-j}\{1\le |x|<2\}$ is $2^{-j(d-a)}$ times its integral over the
+original annulus. The Fourier relation \eqref{e:pairing} shows that
+$\mu(cD)=c^a\mu(D)$ for Borel $D$ and $c>0$. Thus the contribution
+of $2^j\{1\le|\xi|<2\}$ to \eqref{e:D} is comparable to $2^{j(a-2)}$
+for $j\ge0$. This gives $a<2$. In the degenerate case $f=0$ the
+solution of \eqref{e:gaussam} is the constant $\eta$ and its exponent
+is zero for $\eta\ne0$.
+
+\LeanMark{r78}{Covered}
+\entry{r78}{Corollary}{7.8}{1964}{Homogeneous kernel for the L\'evy noise}
+Let $\eta\ne0$, $\lambda>0$ and suppose \eqref{e:D} holds. Suppose that
+for some $0<\alpha<d$,
+\begin{equation}\label{e:kappascale}
+ \kappa(cx)=c^{-(d-\alpha/2)}\kappa(x),\qquad c>0 .
+\end{equation}
+Let $a=d-\alpha$, with $a<2$ for nonzero color. For the solution
+of \eqref{e:am} with nonzero color,
+\begin{align}
+ \lim_{t\to\infty}\frac1t\log\E|u(t,x)|^2
+  &=(m_2\lambda^2)^{2/(2-a)}\,2^{-a/(2-a)}\cE(f)
+                  &&\text{for heat},\label{e:LevyH}\\
+ \limsup_{t\to\infty}\frac1t\log\E|u(t,x)|^2
+  &=(m_2\lambda^2)^{1/(3-a)}\,2^{\frac{2-3a}{6-2a}}\,
+          \cE(f)^{\frac{2-a}{6-2a}}
+                  &&\text{for wave}.\label{e:LevyW}
+\end{align}
+
+\begin{proof}
+In \eqref{e:autocorr} make the change of variables $w=cv$. By
+\eqref{e:kappascale},
+\[
+ f(cx)=c^d c^{-2(d-\alpha/2)}
+     \int_{\Rd}\kappa(v)\kappa(v+x)\dd v=c^{-a}f(x).
+\]
+Equivalently, $h(c\xi)=c^{-\alpha/2}h(\xi)$ in the sense of
+distributions and $|h(c\xi)|^2=c^{-\alpha}|h(\xi)|^2$ a.e.
+Hence \eqref{e:hom} holds. Use \eqref{e:compare} and substitute
+$\theta=\sqrt{m_2}\lambda$ in \eqref{e:GaussH} and \eqref{e:GaussW}.
+If $\kappa=0$ a.e., then $u(t,x)=\eta$ and the exponent is zero.
+\end{proof}
+
+\topic{The coefficient of the noise}
+In \eqref{e:second} the factor attached to one time step is
+$m_2\lambda^2$. In the corresponding Gaussian series it is $\theta^2$.
+Thus one can use either the coefficient $\theta$ with covariance $f$
+or the coefficient $1$ with covariance $\theta^2 f$. In both conventions
+\eqref{e:scaling} applies with $q=\theta^2$. For example, the power of
+$\theta$ in the wave formula is obtained from
+\[
+ \big((\theta^2)^{2/(2-a)}\big)^{(2-a)/(6-2a)}
+     =\theta^{2/(3-a)}.
+\]
+We have kept the upper limit in \eqref{e:LevyW}. When $f$ is a Riesz
+kernel the result used below gives a limit for both equations.
+
+\contpage{The Riesz covariance}
+{\noindent\Large\bfseries The Riesz covariance\par\medskip}
+\noindent
+Let $f=R_{d,\alpha}$, $0<\alpha<d$, and let $a=d-\alpha<2$.
+By \ex{ex4}, $\mu(\dd\xi)=\rd|\xi|^{-\alpha}\dd\xi$. Define
+\begin{equation}\LeanMarkDisplay{rho}{Covered}\label{e:rho}
+ \rho=\frac1{(2\pi)^d}
+   \sup_{\snorm{g}{2}=1}
+    \int_{\Rd}\int_{\Rd}
+       \frac{g(\xi)g(\zeta)\,|\xi-\zeta|^{-\alpha}}
+          {\sqrt{1+|\xi|^2}\sqrt{1+|\zeta|^2}}\dd\xi\dd\zeta .
+\end{equation}
+The supremum is over real $g$. Replacing $g$ by $|g|$ can only
+increase the integral. The constant is finite by the Riesz result
+of Balan and Song~\cite{BS}, with the normalization given below.
+
+\LeanMark{r79}{Covered}
+\entry{r79}{Theorem}{7.9}{1965}{The Gaussian equation with Riesz covariance}
+Let $\eta\ne0$ and $\theta>0$. Under the preceding conditions,
+the solution of \eqref{e:gaussam} satisfies
+\begin{equation}\label{e:Griesz}
+ \lim_{t\to\infty}\frac1t\log\E|u_\theta(t,x)|^2
+  =\begin{cases}
+     (\theta^2\rho)^{2/(2-a)} &\text{for heat},\\[2pt]
+     (2^{1-a}\theta^2\rho)^{1/(3-a)} &\text{for wave}.
+    \end{cases}
+\end{equation}
+
+\begin{proof}
+In \cite[Theorem 1.3]{BS} the covariance is $|x|^{-a}$ and the initial
+value is one. Write $c=C_{d,\alpha}$ as in \eqref{e:riesz}. The spectral
+measure of $|x|^{-a}$ is $c^{-1}\mu$. Hence the variational constant
+in that theorem is $\rho/c$. Its powers for heat and wave are
+$2/(2-a)$ and $1/(3-a)$, respectively, with the factor $2^{1-a}$
+inside the wave power.
+
+For clarity, the dependence on the multiplier of the covariance also
+follows directly from \eqref{e:jn}. With spectral measure $c^{-1}\mu$,
+put $t_j=ts_j$. For heat, put $\xi_j=t^{-1/2}\zeta_j$.
+The time variables give $t^n$, the spectral measures give $t^{-na/2}$
+and the Fourier factors reduce to those at time one. For wave, put
+$\xi_j=t^{-1}\zeta_j$. The corresponding factors are $t^n$,
+$t^{-na}$ and $t^{2n}$ by \eqref{e:waveFT}. Thus the $n$th time
+integral is its value at one times $t^{n\delta}$, where
+\[
+             \delta=1-a/2\quad\text{for heat},\qquad
+             \delta=3-a\quad\text{for wave}.
+\]
+Multiplying the covariance by $q$ multiplies term $n$ by $q^n$,
+which replaces $t$ by $q^{1/\delta}t$ in the second moment.
+The limit is therefore multiplied by $q^{1/\delta}$. Take
+$q=\theta^2 c$. The factor $c$ cancels and the initial factor
+$\eta^2$ contributes zero to the limit.
+\end{proof}
+
+\LeanMark{r710}{Covered}
+\entry{r710}{Corollary}{7.10}{1965}{The Anderson models with Riesz color}
+Take $\kappa=R_{d,\alpha/2}$ with $0<\alpha<2$, $0<\alpha<d$ and
+$a=d-\alpha<2$. If $\eta\ne0$ and $\lambda>0$, then
+\begin{equation}\label{e:Lriesz}
+ \lim_{t\to\infty}\frac1t\log\E|u(t,x)|^2
+  =\begin{cases}
+     (m_2\lambda^2\rho)^{2/(2-a)}&\text{for heat},\\[2pt]
+     (2^{1-a}m_2\lambda^2\rho)^{1/(3-a)}&\text{for wave}.
+    \end{cases}
+\end{equation}
+\begin{proof}
+Use $f=R_{d,\alpha}$ in \eqref{e:compare} and apply \thm{r79}
+with $\theta^2=m_2\lambda^2$.
+\end{proof}
+
+
+% Appendix A
+\clearpage
+\appendix
+\chapterpage{Two auxiliary lemmas}{aux}
+We use the Fourier convention \eqref{e:ft}. The distinction between
+the distribution pairing and the complex $L^2$ inner product is relevant
+in the first lemma.
+
+\LeanMark{ra1}{Covered}
+\entry{ra1}{Lemma}{A.1}{1966}{Plancherel's theorem for distributions}
+Let $U\in\cS'(\Rd)$ and suppose that $\wh U=h$ as distributions for
+some $h\in L^2(\Rd;\mathbb C)$. Then $U$ is represented by a unique
+element $g\in L^2(\Rd;\mathbb C)$ and $\wh g=h$ in $L^2$.
+\begin{proof}
+By Plancherel's theorem, there is a unique $g\in L^2(\Rd;\mathbb C)$
+with $\wh g=h$. For $\varphi\in\cS$, the inversion formula gives
+\begin{equation}\LeanMarkDisplay{A1}{Covered}\label{e:A1}
+ \pair{U}{\varphi}
+  =\pair{\wh U}{\FT^{-1}\varphi}
+  =\rd\int_{\Rd}h(\xi)\wh\varphi(-\xi)\dd\xi .
+\end{equation}
+Choose $g_j\in\cS$ tending to $g$ in $L^2$. Then $\wh g_j\to h$
+in $L^2$. For the Schwartz functions we have
+\[
+ \int_{\Rd}g_j(x)\varphi(x)\dd x
+   =\rd\int_{\Rd}\wh g_j(\xi)\wh\varphi(-\xi)\dd\xi .
+\]
+Pass to the limit by Cauchy--Schwarz and use \eqref{e:A1}.
+This identifies the distribution $U$ with $g$.
+\end{proof}
+
+\LeanMark{ra2}{Covered}
+\entry{ra2}{Lemma}{A.2}{1966}{Predictability with a spatial variable}
+Let $\cP$ be the predictable $\sigma$-field on $\Omega\times\Rp$.
+Let $\cP^{(d)}$ be the $\sigma$-field generated by the elementary
+predictable fields of Section~\ref{sec:white}, including the initial
+fields $Y\ind_{\{0\}}\ind_D$ with $Y$ bounded and $\cF_0$-measurable.
+Then
+\begin{equation}\label{e:A2}
+        \cP^{(d)}=\cP\otimes\cB(\Rd) .
+\end{equation}
+The same assertion holds on restriction to positive times, omitting
+the initial fields.
+
+\begin{proof}
+Every generator is measurable for the product $\sigma$-field.
+Conversely, $\cP$ is generated by $F\times(a,b]$, $0\le a<b$,
+$F\in\cF_a$, and $F\times\{0\}$, $F\in\cF_0$.
+Fix a bounded Borel set $D$. The class of $A\in\cP$ such that
+$A\times D\in\cP^{(d)}$ contains these generators by taking
+$Y=\ind_F$. It contains $\Omega\times\Rp$ by a countable union and
+is closed under complements and countable unions. It therefore equals
+$\cP$. For an arbitrary Borel set $D$ take the increasing union of
+$D\cap[-n,n]^d$. This proves the reverse inclusion. The same argument
+on $(0,\infty)$ uses only the first family of generators.
+\end{proof}
+
+\topic{The jump size}
+For a marked integrand one obtains $\cP\otimes\cB(\Rd)\otimes\cB(\Rz)$
+by adjoining indicators of Borel sets of jump sizes. In the $L^2$
+construction, sets of finite $\nu$-measure suffice, since
+$\{1/n\le|z|\le n\}$ increase to $\Rz$ and each has finite measure.
+The time slice at zero has zero intensity. It matters for statements
+about $\sigma$-fields on the full half-line.
+
+
+
+% Appendix B
+\chapterpage{Main corrections}{audit}
+All 31 numbered results of Balan and Jim\'enez~\cite{BJ} remain valid
+with a few corrections to the formulas and hypotheses. We use the
+moment estimates of the article.
+
+\medskip
+\begingroup
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.4}
+\noindent\begin{tabularx}{\linewidth}{@{}L{.245\linewidth}L{.16\linewidth}Y@{}}
+\textit{Result} & \textit{Journal pages} & \textit{Main changes}\\[2pt]
+\ex{ex2} & 1918--1920 & $B_s=\theta s+\sigma_0W_s$, \quad $\Var U(A)=(\sigma_0^2+v\theta^2)|A|$.\\
+\thm{r41}(a) & 1941--1942 & For $p>2$ we require $G_t\ge0$.\\
+\prop{r55} & 1951--1952 & We assume $\norm Z_{\beta,p}<\infty$.\\
+\thm{r61} & 1955--1958 & We assume $\eta\ne0$. Either sign is allowed.
+\end{tabularx}
+\endgroup
+
+\medskip
+In \ex{ex12} we restrict the wave equation to $d\le3$. For $p>2$
+the proof uses \thm{r41}(a), which requires $G_t$ to be a positive
+measure. The wave kernel has this property precisely in dimensions
+$1,2,3$.
+
+In \thm{r61} we assume $\eta\ne0$ to exclude the trivial solution.
+Indeed, if $\eta=0$ and $\sigma(r)=L_\sigma|r|$, then $u\equiv0$,
+so the second moment cannot grow. The existence and uniqueness
+result in \thm{r51} holds for all $\eta\in\R$.
+
+% Appendix C
+\par\vspace{21pt}
+\section{Lean 4 formalization}\label{sec:formal}
+\running{Appendices B and C}
+\begingroup
+\setlength{\parskip}{3pt}
+For each result we first fixed the objects, the hypotheses and the
+conclusion. We then wrote the statement in Lean, proved it and compared
+the statement printed by Lean with the one in these notes.
+A \emph{declaration} is a named definition or result in a Lean file.
+The \emph{type} of a theorem specifies its variables, hypotheses and
+conclusion. Several declarations may be needed for one theorem.
+
+\subsection{Coverage by result}\label{sec:coverage}
+Select the mark below a journal page number to open the corresponding
+row on pages~\pageref{sec:table1}--\pageref{sec:table8}. Select the result
+in the first column to return to its statement. A mark also applies to
+the formulas in that statement. A separate mark beside a display refers
+to that formula or to the two formulas listed together.
+
+\emph{Covered} means that Lean proves the assertion indicated in the
+last column under the hypotheses of these notes. \emph{Defined} identifies
+a definition or a hypothesis used in the proofs.
+
+Each row gives one or more Lean names with files and line numbers. Prefix
+the name with \code{BJ2026.} and look for the file in \code{BJ2026/}.
+The full lists of sources for the 67 entries and 135 displays are in
+\code{FORMALIZATION.md} and \code{EQUATIONS.md}. The file
+\code{STATEMENTS.md} gives the principal statements. Open
+\code{CORRESPONDENCE.html} to read the notes beside the types
+printed by Lean.
+
+\proofpage{table1}{The equations, white noise and moments}
+\sourcestart[4.6pt]
+\LeanDisplayRow{introcolor}{\eqref{e:introcolor}}{Spatial convolution and the spectral measure $\mu$}
+\displayloc{introcolor}{angularLaw}{AngularLaw}{21}
+\finishrow
+\LeanDisplayRow{introm}{\eqref{e:introm}}{The space-time integral of $\lvert G_s*\kappa\rvert^p$}
+\displayloc{introm}{kernelMoment}{Lag}{108}
+\finishrow
+\LeanDisplayRow{introcrit}{\eqref{e:introcrit}}{The moment criterion when the energy is positive}
+\displayloc{introcrit}{LinearSolution.criterion}{LinearColumn}{103}
+\finishrow
+\LeanDisplayRow{introspde}{\eqref{e:introspde}}{The equation in its mild form}
+\displayloc{introspde}{Mild}{Equation}{41}
+\finishrow
+\LeanDisplayRow{D}{\eqref{e:D}}{Dalang's condition in angular frequencies}
+\displayloc{D}{dalang_angular}{AngularCondition}{31}
+\finishrow
+\LeanDisplayRow{introlyap}{\eqref{e:introlyap}}{The two limits for the Riesz kernel, with $d\le2$ for waves}
+\displayloc{introlyap}{levyRiesz}{AndersonRate}{79}
+\finishrow
+\LeanDisplayRow{operators}{\eqref{e:operators}}{The free solution for the two sets of initial data}
+\displayloc{operators}{Equation.free}{Equation}{31}
+\finishrow
+\LeanDisplayRow{convs}{\eqref{e:convs}}{The two convolutions over $0<s<t$}
+\displayloc{convs}{Stochastic}{LagDomain}{98}
+\finishrow
+\LeanRow{def1}{The mild equation almost surely at each fixed $(t,x)$}
+\loc{def1}{MildOn}{PhysicalTime}{30}
+\finishrow
+\LeanDisplayRow{class}{\eqref{e:class}}{The uniform second moment bound on each $[0,T]$}
+\displayloc{class}{UniformMoment}{Mild}{28}
+\finishrow
+\LeanDisplayRow{lyap}{\eqref{e:lyap}}{The upper exponent with $\log 0=-\infty$}
+\displayloc{lyap}{lyapunov}{Exponent}{33}
+\finishrow
+\LeanDisplayRow{mr}{\eqref{e:mr}}{The absolute moments of the jump sizes}
+\displayloc{mr}{markMoment}{Moments}{26}
+\finishrow
+\LeanDisplayRow{white}{\eqref{e:white}}{Centered increments on sets of finite measure}
+\displayloc{white}{BasisIncrement.decompose}{IncrementCriterion}{23}
+\finishrow
+\LeanDisplayRow{cf}{\eqref{e:cf}}{The characteristic function of an increment}
+\displayloc{cf}{BasisIncrement.charFun}{CenteredLaw}{67}
+\finishrow
+\LeanRow{ex1}{The Gamma law, including sets of measure zero}
+\loc{ex1}{gammaValue_law}{GammaIncrements}{25}
+\finishrow
+\LeanRow{ex2}{The Brownian time change, drift and variance}
+\loc{ex2}{varianceGamma_time_change}{BrownianTransform}{100}
+\also{ex2}{varianceGammaSecond}{Gamma}{126}
+\finishrow
+\LeanDisplayRow{ito}{\eqref{e:ito}, \eqref{e:isom}}{The compensated integral and its isometry}
+\displayloc{ito}{white_integral}{WhiteIntegral}{48}
+\finishrow
+\LeanRow{r21}{The fixed-time bound with $B_p$ depending only on $p$}
+\loc{r21}{poissonRosenthalAt}{Rosenthal}{98}
+\finishrow
+\LeanDisplayRow{cfphi}{\eqref{e:cfphi}}{The characteristic function for real deterministic integrands}
+\displayloc{cfphi}{WhiteTest.charFun}{CenteredLaw}{86}
+\finishrow
+\LeanRow{r22}{The contribution of the large jumps}
+\loc{r22}{largeJumpWhite}{Criterion}{39}
+\finishrow
+\LeanRow{r23}{The criterion for deterministic integrands, including zero energy}
+\loc{r23}{detMomentIff}{Criterion}{53}
+\also{r23}{detMomentCases}{Criterion}{72}
+\also{r23}{detMomentNonzero}{Criterion}{82}
+\finishrow
+\sourceend
+
+\proofpage{table2}{Fourier transforms and spatial kernels}
+\sourcestart
+\LeanDisplayRow{ft}{\eqref{e:ft}}{The Fourier transform and inversion in angular frequencies}
+\displayloc{ft}{paperFT_inversion}{FourierConvention}{54}
+\finishrow
+\LeanRow{def2}{Tempered functions and the polynomial weight}
+\loc{def2}{tempered}{Tempered}{27}
+\finishrow
+\LeanRow{a1}{The Fourier transforms of $\kappa$ and $f$ as distributions}
+\loc{a1}{A1}{Phase}{72}
+\finishrow
+\LeanDisplayRow{pairing}{\eqref{e:pairing}}{The pairings of $\kappa$ and $f$ with a Schwartz function}
+\displayloc{pairing}{A1.covariance_pairing}{FourierConvention}{84}
+\displayloc{pairing}{SpectralPair.angular_pairing}{FourierConvention}{76}
+\finishrow
+\LeanRow{r24}{Fourier inversion and convolution with a Schwartz function}
+\loc{r24}{SpectralPair.test}{SchwartzConvolution}{24}
+\also{r24}{schwartzConvolution}{SchwartzConvolution}{43}
+\finishrow
+\LeanDisplayRow{inverse}{\eqref{e:inverse}}{Pointwise Fourier inversion for $\varphi*\kappa$}
+\displayloc{inverse}{SpectralPair.convolution_pointwise}{FourierConvention}{92}
+\finishrow
+\LeanDisplayRow{cov}{\eqref{e:cov}}{The covariance at two times for complex Schwartz functions}
+\displayloc{cov}{colored_spectral_pair}{ComplexProcess}{102}
+\finishrow
+\LeanRow{rm1}{The three ranges of the Hurst parameter}
+\loc{rm1}{fractional_noise}{FractionalNoise}{34}
+\finishrow
+\LeanRow{a2}{Spatial representatives, including products of kernels}
+\loc{a2}{SpatialA2}{SpatialCases}{22}
+\finishrow
+\LeanDisplayRow{energy}{\eqref{e:energy}}{The energy identity for nonnegative functions}
+\displayloc{energy}{PositiveSpectrum.positive_energy}{EnergyTruncation}{132}
+\finishrow
+\LeanRow{r25}{Indicators and the covariance on rectangles}
+\loc{r25}{indicatorConvolution}{Indicators}{66}
+\finishrow
+\LeanDisplayRow{covset}{\eqref{e:covset}}{The covariance for bounded Borel sets}
+\displayloc{covset}{IsColored.covariance}{CovarianceSets}{66}
+\finishrow
+\LeanRow{r26}{Space-time tests and the completion in the integral norm}
+\loc{r26}{spacetimeTest}{SpacetimeTest}{82}
+\finishrow
+\LeanDisplayRow{space}{\eqref{e:space}}{Finiteness of the spectral energy for smooth tests}
+\displayloc{space}{spacetimeTest}{SpacetimeTest}{82}
+\finishrow
+\LeanDisplayRow{test}{\eqref{e:test}}{The two representations of the integral and its isometry}
+\displayloc{test}{colored_test_isometry}{FrequencyIntegral}{96}
+\finishrow
+\LeanRow{ex3}{The autocorrelation of the heat kernel}
+\loc{ex3}{heat_auto}{HeatPower}{41}
+\finishrow
+\LeanRow{ex4}{The Riesz convolution, including the diagonal}
+\loc{ex4}{riesz_auto}{KernelSemigroup}{86}
+\finishrow
+\LeanRow{ex5}{The Bessel convolution and its value at zero}
+\loc{ex5}{bessel_auto}{KernelSemigroup}{63}
+\finishrow
+\LeanRow{ex6}{The density, Fourier transform and convolution}
+\loc{ex6}{poisson_auto}{PoissonSemigroup}{78}
+\finishrow
+\LeanRow{ex7}{The hypotheses for each factor and for the product}
+\loc{ex7}{tensor_assumptions}{SpatialCases}{28}
+\finishrow
+\sourceend
+
+\proofpage{table3}{The colored integral and the linear solution}
+\sourcestart[4.6pt]
+\LeanDisplayRow{pzero}{\eqref{e:pzero}}{The spatial quadratic form for elementary integrands}
+\displayloc{pzero}{Plus.inner_physical}{PhysicalSeminorm}{54}
+\finishrow
+\LeanRow{r31}{Density and reduction to white noise in both spaces}
+\loc{r31}{coloredDensity}{ColoredClosure}{105}
+\also{r31}{integralTransfer}{Transfer}{59}
+\also{r31}{CellDomain.integralAt_eq}{WeightedIntegral}{31}
+\finishrow
+\LeanDisplayRow{energyH}{\eqref{e:energyH}}{The identity for $\norm H_0^2$ and the bound $\norm H_0^2\le\norm H_+^2$}
+\displayloc{energyH}{Plus.physical_energy}{PhysicalSeminorm}{80}
+\finishrow
+\LeanRow{rm2}{The spectral completion and its realization by distributions}
+\loc{rm2}{completion_distribution}{PredictableDistribution}{89}
+\finishrow
+\LeanRow{rm3}{The product rules and a counterexample for a random factor}
+\loc{rm3}{MarkCell.product_counterexample}{RandomBlock}{90}
+\finishrow
+\LeanDisplayRow{weighted}{\eqref{e:weighted}}{The integral with weight $Z$ and its isometry}
+\displayloc{weighted}{weighted_physical_isometry}{PhysicalSeminorm}{111}
+\finishrow
+\LeanRow{hypa}{The uncentered spatial second moments of $Z$}
+\loc{hypa}{StationaryOn}{FiniteStationary}{29}
+\finishrow
+\LeanDisplayRow{weightediso}{\eqref{e:weightediso}}{The weighted isometry for deterministic tests}
+\displayloc{weightediso}{CellDomain.weighted_test_isometry}{WeightedTime}{26}
+\finishrow
+\LeanRow{rm4}{The same integrand spaces for all $m_2>0$}
+\loc{rm4}{same_completion}{VarianceScale}{57}
+\finishrow
+\LeanRow{r32}{The representation by a white integral and the isometry}
+\loc{r32}{distribution_process}{DistributionProcess}{58}
+\finishrow
+\LeanDisplayRow{measureenergy}{\eqref{e:measureenergy}}{Equality of the two energies for a spatial measure}
+\displayloc{measureenergy}{kPower_spectral}{Twisted}{65}
+\finishrow
+\LeanDisplayRow{twisted}{\eqref{e:twisted}}{The convolution with the weighted spectral measure}
+\displayloc{twisted}{twistedPower_conv}{SpectralConvolution}{58}
+\finishrow
+\LeanDisplayRow{rep}{\eqref{e:rep}}{Identification of the predictable integrand in $L^2$}
+\displayloc{rep}{RepresentsOn.lift_eq}{PositiveFamily}{113}
+\finishrow
+\LeanDisplayRow{liftG}{\eqref{e:liftG}}{Spatial integration against $G_{t-s}$ before integration against $L$}
+\displayloc{liftG}{lift_reflect}{Reflect}{34}
+\finishrow
+\LeanDisplayRow{zp}{\eqref{e:zp}}{The spatial supremum of the $L^p$ norms}
+\displayloc{zp}{spatialSup}{SpatialSupremum}{58}
+\finishrow
+\LeanRow{r33}{The moment estimate on $[0,T]$}
+\loc{r33}{distribution_moments}{DistributionMoments}{70}
+\finishrow
+\LeanRow{r34}{The estimate with a constant independent of $T$}
+\loc{r34}{distribution_moments}{DistributionMoments}{70}
+\finishrow
+\LeanRow{rm5}{The moment criterion and the case of zero energy}
+\loc{rm5}{distribution_criterion}{DistributionMoments}{116}
+\finishrow
+\LeanDisplayRow{linear}{\eqref{e:linear}}{Finite spectral energy on bounded time intervals}
+\displayloc{linear}{LinearSymbol}{LinearSymbol}{61}
+\finishrow
+\LeanRow{def3}{The solution obtained from the Fourier multiplier}
+\loc{def3}{LinearSolution}{LinearColumn}{86}
+\finishrow
+\LeanDisplayRow{linearL}{\eqref{e:linearL}}{Convolution by transposition and its Fourier transform}
+\displayloc{linearL}{FourierColumn.transposed}{DistributionColumn}{62}
+\finishrow
+\LeanRow{rm6}{The variance and the criterion for finite moments}
+\loc{rm6}{LinearSolution.criterion}{LinearColumn}{103}
+\finishrow
+\sourceend
+
+\proofpage{table4}{Convolution estimates for the linear equation}
+\sourcestart
+\LeanDisplayRow{addbound}{\eqref{e:addbound}}{The two terms in the estimate for additive noise}
+\displayloc{addbound}{LinearSolution.bound}{LinearColumn}{114}
+\finishrow
+\LeanRow{a3}{The positive spectral measure for the power kernel}
+\loc{a3}{A3}{PowerKernel}{80}
+\finishrow
+\LeanRow{ex8}{The measure in Assumption A3 for the heat kernel}
+\loc{ex8}{heat_A3}{HeatSpectrum}{69}
+\finishrow
+\LeanRow{r41}{Part (a) for $G_t\ge0$ or $p=2$, and parts (b) and (c)}
+\loc{r41}{green_convolution_bound}{GreenBound}{87}
+\also{r41}{riesz_convolution_lp}{FunctionConvolution}{76}
+\also{r41}{bessel_convolution_lp}{FunctionConvolution}{95}
+\also{r41}{riesz_convolution_transpose}{ConvolutionAgreement}{101}
+\also{r41}{bessel_convolution_transpose}{ConvolutionAgreement}{125}
+\also{r41}{signed_heat_counterexample}{SignedCounterexample}{41}
+\finishrow
+\LeanRow{rm7}{The sufficient condition obtained by time integration}
+\loc{rm7}{LinearSolution.sufficient}{Sufficiency}{34}
+\finishrow
+\LeanRow{rm8}{Dalang's condition in spatial variables}
+\loc{rm8}{A1.spatialDalang_eq}{DalangPair}{58}
+\finishrow
+\LeanDisplayRow{alpha}{\eqref{e:alpha}}{The three ranges of $\alpha$ in Dalang's condition}
+\displayloc{alpha}{heat_dalang}{DalangParameters}{33}
+\displayloc{alpha}{riesz_dalang_iff}{DalangParameters}{73}
+\displayloc{alpha}{bessel_dalang_iff}{DalangParameters}{45}
+\finishrow
+\LeanRow{ex9}{Heat equation with heat kernel, including variance growth}
+\loc{ex9}{heat_heat_row}{MomentTable}{43}
+\finishrow
+\LeanRow{ex10}{Heat equation with Riesz kernel and the strict bound on $p$}
+\loc{ex10}{heat_riesz_row}{MomentTable}{48}
+\finishrow
+\LeanRow{ex11}{Heat equation with Bessel kernel and the bound for $d=1$}
+\loc{ex11}{heat_bessel_row}{MomentTable}{57}
+\finishrow
+\LeanDisplayRow{waveFT}{\eqref{e:waveFT}}{The sine multiplier with its value at zero}
+\displayloc{waveFT}{waveDistribution_fourier}{WaveDistribution}{37}
+\finishrow
+\LeanDisplayRow{wavekern}{\eqref{e:wavekern}}{The formulas on the interval, disc and sphere}
+\displayloc{wavekern}{wave_three_surface}{KernelDistribution}{110}
+\displayloc{wavekern}{wave_one_test}{KernelDistribution}{93}
+\displayloc{wavekern}{wave_two_test}{KernelDistribution}{98}
+\finishrow
+\LeanDisplayRow{wavehigh}{\eqref{e:wavehigh}}{The formulas for $d\ge4$ and the loss of positivity}
+\displayloc{wavehigh}{wave_positive_on_tests_iff}{WaveSign}{153}
+\displayloc{wavehigh}{wave_high_odd}{OddWave}{56}
+\displayloc{wavehigh}{wave_high_even}{EvenWave}{36}
+\finishrow
+\LeanRow{ex12}{Wave equation with heat kernel in dimensions $1,2,3$}
+\loc{ex12}{wave_heat_example}{WaveExample}{67}
+\finishrow
+\LeanRow{ex13}{Wave equation with Riesz kernel in dimensions $1,2$}
+\loc{ex13}{wave2_riesz_row}{MomentTable}{76}
+\finishrow
+\LeanRow{ex14}{The bound for $d=1$. For $d=2$, only $G_t\notin L^p$ for $p\ge2$}
+\loc{ex14}{greenTwo_norm_infinite}{WaveBoundary}{66}
+\finishrow
+\sourceend
+
+\proofpage{table5}{The nonlinear equation}
+\sourcestart
+\LeanRow{hypb}{The conditions on the fundamental solution $G$}
+\loc{hypb}{HypothesisB}{Fundamental}{37}
+\finishrow
+\LeanRow{rm9}{The heat and wave kernels under Dalang's condition}
+\loc{rm9}{wave3_hypothesis}{WaveMajorant}{114}
+\finishrow
+\LeanRow{r51}{Existence, $L^2$ continuity and uniqueness up to modification}
+\loc{r51}{HypothesisB.mild}{PhysicalStationarity}{67}
+\finishrow
+\LeanDisplayRow{picard}{\eqref{e:picard}}{The same Picard sequence on every bounded interval}
+\displayloc{picard}{picard_exists}{Picard}{77}
+\finishrow
+\LeanRow{def4}{Joint stationarity of the field and the noise}
+\loc{def4}{PropertyS}{Stationarity}{28}
+\finishrow
+\LeanRow{r52}{Invariance in law under spatial translations}
+\loc{r52}{shiftNoiseLaw}{ShiftNoise}{99}
+\finishrow
+\LeanRow{r53}{Joint spatial stationarity of the solution and the noise}
+\loc{r53}{MildOn.stationary}{PhysicalStationarity}{100}
+\also{r53}{SpatialLawOn.lyapunov}{PhysicalStationarity}{48}
+\finishrow
+\LeanDisplayRow{shift}{\eqref{e:shift}}{Translation of the stochastic convolution}
+\displayloc{shift}{shift_stochastic}{ShiftStep}{61}
+\finishrow
+\LeanDisplayRow{translationZ}{\eqref{e:translationZ}}{The norm of an increment under a common spatial shift}
+\displayloc{translationZ}{Equivariant.increment}{PicardDifferences}{29}
+\finishrow
+\LeanDisplayRow{first}{\eqref{e:first}}{The first Picard increment for arbitrary $\eta$}
+\displayloc{first}{Picard.first}{FirstStep}{48}
+\finishrow
+\LeanDisplayRow{rec2}{\eqref{e:rec2}}{The second moment recursion with $J_2+1$}
+\displayloc{rec2}{Picard.recurrence_two}{PicardSeries}{30}
+\finishrow
+\LeanDisplayRow{summable}{\eqref{e:summable}}{Summability of the successive differences in $L^2$}
+\displayloc{summable}{Picard.summable}{PicardSeries}{41}
+\finishrow
+\LeanRow{r54}{Higher moments of the solution of Theorem 5.1}
+\loc{r54}{MildOn.moment}{PhysicalGrowth}{32}
+\finishrow
+\LeanDisplayRow{udiff}{\eqref{e:udiff}}{The stochastic term in the estimate of the difference}
+\displayloc{udiff}{Stochastic.interval_lip}{StepInterval}{91}
+\finishrow
+\LeanDisplayRow{vdiff}{\eqref{e:vdiff}}{The corresponding bounds for the drift}
+\displayloc{vdiff}{drift_interval_lip}{StepInterval}{110}
+\finishrow
+\LeanDisplayRow{Hrec}{\eqref{e:Hrec}}{The recursion for the spatial supremum}
+\displayloc{Hrec}{Picard.recurrence}{PicardDifferences}{66}
+\finishrow
+\LeanRow{ex15}{The three cases for the heat equation, with drift}
+\loc{ex15}{heat_riesz_table}{NonlinearTable}{68}
+\finishrow
+\LeanRow{ex16}{The four wave cases, including the sphere in dimension three}
+\loc{ex16}{wave2_riesz_table}{NonlinearTable}{112}
+\finishrow
+\LeanDisplayRow{norm}{\eqref{e:norm}}{Completeness for the weighted norm up to modification}
+\displayloc{norm}{predictableSpace_complete}{PredictableSpace}{82}
+\finishrow
+\LeanRow{r55}{The convolution bound for $\norm Z_{\beta,p}<\infty$}
+\loc{r55}{distribution_young}{GreenFamily}{96}
+\finishrow
+\sourceend
+
+\proofpage{table6}{Upper and lower bounds for the exponents}
+\sourcestart
+\LeanRow{r56}{The upper bound over all admissible rates}
+\loc{r56}{HypothesisB.upper}{PhysicalGrowth}{66}
+\finishrow
+\LeanDisplayRow{gammaint}{\eqref{e:gammaint}}{The Laplace integral of a power}
+\displayloc{gammaint}{gamma_laplace}{Mellin}{67}
+\finishrow
+\LeanDisplayRow{rates}{\eqref{e:rates}}{The two powers of the Laplace parameter}
+\displayloc{rates}{MomentRow.column_rates}{PhysicalGrowth}{81}
+\finishrow
+\LeanRow{ex17}{Both exponents in each heat equation estimate}
+\loc{ex17}{MomentRow.column_rates}{PhysicalGrowth}{81}
+\finishrow
+\LeanRow{ex18}{Both exponents in each wave equation estimate}
+\loc{ex18}{MomentRow.admissible}{PhysicalGrowth}{88}
+\finishrow
+\LeanDisplayRow{lapG}{\eqref{e:lapG}}{The two Laplace transforms, including frequency zero}
+\displayloc{lapG}{HeatSymbol.angular_laplace}{AngularSeries}{47}
+\displayloc{lapG}{WaveSymbol.angular_laplace}{AngularSeries}{51}
+\finishrow
+\LeanDisplayRow{box}{\eqref{e:box}}{The spectral box and the weighted integral}
+\displayloc{box}{angularBoxIntegral}{AngularCondition}{62}
+\finishrow
+\LeanRow{r61}{Strict positivity for $\eta\ne0$ and the counterexample for $\eta=0$}
+\loc{r61}{FundamentalModel.lower}{LowerStatements}{37}
+\also{r61}{zero_initial_counterexample}{FreeSolution}{70}
+\finishrow
+\LeanDisplayRow{Top}{\eqref{e:Top}}{The integral operator and the lower inequality}
+\displayloc{Top}{Mild.absolute_lower}{AbsolutePair}{95}
+\finishrow
+\LeanDisplayRow{Hiter}{\eqref{e:Hiter}}{Iteration at arbitrary spatial separation}
+\displayloc{Hiter}{Mild.absolute_iterate}{AbsolutePair}{114}
+\finishrow
+\LeanDisplayRow{Tspectral}{\eqref{e:Tspectral}}{The Fourier representation at each step}
+\displayloc{Tspectral}{physicalResolvent_fourier}{ResolventSpectrum}{36}
+\finishrow
+\LeanDisplayRow{Q}{\eqref{e:Q}}{The product integral in cumulative frequencies}
+\displayloc{Q}{Qterm_product}{FrequencyProduct}{114}
+\finishrow
+\LeanDisplayRow{Qbox}{\eqref{e:Qbox}}{The lower bound on the translated boxes}
+\displayloc{Qbox}{angularQ_box}{AngularCondition}{77}
+\finishrow
+\LeanDisplayRow{geometric}{\eqref{e:geometric}}{The geometric lower bound and its divergence for small $\beta>0$}
+\displayloc{geometric}{Mild.box_series}{AbsolutePair}{126}
+\finishrow
+\LeanRow{r62}{Weak intermittency in the five cases of Section 6}
+\loc{r62}{MildOn.nonlinearWeak}{LowerStatements}{85}
+\finishrow
+\sourceend
+
+\proofpage{table7}{Poisson chaos and the Anderson models}
+\sourcestart
+\LeanDisplayRow{am}{\eqref{e:am}}{The mild equation for $b=0$ and $\sigma(r)=\lambda r$}
+\displayloc{am}{Mild.noDrift}{Upper}{28}
+\finishrow
+\LeanDisplayRow{multi}{\eqref{e:multi}, \eqref{e:chaos}}{Multiple integrals, symmetrization and the chaos expansion}
+\displayloc{multi}{multiple_isometry}{Multiple}{83}
+\displayloc{chaos}{poisson_chaos}{Natural}{93}
+\finishrow
+\LeanDisplayRow{diff}{\eqref{e:diff}}{The derivative series on its domain in $L^2$}
+\displayloc{diff}{MalliavinDomain.hasSum}{PoissonDerivative}{36}
+\finishrow
+\LeanRow{r71}{The Malliavin derivative and the divergence on their domains}
+\loc{r71}{MalliavinDomain.hasSum_section}{ChaosSection}{66}
+\also{r71}{MalliavinDomain.norm}{PoissonDerivative}{41}
+\also{r71}{derivative_domain_iff}{PoissonDerivative}{138}
+\also{r71}{derivative_dense}{DerivativeCore}{81}
+\also{r71}{MalliavinDomain.core}{DerivativeCore}{89}
+\also{r71}{skorohod_iff_partial}{DerivativeCore}{97}
+\also{r71}{divergenceDomainPoisson}{PoissonSpace}{109}
+\also{r71}{Skorohod.series}{PoissonDerivative}{95}
+\finishrow
+\LeanRow{r72}{Equality of the completed filtrations and of the two integrals}
+\loc{r72}{basisPaths_exists}{JumpHistory}{26}
+\also{r72}{BasisPaths.filtration_iff}{WhiteFiltration}{77}
+\also{r72}{divergenceIto_ofWhite}{WhiteFiltration}{83}
+\finishrow
+\LeanDisplayRow{ordered}{\eqref{e:ordered}}{The ordered kernel as an almost everywhere identity}
+\displayloc{ordered}{orderedIntegral_toLp}{AndersonExpansion}{65}
+\finishrow
+\LeanRow{r73}{The solution series and derivatives of finite Picard sums}
+\loc{r73}{FundamentalModel.expansion}{AndersonExpansion}{95}
+\also{r73}{Picard.chaos_truncation}{PicardProjection}{112}
+\also{r73}{Picard.derivative_truncation}{PicardDerivative}{22}
+\finishrow
+\LeanDisplayRow{Vchaos}{\eqref{e:Vchaos}}{The predictable integrand for the next Picard step}
+\displayloc{Vchaos}{nextField_eq}{AndersonKernel}{46}
+\finishrow
+\LeanRow{r74}{The second moment series and its Laplace transform}
+\loc{r74}{FundamentalModel.angular_second}{LowerStatements}{64}
+\also{r74}{FundamentalModel.angular_laplace}{LowerStatements}{75}
+\finishrow
+\LeanDisplayRow{factorial}{\eqref{e:factorial}}{Cancellation of the factorial by time ordering}
+\displayloc{factorial}{ordered_factorial}{Ordered}{98}
+\finishrow
+\LeanDisplayRow{lapseries}{\eqref{e:lapseries}}{The Laplace transform of the second moment series}
+\displayloc{lapseries}{FundamentalModel.angular_laplace}{LowerStatements}{75}
+\finishrow
+\LeanRow{r75}{A positive upper exponent for either sign of $\lambda\ne0$}
+\loc{r75}{FundamentalModel.andersonPositive}{LowerStatements}{51}
+\finishrow
+\LeanRow{r76}{Weak intermittency in the five cases of Corollary 6.2}
+\loc{r76}{MildOn.andersonWeak}{LowerStatements}{92}
+\finishrow
+\sourceend
+
+\proofpage{table8}{Gaussian comparison and auxiliary lemmas}
+\sourcestart
+\LeanDisplayRow{gauss}{\eqref{e:gauss}}{The covariance of $W$ and its scaling by $\theta^2$ for $\theta W$}
+\displayloc{gauss}{GaussianWhite.scaled_pair}{GaussianAmplitude}{39}
+\displayloc{gauss}{GaussianWhite.coloredEval_pair}{GaussianTests}{85}
+\finishrow
+\LeanDisplayRow{gaussam}{\eqref{e:gaussam}}{The Gaussian mild solution and its uniqueness}
+\displayloc{gaussam}{gaussianOn_exists_unique}{PhysicalGaussian}{93}
+\finishrow
+\LeanDisplayRow{compare}{\eqref{e:compare}}{Equality of the second moments for $\theta^2=m_2\lambda^2$}
+\displayloc{compare}{MildOn.gaussian_comparison}{PhysicalGaussian}{138}
+\finishrow
+\LeanDisplayRow{E}{\eqref{e:E}, \eqref{e:E2}}{The variational formulas over real functions of unit norm}
+\displayloc{E}{variationalEnergy_physical}{PhysicalEnergy}{90}
+\displayloc{E2}{twoParticleEnergy_eq}{TwoParticleEnergy}{71}
+\finishrow
+\LeanRow{r77}{The heat limit and the wave upper limit}
+\loc{r77}{GaussianOn.exponent}{PhysicalLimits}{55}
+\also{r77}{GaussianOn.null_rate}{PhysicalLimits}{78}
+\finishrow
+\LeanDisplayRow{scaling}{\eqref{e:scaling}}{The two variational scaling laws}
+\displayloc{scaling}{twoParticleEnergy_scale}{TwoParticleEnergy}{60}
+\displayloc{scaling}{variationalEnergy_scale}{CovarianceScaling}{81}
+\finishrow
+\LeanRow{r78}{The same exponents for $\theta^2=m_2\lambda^2$}
+\loc{r78}{MildOn.gaussian_comparison}{PhysicalGaussian}{138}
+\also{r78}{MildOn.levy_exponent}{PhysicalLimits}{64}
+\also{r78}{MildOn.null_rate}{PhysicalLimits}{83}
+\finishrow
+\LeanDisplayRow{rho}{\eqref{e:rho}}{The Riesz variational constant in angular frequencies}
+\displayloc{rho}{rieszRho_eq}{RieszRayleigh}{98}
+\finishrow
+\LeanRow{r79}{Both limits for Gaussian noise with Riesz covariance}
+\loc{r79}{GaussianOn.riesz_limit}{PhysicalLimits}{88}
+\finishrow
+\LeanRow{r710}{Both limits for L\'evy noise with Riesz covariance}
+\loc{r710}{MildOn.riesz_limit}{PhysicalLimits}{95}
+\finishrow
+\LeanRow{ra1}{The extended Plancherel identity and uniqueness}
+\loc{ra1}{fourierL2OfDistrib}{Fourier}{27}
+\also{ra1}{WeakTransform.energy}{WeakTransform}{86}
+\finishrow
+\LeanDisplayRow{A1}{\eqref{e:A1}}{Inversion by duality}
+\displayloc{A1}{WeakTransform.inverse}{WeakTransform}{40}
+\finishrow
+\LeanRow{ra2}{Predictability in the presence of a spatial parameter}
+\loc{ra2}{predictableProd}{Predictable}{79}
+\finishrow
+\sourceend
+
+\subpage{Formal setting and checks}{setting}
+\displaytitle{Reading Theorem 5.1 in Lean}
+Open \code{STATEMENTS.md} at \thm{r51}. To obtain the same statement
+in Lean, put the following two lines in a file in the project directory.
+\begin{quote}
+\code{import BJ2026}\\
+\texttt{\#check BJ2026.HypothesisB.mild}
+\end{quote}
+The first line makes the local results available. The second asks Lean
+to print the type of the theorem. Read the hypotheses before the
+conclusion. In this example we must specify the noise, the coefficients
+and the two kernels.
+\topic{Data}
+The definition \code{Equation} groups the constant $\eta$, the functions
+$b,\sigma$ and their Lipschitz bounds\src{Equation}{22--29}.
+The definition \code{A1} records the Fourier identities and the
+nonnegativity of $f$\src{Phase}{67--76}. In \code{SpatialA2}
+one can use \asm{a2} directly or impose \asm{a1} and \asm{a2}
+on each factor, as in \ex{ex7}\src{SpatialCases}{22--31}.
+For the identification of $f$ a.e.\ with the autocorrelation, see
+\code{A1.autocorrelation}\src{AutoSpectrum}{131--143}.
+
+\topic{The kernel}
+The conditions on $G$ in \hyp{hypb} are in
+\code{HypothesisB}\src{Fundamental}{37--47}.
+The additional argument \code{IsSFiniteKernel G} means that $G$ is a
+countable sum of kernels of uniformly bounded mass. Extend $G_t$ by
+zero for $t\le0$ in the integrals only. This leaves the continuous
+extension of the Fourier transform in \hyp{hypb}(b) unchanged.
+Since each measure is finite, the decomposition follows from \code{sFinite_of_finite_values}\src{RapidDistribution}{49--61}.
+
+\topic{The equation}
+We use the integral formulation of \eqref{e:introspde}.
+The field \code{Z} in \code{MildOn} denotes $u$. For each
+$a=(t,x)$ with $t\ge0$, this definition requires the two integrals
+in \eqref{e:mild} to exist. It requires the equation to hold almost
+surely at $a$\src{PhysicalTime}{30--38}. The expression
+\code{UniformMoment P 2 Z} is precisely \eqref{e:class}
+\src{Mild}{28--30}. Here \code{P} denotes $\PP$.
+
+\topic{The conclusion}
+The theorem \code{BJ2026.HypothesisB.mild} gives a predictable
+solution with the stated moment bound
+and initial value. Its values in $L^2(\Omega)$ depend continuously on
+$(t,x)$. For every other solution $Y$ in the same class and each
+fixed $a$, the conclusion is \code{pt Z a} $=^{\mathrm m}[\code{P}]$
+\code{pt Y a}\src{PhysicalStationarity}{67--78}. Here
+\code{pt Z a} denotes $\omega\mapsto Z(a,\omega)$\src{FieldNorm}{93},
+and $=^{\mathrm m}[\code{P}]$ means equality $\PP$-almost surely.
+The exceptional set may depend on $a$.
+
+\topic{Time zero}
+For the proof we extend the field to negative times by the constant
+$\eta$. Restriction to $t\ge0$ recovers the same solution. Evaluating
+the equation at zero gives $u(0,x)=\eta$ almost surely for every fixed
+$x$\src{PhysicalTime}{40--50, 88--91, 136--149}.
+
+\proofpage{construction}{Construction of the proofs}
+\topic{The driving noises}
+The probability space and the Poisson random measure in
+Section~\ref{sec:noise} are given. In the integration library,
+\code{Noise} specifies the filtration and the conditional law of
+counts after time $s$ (\href{\liurl/blob/\lirev/LevyIntegration/Noise.lean\#L38-L62}{\code{Noise.lean}, 38--62}).
+The condition \code{White} imposes centering and finite variance
+(\href{\liurl/blob/\lirev/LevyIntegration/Variance/Energy.lean\#L29-L31}{\code{Variance/Energy.lean}, 29--31}). We use $m_2>0$ where required,
+in particular in \thm{r61}. For the Gaussian comparison we use a
+given Gaussian white noise on its own filtered space
+\src{GaussianWhite}{25--44}.
+
+\topic{The stochastic integral}
+We used the white integral to define the colored integral as in
+\lem{r31}. Formula~\eqref{e:liftG} integrates over the spatial measure
+before integrating against $L$. For a singular spatial measure we
+use the given predictable representative of $Z$\src{Lift}{44--59}.
+The proof of \thm{r32} identifies the two integrals under \hyp{hypa}
+and the stated integrability conditions\src{DistributionProcess}{58--80}.
+For \prop{r21}, Lean proves the fixed-time bound with a finite choice
+of $B_p$ depending only on $p$\src{Rosenthal}{23--44, 85--103}.
+The Lean proof does not use the maximal inequality quoted in the text.
+Both bounds of Section~\ref{sec:estimates} follow from
+\code{distribution_moments}\src{DistributionMoments}{70--98}.
+
+\topic{The spatial integrals}
+At the Lean frequency $v$ the angular frequency in \eqref{e:ft}
+is $\xi=2\pi v$. The change of variables gives the factor
+$(2\pi)^{-d}$ in \eqref{e:introcolor}\src{AngularLaw}{20--44}.
+For \thm{r41}(a) the proof uses Plancherel at $p=2$ and a positive
+measure at $p>2$\src{GreenBound}{87--112}. For (b) and (c) the
+proof tests the ordinary convolution against a Schwartz function
+and applies Fubini's theorem. The estimate for $|G_t|$ justifies
+the interchange of integrals. The resulting distribution agrees with
+the one defined by transposition whenever convolution by $G_t$ acts
+on the Schwartz space\src{ConvolutionAgreement}{26--66, 87--143}.
+
+\topic{The wave kernel in \ex{ex12}}
+If $G_t$ were a positive measure for $d\ge4$, its projection onto
+any three coordinates would be the measure on the sphere in
+\eqref{e:wavekern}, by \eqref{e:waveFT}. Taking the four triples among
+the first four coordinates gives $x_1^2=t^2/3$ almost everywhere.
+This contradicts the density of the first coordinate in
+\eqref{e:wavekern}\src{WaveSign}{60--163}. For $d\le3$ we apply
+\thm{r41}(a) and integrate the bound in time to get \eqref{e:wh}
+\src{WaveExample}{27--84}.
+
+\topic{The nonlinear equation}
+We constructed the iterates in \eqref{e:picard}, summed their
+successive differences and checked the equation for the limit.
+See \code{Picard.lean}, 77--85, \code{PicardSeries.lean}, 41--62,
+and \code{Mild.lean}, 73--81. This gives \thm{r51}.
+
+In \prop{r55} we assume \hyp{hypa}. The Lean theorem
+\code{distribution_young} uses predictability and the bound
+$\norm Z_{\beta,p}<\infty$, called \code{hf}, without requiring
+\hyp{hypa}\src{GreenFamily}{96--107}. For \thm{r56} the proof
+takes the least Lipschitz constant of $\sigma$ and uses the set
+\eqref{e:admissible}\src{LipschitzConstant}{28--45, 59--69}.
+For \thm{r61} it uses the box in \eqref{e:box} and $\eta\ne0$
+\src{LowerStatements}{37--48}. The zero initial value is tested
+separately\src{FreeSolution}{70--88}.
+
+\proofpage{chaosproof}{The Poisson expansion and the comparison of moments}
+\topic{Which random variables occur}
+Write $\sigma(N)$ for the $\sigma$-field generated by the Poisson
+measure. In \lem{r71} the marked field $V$ must have a representative
+measurable with respect to $\sigma(N)\otimes\cB(\cZ)$, up to
+$\PP\otimes\mf$-null sets. Lean denotes the product $\sigma$-field
+by \code{noiseFieldSigma}. When Lean prints the type of the theorem,
+the choice of $\sigma$-field is implicit. See the hypothesis
+\code{hv} of
+\code{divergenceDomainPoisson}\src{PoissonSpace}{25--26, 109--113}.
+
+\topic{The Malliavin derivative}
+The summability condition in \eqref{e:diff} defines the domain of
+$D$. We differentiated finite sums in \eqref{e:chaos}. For $F$ in
+this domain, the finite sums converge to $F$ in $L^2(\Omega)$ and
+their derivatives converge to $DF$ in $L^2(\Omega,\fH)$
+\src{DerivativeCore}{55--99}. This gives the adjoint relation in
+\lem{r71}. The series for $\delta$ uses all $n+1$ positions of the
+marked variable. See \code{PoissonDerivative.lean}, 53--99, and
+\code{Symmetrization.lean}, 125--147.
+
+\topic{The predictable integral}
+For \lem{r72} we use the filtration generated by the noise, completed
+at each time. The counts up to time $t$ and the paths of the white
+noise up to $t$ generate the same completed $\sigma$-field
+\src{WhiteFiltration}{69--87}. This permits the identification
+of $\delta(V)$ with the compensated integral in \eqref{e:divito}.
+
+\topic{The Anderson models}
+Each Picard iterate in \thm{r73} equals the finite sum in
+\eqref{e:uexp} through the corresponding order
+\src{PicardProjection}{112--128}. Its derivative is the finite
+sum given by \eqref{e:diff}\src{PicardDerivative}{22--37}.
+Convergence of the iterates in $L^2(\Omega)$ alone does not imply
+that the solution belongs to the domain of $D$.
+
+The integral in \eqref{e:ordered} exists almost everywhere for the
+product of the intensity measures\src{OrderedProduct}{201--226}.
+Symmetrizing this kernel gives the coefficient in \eqref{e:uexp}
+\src{AndersonExpansion}{95--114}. Orthogonality gives
+\eqref{e:second}. For $\eta\ne0$ and $\beta>0$, Tonelli's theorem
+gives \eqref{e:lapseries}\src{LowerStatements}{64--83}.
+
+\topic{Growth}
+For a Gaussian solution satisfying \code{GaussianOn}, the comparison
+in \eqref{e:compare} uses $\theta^2=m_2\lambda^2$
+\src{PhysicalGaussian}{38--43, 107--145}. We obtained the growth
+rates from the series and identified the variational constants.
+See \code{SeriesLimit.lean}, 46--73, \code{VariationalEnergy.lean},
+68--88, and \code{RieszRayleigh.lean}, 98--105.
+The conclusions are recorded in
+\code{PhysicalLimits.lean}, lines 55--102. For homogeneous color,
+\thm{r77} and \cor{r78} use a limit for heat and a limsup for waves.
+For Riesz color, \thm{r79} and \cor{r710} give limits for both.
+
+\proofpage{checks}{How to reproduce the checks}
+\topic{Sources}
+A module is a Lean source file. The file \code{BJ2026.lean} imports
+the modules needed for these notes. The file \code{lean-toolchain}
+selects Lean 4.36.0. The file \code{lake-manifest.json} records the
+exact versions of all twelve packages used in the build. The links
+below identify the three libraries in \code{lakefile.toml}. Each short
+code is the beginning of the identifier of the corresponding version.
+
+\begin{center}
+\begingroup\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}L{.235\linewidth}L{.219\linewidth}Y@{}}
+\textit{Library} & \textit{Version} & \textit{Use in the local proofs}\\
+\code{LevyIntegration}&\href{\liurl/tree/\lirev}{\code{4273fef66375}}&
+ White integrals in \code{WhiteIntegral.lean}.\\
+\code{LevySHE}&\href{https://github.com/JuanJimenez961/uniqueness-SHE-levy/tree/14a9030e9648263af6996c7b73a816a50c47ee28}{\code{14a9030e9648}}&
+ The change of time variable in \code{Lag.lean}, line 60.\\
+\code{WavePLC}&\href{https://github.com/JuanJimenez961/uniqueness_SWE_levy/tree/e18ae22d6fc7c7713bd1413f1433a02f423b836b}{\code{e18ae22d6fc7}}&
+ Convergence of the iteration in \code{Picard.lean}, lines 50--74.
+\end{tabularx}
+\endgroup
+\end{center}
+
+\topic{Build and check}
+Use the directory containing \code{lakefile.toml}. The first build
+needs the versions listed above. The command below uses Python 3.9
+or later, Git and Lake, the build tool supplied with Lean.
+Install the Python package \code{pypdf} for the PDF check.
+\begin{center}\code{python3 verify.py --replay --pdf}\end{center}
+The file \code{verify.py} gives the order of the checks.
+\code{CheckIndex.lean} verifies each cited name, file and source line
+against the compiled declarations. The script \code{check_statements.py}
+uses Lean's \texttt{\#check} command to print 58 statements for the
+31 results. Some results have several parts. Theorems~\ref{bj:r33}
+and~\ref{bj:r34} use the same declaration.
+
+\topic{Axioms}
+An axiom is a statement taken as given. The program \code{Audit.lean}
+follows the dependencies of all 7,540 local declarations. It permits
+only the three standard axioms of Lean. These identify equivalent
+propositions (\code{propext}), allow a choice from a nonempty type
+(\code{Classical.choice}) and identify related elements in a quotient
+(\code{Quot.sound}). No unfinished proof passed this check.
+
+\topic{Checking the proofs again}
+The program \code{Replay.lean} starts with the other imported packages
+and submits the declarations from this project and the imported parts
+of the three libraries to the Lean kernel again. It compares each
+reconstructed type with the original compiled type. The run covered
+7,533 local and 1,987 imported declarations.
+Eight functions generated for execution were excluded, seven local and
+one imported.
+
+We also ran the following command. It starts with an empty environment
+and checks the imports as well.
+\begin{center}\code{lake env leanchecker --fresh --verbose BJ2026}\end{center}
+Both checks use the Lean kernel. For the treatment of functions marked
+\code{unsafe} or \code{partial}, see \code{CHECKS.md} and the Lean
+sources \href{https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanChecker.lean\#L41-L43}{\code{LeanChecker.lean}, 41--43},
+and \href{https://github.com/leanprover/lean4/blob/v4.36.0/src/Lean/Replay.lean\#L176-L185}{\code{Lean/Replay.lean}, 176--185}.
+
+\medskip\noindent\small
+For the terms and commands, see \emph{The Lean Language Reference},
+version 4.36.0, \leanref{Elaboration-and-Compilation}{Elaboration and
+Compilation}, \leanref{Interacting-with-Lean}{Interacting with Lean},
+\leanref{Axioms}{Axioms} and \leanref{ValidatingProofs}{Validating a Lean Proof}.
+\par\endgroup
+
+% References
+\clearpage
+\running{References}
+\phantomsection\label{sec:refs}
+\pdfbookmark[1]{References}{references}
+\begingroup
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{8pt plus 1pt}
+\setlength{\parskip}{0pt}
+\bibitem{BJ}
+R.\,M. Balan and J.\,J. Jim\'enez.
+\href{\BJdoi}{Moment estimates for solutions of SPDEs with L\'evy
+colored noise}.
+\emph{Stochastics and Partial Differential Equations: Analysis and
+Computations} \textbf{14} (2026), 1910--1969.
+\href{\BJdoi}{doi:10.1007/s40072-026-00412-4}.
+
+\bibitem{B15}
+R.\,M. Balan.
+\href{https://doi.org/10.1080/17442508.2014.956103}{Integration with
+respect to L\'evy colored noise, with applications to SPDEs}.
+\emph{Stochastics} \textbf{87} (2015), 363--381.
+
+\bibitem{BS}
+R.\,M. Balan and J. Song.
+\href{https://doi.org/10.3150/18-BEJ1080}{Second order Lyapunov
+exponents for parabolic and hyperbolic Anderson models}.
+\emph{Bernoulli} \textbf{25} (2019), 3069--3089.
+\href{https://arxiv.org/abs/1704.02411}{arXiv:1704.02411}.
+
+\bibitem{BZ}
+R.\,M. Balan and G. Zheng.
+\href{https://arxiv.org/abs/2504.18672}{Central limit theorem for
+stochastic nonlinear wave equation with pure-jump L\'evy white noise}.
+\href{https://arxiv.org/abs/2504.18672}{arXiv:2504.18672} (2025).
+Lemma numbers refer to the preprint.
+
+\bibitem{Dalang}
+R.\,C. Dalang.
+\href{https://doi.org/10.1214/EJP.v4-43}{Extending the martingale
+measure stochastic integral with applications to spatially homogeneous
+s.p.d.e.'s}.
+\emph{Electronic Journal of Probability} \textbf{4} (1999), no.~6, 1--29.
+
+\bibitem{DalangErr}
+R.\,C. Dalang.
+\href{https://ftp.gwdg.de/pub/EMIS/journals/EJP-ECP/article/downloadSuppFile/43/43-6310-1-SP.pdf}{Erratum
+to \emph{Extending the martingale measure stochastic integral with
+applications to spatially homogeneous s.p.d.e.'s}}.
+Supplement to~\cite{Dalang}, 1--5. See Hypothesis C.
+
+\bibitem{Folland}
+G.\,B. Folland.
+\emph{Introduction to Partial Differential Equations}, 2nd ed.
+Princeton University Press, 1995.
+
+\bibitem{FKErr}
+M. Foondun and D. Khoshnevisan.
+Corrections and improvements to \emph{On the stochastic heat equation
+with spatially-colored random forcing}.
+\emph{Transactions of the American Mathematical Society}
+\textbf{366} (2014), 561--562.
+
+\bibitem{HLN}
+J. Huang, K. L\^e and D. Nualart.
+\href{https://doi.org/10.1214/16-AIHP756}{Large time asymptotics for
+the parabolic Anderson model driven by spatially correlated noise}.
+\emph{Annales de l'Institut Henri Poincar\'e, Probabilit\'es et
+Statistiques} \textbf{53} (2017), 1305--1340.
+\href{https://arxiv.org/abs/1509.00897}{arXiv:1509.00897}.
+
+\bibitem{LP}
+G. Last and M. Penrose.
+\href{https://stoch.math.kit.edu/img/Last/lastpenrose2017.pdf}{\emph{Lectures
+on the Poisson Process}}. Institute of Mathematical Statistics Textbooks
+\textbf{7}. Cambridge University Press, 2018.
+
+\bibitem{MR}
+C. Marinelli and M. R\"ockner.
+\href{https://arxiv.org/abs/1308.2648}{On maximal inequalities for
+purely discontinuous martingales in infinite dimensions}.
+In \emph{S\'eminaire de Probabilit\'es XLVI}, Lecture Notes in
+Mathematics \textbf{2123}. Springer, 2014, 293--315.
+
+\bibitem{Stein}
+E.\,M. Stein.
+\emph{Singular Integrals and Differentiability Properties of Functions}.
+Princeton University Press, 1970.
+
+\bibitem{Walsh}
+J.\,B. Walsh.
+An introduction to stochastic partial differential equations.
+In \emph{\'Ecole d'\'et\'e de probabilit\'es de Saint-Flour XIV},
+Lecture Notes in Mathematics \textbf{1180}. Springer, 1986, 265--439.
+\end{thebibliography}
+\endgroup
+
+\end{document}

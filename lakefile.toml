@@ -1,0 +1,20 @@
+name = "BJ2026"
+defaultTargets = ["BJ2026"]
+
+[[require]]
+name = "LevyIntegration"
+git = "https://github.com/JuanJimenez961/levy-integration-lean.git"
+rev = "4273fef6637568a8d661c60d1fea1f27ef5ed4de"
+
+[[require]]
+name = "LevySHE"
+git = "https://github.com/JuanJimenez961/uniqueness-SHE-levy.git"
+rev = "14a9030e9648263af6996c7b73a816a50c47ee28"
+
+[[require]]
+name = "WavePLC"
+git = "https://github.com/JuanJimenez961/uniqueness_SWE_levy.git"
+rev = "e18ae22d6fc7c7713bd1413f1433a02f423b836b"
+
+[[lean_lib]]
+name = "BJ2026"

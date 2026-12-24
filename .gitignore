@@ -1,0 +1,29 @@
+# Lean and Lake
+/.lake/
+*.olean
+*.ilean
+*.olean.private
+*.olean.server
+*.trace
+
+# Local checks and Python environments
+/tmp/
+/.venv/
+/venv/
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+# Local article copy and TeX build files
+/s40072-026-00412-4.pdf
+/BJ2026.pdf
+*.aux
+*.toc
+*.out
+*.log
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg

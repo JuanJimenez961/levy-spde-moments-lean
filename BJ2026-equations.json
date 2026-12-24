@@ -1,0 +1,4991 @@
+{
+  "source": "BJ2026.tex",
+  "source_sha256": "15df56286ac8772f9ec172ece6d1001b614726b4104653f13a06a431f8e3473e",
+  "pdf": "output/pdf/BJ2026.pdf",
+  "totals": {
+    "definition": 24,
+    "proved": 111
+  },
+  "entries": [
+    {
+      "id": "introcolor",
+      "label": "(A)",
+      "section": "intro",
+      "tex_line": 467,
+      "printed_page": 2,
+      "pdf_page": 3,
+      "destination": "equation.intro.1",
+      "status": "definition",
+      "scope": "Spatial coloring and the exact angular spectral measure.",
+      "references": [
+        {
+          "name": "BJ2026.complex_colored_exists",
+          "file": "BJ2026/ComplexProcess.lean",
+          "line": 94
+        },
+        {
+          "name": "BJ2026.spectralLaw",
+          "file": "BJ2026/SpatialRepresentative.lean",
+          "line": 58
+        },
+        {
+          "name": "BJ2026.angularLaw",
+          "file": "BJ2026/AngularLaw.lean",
+          "line": 21
+        },
+        {
+          "name": "BJ2026.angularLaw_mp",
+          "file": "BJ2026/AngularLaw.lean",
+          "line": 31
+        },
+        {
+          "name": "BJ2026.angularLaw_integral",
+          "file": "BJ2026/AngularCondition.lean",
+          "line": 21
+        },
+        {
+          "name": "BJ2026.paper_spectral_integral",
+          "file": "BJ2026/FourierConvention.lean",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "id": "introm",
+      "label": "(B)",
+      "section": "intro",
+      "tex_line": 473,
+      "printed_page": 2,
+      "pdf_page": 3,
+      "destination": "equation.intro.2",
+      "status": "definition",
+      "scope": "Integrated spatial pth power, with separate measure and Fourier representations.",
+      "references": [
+        {
+          "name": "BJ2026.kernelMoment",
+          "file": "BJ2026/Lag.lean",
+          "line": 108
+        },
+        {
+          "name": "BJ2026.columnMoment",
+          "file": "BJ2026/LinearColumn.lean",
+          "line": 34
+        },
+        {
+          "name": "BJ2026.physical_column",
+          "file": "BJ2026/PhysicalColumn.lean",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "id": "introcrit",
+      "label": "(C)",
+      "section": "intro",
+      "tex_line": 480,
+      "printed_page": 2,
+      "pdf_page": 3,
+      "destination": "equation.intro.3",
+      "status": "proved",
+      "scope": "The linear moment criterion at positive energy.",
+      "references": [
+        {
+          "name": "BJ2026.LinearSolution.criterion",
+          "file": "BJ2026/LinearColumn.lean",
+          "line": 103
+        },
+        {
+          "name": "BJ2026.additive_iff_linear",
+          "file": "BJ2026/PhysicalColumn.lean",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "introspde",
+      "label": "(D)",
+      "section": "intro",
+      "tex_line": 491,
+      "printed_page": 2,
+      "pdf_page": 3,
+      "destination": "equation.intro.4",
+      "status": "definition",
+      "scope": "The formal stochastic equation is interpreted in the mild sense.",
+      "references": [
+        {
+          "name": "BJ2026.Equation",
+          "file": "BJ2026/Equation.lean",
+          "line": 22
+        },
+        {
+          "name": "BJ2026.Step",
+          "file": "BJ2026/Equation.lean",
+          "line": 34
+        },
+        {
+          "name": "BJ2026.Mild",
+          "file": "BJ2026/Equation.lean",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "label": "(E)",
+      "section": "intro",
+      "tex_line": 496,
+      "printed_page": 2,
+      "pdf_page": 3,
+      "destination": "equation.intro.5",
+      "status": "definition",
+      "scope": "Dalang’s integral in angular variables and the finite time criterion.",
+      "references": [
+        {
+          "name": "BJ2026.Dalang",
+          "file": "BJ2026/Dalang.lean",
+          "line": 26
+        },
+        {
+          "name": "BJ2026.dalang_angular",
+          "file": "BJ2026/AngularCondition.lean",
+          "line": 31
+        },
+        {
+          "name": "BJ2026.SpectralPair.heat_iff",
+          "file": "BJ2026/WindowEnergy.lean",
+          "line": 104
+        },
+        {
+          "name": "BJ2026.SpectralPair.wave_iff",
+          "file": "BJ2026/WindowEnergy.lean",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "id": "introlyap",
+      "label": "(F)",
+      "section": "intro",
+      "tex_line": 512,
+      "printed_page": 2,
+      "pdf_page": 3,
+      "destination": "equation.intro.6",
+      "status": "proved",
+      "scope": "The two limits for Riesz covariance, with the wave dimension restriction.",
+      "references": [
+        {
+          "name": "BJ2026.levyRiesz",
+          "file": "BJ2026/AndersonRate.lean",
+          "line": 79
+        },
+        {
+          "name": "BJ2026.rieszRho_eq",
+          "file": "BJ2026/RieszRayleigh.lean",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "id": "operators",
+      "label": "(1.1)",
+      "section": "1",
+      "tex_line": 597,
+      "printed_page": 4,
+      "pdf_page": 5,
+      "destination": "equation.1.1",
+      "status": "definition",
+      "scope": "Constant free data and the heat and wave propagators. The initial wave velocity is specified through the free solution.",
+      "references": [
+        {
+          "name": "BJ2026.Equation.free",
+          "file": "BJ2026/Equation.lean",
+          "line": 31
+        },
+        {
+          "name": "BJ2026.Step.initial",
+          "file": "BJ2026/Equation.lean",
+          "line": 55
+        },
+        {
+          "name": "BJ2026.HeatSymbol",
+          "file": "BJ2026/Multipliers.lean",
+          "line": 31
+        },
+        {
+          "name": "BJ2026.WaveSymbol",
+          "file": "BJ2026/Multipliers.lean",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "id": "convs",
+      "label": "(1.2)",
+      "section": "1",
+      "tex_line": 620,
+      "printed_page": 4,
+      "pdf_page": 5,
+      "destination": "equation.1.2",
+      "status": "definition",
+      "scope": "Both convolutions use positive lags. The stochastic term is defined directly by integrating the spatial integral against white noise. The weighted formula requires the hypotheses of Theorem 3.2.",
+      "references": [
+        {
+          "name": "BJ2026.lag",
+          "file": "BJ2026/Lag.lean",
+          "line": 63
+        },
+        {
+          "name": "BJ2026.Stochastic",
+          "file": "BJ2026/LagDomain.lean",
+          "line": 98
+        },
+        {
+          "name": "BJ2026.drift",
+          "file": "BJ2026/Drift.lean",
+          "line": 27
+        },
+        {
+          "name": "BJ2026.drift_eq",
+          "file": "BJ2026/Drift.lean",
+          "line": 146
+        },
+        {
+          "name": "BJ2026.LiftDomain",
+          "file": "BJ2026/Lift.lean",
+          "line": 56
+        },
+        {
+          "name": "BJ2026.lift",
+          "file": "BJ2026/Lift.lean",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "id": "mild",
+      "label": "(1.3)",
+      "section": "1",
+      "tex_line": 638,
+      "printed_page": 4,
+      "pdf_page": 5,
+      "destination": "equation.1.3",
+      "status": "definition",
+      "scope": "Equality almost surely at each fixed point of the closed half-line. Extending the field by the free value leaves both integrals unchanged.",
+      "references": [
+        {
+          "name": "BJ2026.MildOn",
+          "file": "BJ2026/PhysicalTime.lean",
+          "line": 30
+        },
+        {
+          "name": "BJ2026.MildOn.initial",
+          "file": "BJ2026/PhysicalTime.lean",
+          "line": 143
+        },
+        {
+          "name": "BJ2026.MildOn.extension",
+          "file": "BJ2026/PhysicalTime.lean",
+          "line": 136
+        },
+        {
+          "name": "BJ2026.Mild.onNonneg",
+          "file": "BJ2026/PhysicalTime.lean",
+          "line": 88
+        },
+        {
+          "name": "BJ2026.Mild",
+          "file": "BJ2026/Equation.lean",
+          "line": 41
+        },
+        {
+          "name": "BJ2026.Step",
+          "file": "BJ2026/Equation.lean",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "id": "class",
+      "label": "(1.4)",
+      "section": "1",
+      "tex_line": 643,
+      "printed_page": 4,
+      "pdf_page": 5,
+      "destination": "equation.1.4",
+      "status": "definition",
+      "scope": "Uniqueness up to modification in the indicated class. The bound does not involve negative times.",
+      "references": [
+        {
+          "name": "BJ2026.UniformMoment",
+          "file": "BJ2026/Mild.lean",
+          "line": 28
+        },
+        {
+          "name": "BJ2026.MildOn.unique",
+          "file": "BJ2026/PhysicalTime.lean",
+          "line": 151
+        },
+        {
+          "name": "BJ2026.MildOn.continuous",
+          "file": "BJ2026/PhysicalStationarity.lean",
+          "line": 80
+        },
+        {
+          "name": "BJ2026.freeExtension_uniform",
+          "file": "BJ2026/PhysicalTime.lean",
+          "line": 78
+        }
+      ]
+    },
+    {
+      "id": "lyap",
+      "label": "(1.5)",
+      "section": "1",
+      "tex_line": 652,
+      "printed_page": 4,
+      "pdf_page": 5,
+      "destination": "equation.1.5",
+      "status": "definition",
+      "scope": "The extended logarithm includes zero moments. Spatial stationarity makes the upper limit independent of position.",
+      "references": [
+        {
+          "name": "BJ2026.scaledLog",
+          "file": "BJ2026/Exponent.lean",
+          "line": 29
+        },
+        {
+          "name": "BJ2026.growthRate",
+          "file": "BJ2026/Exponent.lean",
+          "line": 31
+        },
+        {
+          "name": "BJ2026.lyapunov",
+          "file": "BJ2026/Exponent.lean",
+          "line": 33
+        },
+        {
+          "name": "BJ2026.WeaklyIntermittent",
+          "file": "BJ2026/Exponent.lean",
+          "line": 36
+        },
+        {
+          "name": "BJ2026.SpatialLawOn.moment",
+          "file": "BJ2026/PhysicalStationarity.lean",
+          "line": 41
+        },
+        {
+          "name": "BJ2026.SpatialLawOn.lyapunov",
+          "file": "BJ2026/PhysicalStationarity.lean",
+          "line": 48
+        },
+        {
+          "name": "BJ2026.freeExtension_lyapunov",
+          "file": "BJ2026/PhysicalStationarity.lean",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "id": "mr",
+      "label": "(2.1)",
+      "section": "2",
+      "tex_line": 707,
+      "printed_page": 5,
+      "pdf_page": 6,
+      "destination": "equation.2.1",
+      "status": "definition",
+      "scope": "Absolute moments of the marks, variance and simultaneous vanishing of the càdlàg integral when the variance is zero.",
+      "references": [
+        {
+          "name": "BJ2026.markMoment",
+          "file": "BJ2026/Moments.lean",
+          "line": 26
+        },
+        {
+          "name": "BJ2026.variance_eq",
+          "file": "BJ2026/Moments.lean",
+          "line": 125
+        },
+        {
+          "name": "BJ2026.markMoment_eq_zero_iff",
+          "file": "BJ2026/Moments.lean",
+          "line": 53
+        },
+        {
+          "name": "BJ2026.variance_zero_iff",
+          "file": "BJ2026/ZeroVariance.lean",
+          "line": 24
+        },
+        {
+          "name": "BJ2026.variance_positive_iff",
+          "file": "BJ2026/ZeroVariance.lean",
+          "line": 27
+        },
+        {
+          "name": "BJ2026.BasisIncrement.zero_variance",
+          "file": "BJ2026/ZeroVariance.lean",
+          "line": 30
+        },
+        {
+          "name": "BJ2026.process_zero_variance",
+          "file": "BJ2026/ZeroVariance.lean",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "white",
+      "label": "(2.2)",
+      "section": "2",
+      "tex_line": 712,
+      "printed_page": 5,
+      "pdf_page": 6,
+      "destination": "equation.2.2",
+      "status": "proved",
+      "scope": "Centered increments, disjoint sets and the large jump condition.",
+      "references": [
+        {
+          "name": "BJ2026.BasisIncrement.decompose",
+          "file": "BJ2026/IncrementCriterion.lean",
+          "line": 23
+        },
+        {
+          "name": "BJ2026.BasisIncrement.mean",
+          "file": "BJ2026/WhiteAdditivity.lean",
+          "line": 39
+        },
+        {
+          "name": "BJ2026.BasisIncrement.cov",
+          "file": "BJ2026/WhiteAdditivity.lean",
+          "line": 45
+        },
+        {
+          "name": "BJ2026.increment_independence",
+          "file": "BJ2026/WhiteAdditivity.lean",
+          "line": 49
+        },
+        {
+          "name": "BJ2026.BasisIncrement.countably_additive",
+          "file": "BJ2026/WhiteAdditivity.lean",
+          "line": 61
+        },
+        {
+          "name": "BJ2026.BasisIncrement.additive_ae",
+          "file": "BJ2026/WhiteAdditivity.lean",
+          "line": 79
+        },
+        {
+          "name": "BJ2026.BasisIncrement.moment_positive_volume",
+          "file": "BJ2026/IncrementCriterion.lean",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "id": "cf",
+      "label": "(2.3)",
+      "section": "2",
+      "tex_line": 725,
+      "printed_page": 5,
+      "pdf_page": 6,
+      "destination": "equation.2.3",
+      "status": "proved",
+      "scope": "Characteristic function and infinite divisibility.",
+      "references": [
+        {
+          "name": "BJ2026.BasisIncrement.charFun",
+          "file": "BJ2026/CenteredLaw.lean",
+          "line": 67
+        },
+        {
+          "name": "BJ2026.BasisIncrement.infinitely_divisible",
+          "file": "BJ2026/BasisDivision.lean",
+          "line": 73
+        }
+      ]
+    },
+    {
+      "id": "gamma",
+      "label": "(2.4)",
+      "section": "2",
+      "tex_line": 749,
+      "printed_page": 6,
+      "pdf_page": 7,
+      "destination": "equation.2.4",
+      "status": "proved",
+      "scope": "Gamma density, moments and centering, including null sets.",
+      "references": [
+        {
+          "name": "BJ2026.gammaMarkMoment",
+          "file": "BJ2026/Gamma.lean",
+          "line": 35
+        },
+        {
+          "name": "BJ2026.gamma_centered_law",
+          "file": "BJ2026/GammaBasis.lean",
+          "line": 76
+        },
+        {
+          "name": "BJ2026.gammaValue_law",
+          "file": "BJ2026/GammaIncrements.lean",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "vg",
+      "label": "(2.5)",
+      "section": "2",
+      "tex_line": 769,
+      "printed_page": 6,
+      "pdf_page": 7,
+      "destination": "equation.2.5",
+      "status": "proved",
+      "scope": "Factorization and equality in law for one set. The common Brownian clock construction has different joint laws.",
+      "references": [
+        {
+          "name": "BJ2026.varianceGammaFactor",
+          "file": "BJ2026/Gamma.lean",
+          "line": 136
+        },
+        {
+          "name": "BJ2026.varianceGamma_charFun",
+          "file": "BJ2026/BilateralLaw.lean",
+          "line": 79
+        },
+        {
+          "name": "BJ2026.varianceGamma_time_change",
+          "file": "BJ2026/BrownianTransform.lean",
+          "line": 100
+        },
+        {
+          "name": "BJ2026.gamma_clock_joint_ne",
+          "file": "BJ2026/ClockCovariance.lean",
+          "line": 80
+        }
+      ]
+    },
+    {
+      "id": "vgvar",
+      "label": "(2.6)",
+      "section": "2",
+      "tex_line": 772,
+      "printed_page": 6,
+      "pdf_page": 7,
+      "destination": "equation.2.6",
+      "status": "proved",
+      "scope": "Drift and variance rates, including the squared drift contribution.",
+      "references": [
+        {
+          "name": "BJ2026.varianceGammaLaw",
+          "file": "BJ2026/GammaLaw.lean",
+          "line": 99
+        },
+        {
+          "name": "BJ2026.varianceGammaRate",
+          "file": "BJ2026/Gamma.lean",
+          "line": 101
+        },
+        {
+          "name": "BJ2026.varianceGammaSecond",
+          "file": "BJ2026/Gamma.lean",
+          "line": 126
+        }
+      ]
+    },
+    {
+      "id": "ito",
+      "label": "(2.7)",
+      "section": "2",
+      "tex_line": 817,
+      "printed_page": 7,
+      "pdf_page": 8,
+      "destination": "equation.2.7",
+      "status": "proved",
+      "scope": "Past coefficients, compensated integral and càdlàg versions.",
+      "references": [
+        {
+          "name": "BJ2026.elementary_white",
+          "file": "BJ2026/WhiteIntegral.lean",
+          "line": 25
+        },
+        {
+          "name": "BJ2026.white_integral",
+          "file": "BJ2026/WhiteIntegral.lean",
+          "line": 48
+        },
+        {
+          "name": "BJ2026.white_test_levy",
+          "file": "BJ2026/TestStationary.lean",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "id": "isom",
+      "label": "(2.8)",
+      "section": "2",
+      "tex_line": 819,
+      "printed_page": 7,
+      "pdf_page": 8,
+      "destination": "equation.2.8",
+      "status": "proved",
+      "scope": "Second moment identity and the complex covariance.",
+      "references": [
+        {
+          "name": "BJ2026.white_integral",
+          "file": "BJ2026/WhiteIntegral.lean",
+          "line": 48
+        },
+        {
+          "name": "BJ2026.det_isometry",
+          "file": "BJ2026/Moments.lean",
+          "line": 128
+        },
+        {
+          "name": "BJ2026.ComplexWhiteTest.pair",
+          "file": "BJ2026/ComplexWhite.lean",
+          "line": 96
+        }
+      ]
+    },
+    {
+      "id": "ros",
+      "label": "(2.9)",
+      "section": "2",
+      "tex_line": 831,
+      "printed_page": 7,
+      "pdf_page": 8,
+      "destination": "equation.2.9",
+      "status": "proved",
+      "scope": "Two terms with the moments of the marks factored out. The proof uses the compensated integral directly.",
+      "references": [
+        {
+          "name": "BJ2026.rosConstant",
+          "file": "BJ2026/Rosenthal.lean",
+          "line": 35
+        },
+        {
+          "name": "BJ2026.poissonRosenthalAt",
+          "file": "BJ2026/Rosenthal.lean",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "id": "cfphi",
+      "label": "(2.10)",
+      "section": "2",
+      "tex_line": 866,
+      "printed_page": 8,
+      "pdf_page": 9,
+      "destination": "equation.2.10",
+      "status": "proved",
+      "scope": "Characteristic function of a real space-time integral.",
+      "references": [
+        {
+          "name": "BJ2026.WhiteTest.charFun",
+          "file": "BJ2026/CenteredLaw.lean",
+          "line": 86
+        },
+        {
+          "name": "BJ2026.compensatedTerm_difference",
+          "file": "BJ2026/CompensatedPhase.lean",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "id": "submult",
+      "label": "(2.11)",
+      "section": "2",
+      "tex_line": 880,
+      "printed_page": 8,
+      "pdf_page": 9,
+      "destination": "equation.2.11",
+      "status": "proved",
+      "scope": "The truncation is on the product with the mark.",
+      "references": [
+        {
+          "name": "BJ2026.largeJumpWhite",
+          "file": "BJ2026/Criterion.lean",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "id": "criterion",
+      "label": "(2.12)",
+      "section": "2",
+      "tex_line": 908,
+      "printed_page": 8,
+      "pdf_page": 9,
+      "destination": "equation.2.12",
+      "status": "proved",
+      "scope": "The deterministic moment criterion, with the two degenerate cases separated.",
+      "references": [
+        {
+          "name": "BJ2026.detMomentIff",
+          "file": "BJ2026/Criterion.lean",
+          "line": 53
+        },
+        {
+          "name": "BJ2026.detMomentCases",
+          "file": "BJ2026/Criterion.lean",
+          "line": 72
+        },
+        {
+          "name": "BJ2026.detMomentNonzero",
+          "file": "BJ2026/Criterion.lean",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "id": "ft",
+      "label": "(2.13)",
+      "section": "2",
+      "tex_line": 930,
+      "printed_page": 9,
+      "pdf_page": 10,
+      "destination": "equation.2.13",
+      "status": "proved",
+      "scope": "Angular frequencies, the unitary change of variable and inversion.",
+      "references": [
+        {
+          "name": "BJ2026.paperFT",
+          "file": "BJ2026/FourierConvention.lean",
+          "line": 33
+        },
+        {
+          "name": "BJ2026.paperInverse",
+          "file": "BJ2026/FourierConvention.lean",
+          "line": 36
+        },
+        {
+          "name": "BJ2026.paperFT_unitary",
+          "file": "BJ2026/FourierConvention.lean",
+          "line": 45
+        },
+        {
+          "name": "BJ2026.paperFT_inversion",
+          "file": "BJ2026/FourierConvention.lean",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "id": "pairing",
+      "label": "(2.14)",
+      "section": "2",
+      "tex_line": 958,
+      "printed_page": 9,
+      "pdf_page": 10,
+      "destination": "equation.2.14",
+      "status": "proved",
+      "scope": "The pairings of κ and f with a Schwartz function in angular frequencies.",
+      "references": [
+        {
+          "name": "BJ2026.SpectralPair.angular_pairing",
+          "file": "BJ2026/FourierConvention.lean",
+          "line": 76
+        },
+        {
+          "name": "BJ2026.A1.covariance_pairing",
+          "file": "BJ2026/FourierConvention.lean",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "id": "inverse",
+      "label": "(2.15)",
+      "section": "2",
+      "tex_line": 971,
+      "printed_page": 9,
+      "pdf_page": 10,
+      "destination": "equation.2.15",
+      "status": "proved",
+      "scope": "Pointwise inversion and the L² identity.",
+      "references": [
+        {
+          "name": "BJ2026.SpectralPair.convolution_pointwise",
+          "file": "BJ2026/FourierConvention.lean",
+          "line": 92
+        },
+        {
+          "name": "BJ2026.SpectralPair.paper_inverse",
+          "file": "BJ2026/FourierConvention.lean",
+          "line": 112
+        },
+        {
+          "name": "BJ2026.schwartzConvolution",
+          "file": "BJ2026/SchwartzConvolution.lean",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "cov",
+      "label": "(2.16)",
+      "section": "2",
+      "tex_line": 989,
+      "printed_page": 9,
+      "pdf_page": 10,
+      "destination": "equation.2.16",
+      "status": "proved",
+      "scope": "Two-time covariance for complex Schwartz tests.",
+      "references": [
+        {
+          "name": "BJ2026.colored_spectral_pair",
+          "file": "BJ2026/ComplexProcess.lean",
+          "line": 102
+        },
+        {
+          "name": "BJ2026.colored_physical_pair",
+          "file": "BJ2026/TestCovariance.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.covariance_integrable",
+          "file": "BJ2026/TestCovariance.lean",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "id": "autocorr",
+      "label": "(2.17)",
+      "section": "2",
+      "tex_line": 1014,
+      "printed_page": 10,
+      "pdf_page": 11,
+      "destination": "equation.2.17",
+      "status": "proved",
+      "scope": "The extended representative agrees with the covariance almost everywhere. For a product it also specifies the value on each coordinate hyperplane.",
+      "references": [
+        {
+          "name": "BJ2026.auto",
+          "file": "BJ2026/Energy.lean",
+          "line": 23
+        },
+        {
+          "name": "BJ2026.auto_sub",
+          "file": "BJ2026/Energy.lean",
+          "line": 34
+        },
+        {
+          "name": "BJ2026.A1.autocorrelation",
+          "file": "BJ2026/AutoSpectrum.lean",
+          "line": 131
+        },
+        {
+          "name": "BJ2026.tensor_autocorrelation",
+          "file": "BJ2026/TensorSpectrum.lean",
+          "line": 81
+        },
+        {
+          "name": "BJ2026.tensor_auto",
+          "file": "BJ2026/ProductKernels.lean",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "energy",
+      "label": "(2.18)",
+      "section": "2",
+      "tex_line": 1029,
+      "printed_page": 10,
+      "pdf_page": 11,
+      "destination": "equation.2.18",
+      "status": "proved",
+      "scope": "The positive identity includes infinite values. The mixed form requires finite energies of both moduli.",
+      "references": [
+        {
+          "name": "BJ2026.A1.covSpectrum",
+          "file": "BJ2026/EnergySmoothing.lean",
+          "line": 40
+        },
+        {
+          "name": "BJ2026.SpatialA2.rootSpectrum",
+          "file": "BJ2026/SpatialCases.lean",
+          "line": 77
+        },
+        {
+          "name": "BJ2026.PositiveSpectrum.positive_energy",
+          "file": "BJ2026/EnergyTruncation.lean",
+          "line": 132
+        },
+        {
+          "name": "BJ2026.PositiveSpectrum.complex_energy",
+          "file": "BJ2026/ComplexEnergy.lean",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "id": "covset",
+      "label": "(2.19)",
+      "section": "2",
+      "tex_line": 1072,
+      "printed_page": 11,
+      "pdf_page": 12,
+      "destination": "equation.2.19",
+      "status": "proved",
+      "scope": "Covariance, bracket and mean-square additivity for bounded Borel sets.",
+      "references": [
+        {
+          "name": "BJ2026.IsColored.covariance",
+          "file": "BJ2026/CovarianceSets.lean",
+          "line": 66
+        },
+        {
+          "name": "BJ2026.IsColored.covariation",
+          "file": "BJ2026/CovarianceSets.lean",
+          "line": 79
+        },
+        {
+          "name": "BJ2026.IsColored.countably_additive",
+          "file": "BJ2026/ColoredAdditivity.lean",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "label": "(2.20)",
+      "section": "2",
+      "tex_line": 1090,
+      "printed_page": 11,
+      "pdf_page": 12,
+      "destination": "equation.2.20",
+      "status": "proved",
+      "scope": "Spatial Plancherel and finite time-integrated spectral energy on a compact test.",
+      "references": [
+        {
+          "name": "BJ2026.spacetimeTest",
+          "file": "BJ2026/SpacetimeTest.lean",
+          "line": 82
+        },
+        {
+          "name": "BJ2026.spaceFT_mem",
+          "file": "BJ2026/SpaceTimeTestSpectrum.lean",
+          "line": 38
+        },
+        {
+          "name": "BJ2026.weightedFreq_power",
+          "file": "BJ2026/SpaceTimeTestSpectrum.lean",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "id": "test",
+      "label": "(2.21)",
+      "section": "2",
+      "tex_line": 1100,
+      "printed_page": 11,
+      "pdf_page": 12,
+      "destination": "equation.2.21",
+      "status": "proved",
+      "scope": "The inverse acts in space. Both completions are Hermitian. The norm of evaluation at fixed time is bounded by √t in the variance-weighted norm.",
+      "references": [
+        {
+          "name": "BJ2026.colored_space_time",
+          "file": "BJ2026/FrequencyIntegral.lean",
+          "line": 79
+        },
+        {
+          "name": "BJ2026.frequencyIntegral_exists",
+          "file": "BJ2026/FrequencyIntegral.lean",
+          "line": 28
+        },
+        {
+          "name": "BJ2026.colored_test_isometry",
+          "file": "BJ2026/FrequencyIntegral.lean",
+          "line": 96
+        },
+        {
+          "name": "BJ2026.spatial_test_completion",
+          "file": "BJ2026/RealFrequencyDense.lean",
+          "line": 106
+        },
+        {
+          "name": "BJ2026.deterministic_test_completion",
+          "file": "BJ2026/TestCompletion.lean",
+          "line": 91
+        },
+        {
+          "name": "BJ2026.RealDeterministic.unique",
+          "file": "BJ2026/RealDeterministic.lean",
+          "line": 71
+        },
+        {
+          "name": "BJ2026.RealDeterministic.isometry",
+          "file": "BJ2026/RealDeterministic.lean",
+          "line": 83
+        },
+        {
+          "name": "BJ2026.deterministic_operator",
+          "file": "BJ2026/ColorOperators.lean",
+          "line": 28
+        },
+        {
+          "name": "BJ2026.fixed_time_operator",
+          "file": "BJ2026/ColorOperators.lean",
+          "line": 50
+        },
+        {
+          "name": "BJ2026.SpatialColored.atTime",
+          "file": "BJ2026/DeterministicWindow.lean",
+          "line": 57
+        },
+        {
+          "name": "BJ2026.IsColored.rectangle",
+          "file": "BJ2026/DeterministicWindow.lean",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "id": "heatkernel",
+      "label": "(2.22)",
+      "section": "2",
+      "tex_line": 1130,
+      "printed_page": 12,
+      "pdf_page": 13,
+      "destination": "equation.2.22",
+      "status": "definition",
+      "scope": "Heat density and autocorrelation.",
+      "references": [
+        {
+          "name": "BJ2026.heat",
+          "file": "BJ2026/Heat.lean",
+          "line": 22
+        },
+        {
+          "name": "BJ2026.heat_fourier",
+          "file": "BJ2026/Heat.lean",
+          "line": 65
+        },
+        {
+          "name": "BJ2026.heat_auto",
+          "file": "BJ2026/HeatPower.lean",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "riesz",
+      "label": "(2.23)",
+      "section": "2",
+      "tex_line": 1140,
+      "printed_page": 12,
+      "pdf_page": 13,
+      "destination": "equation.2.23",
+      "status": "definition",
+      "scope": "Riesz normalization and the distributional transform.",
+      "references": [
+        {
+          "name": "BJ2026.rieszScale",
+          "file": "BJ2026/Riesz.lean",
+          "line": 20
+        },
+        {
+          "name": "BJ2026.riesz",
+          "file": "BJ2026/Riesz.lean",
+          "line": 23
+        },
+        {
+          "name": "BJ2026.riesz_mixture",
+          "file": "BJ2026/RieszMixture.lean",
+          "line": 42
+        },
+        {
+          "name": "BJ2026.riesz_spectral",
+          "file": "BJ2026/RieszSpectrum.lean",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "id": "bessel",
+      "label": "(2.24)",
+      "section": "2",
+      "tex_line": 1150,
+      "printed_page": 12,
+      "pdf_page": 13,
+      "destination": "equation.2.24",
+      "status": "definition",
+      "scope": "The extended mixture retains the possibly infinite value at zero.",
+      "references": [
+        {
+          "name": "BJ2026.besselE",
+          "file": "BJ2026/Bessel.lean",
+          "line": 24
+        },
+        {
+          "name": "BJ2026.bessel",
+          "file": "BJ2026/Bessel.lean",
+          "line": 26
+        },
+        {
+          "name": "BJ2026.bessel_fourier",
+          "file": "BJ2026/Bessel.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.bessel_origin",
+          "file": "BJ2026/RieszMixture.lean",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "id": "pzero",
+      "label": "(3.1)",
+      "section": "3",
+      "tex_line": 1199,
+      "printed_page": 13,
+      "pdf_page": 14,
+      "destination": "equation.3.1",
+      "status": "proved",
+      "scope": "The signed spatial quadratic form and its relation to elementary integrals.",
+      "references": [
+        {
+          "name": "BJ2026.physicalPair",
+          "file": "BJ2026/PhysicalSeminorm.lean",
+          "line": 51
+        },
+        {
+          "name": "BJ2026.Plus.inner_physical",
+          "file": "BJ2026/PhysicalSeminorm.lean",
+          "line": 54
+        },
+        {
+          "name": "BJ2026.physical_isometry",
+          "file": "BJ2026/PhysicalSeminorm.lean",
+          "line": 99
+        },
+        {
+          "name": "BJ2026.IsColored.elementary",
+          "file": "BJ2026/ElementaryColored.lean",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "id": "transfer",
+      "label": "(3.2)",
+      "section": "3",
+      "tex_line": 1213,
+      "printed_page": 13,
+      "pdf_page": 14,
+      "destination": "equation.3.2",
+      "status": "proved",
+      "scope": "Predictable white representative and equality at each time.",
+      "references": [
+        {
+          "name": "BJ2026.coloredDensity",
+          "file": "BJ2026/ColoredClosure.lean",
+          "line": 105
+        },
+        {
+          "name": "BJ2026.integralTransfer",
+          "file": "BJ2026/Transfer.lean",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "id": "energyH",
+      "label": "(3.3)",
+      "section": "3",
+      "tex_line": 1227,
+      "printed_page": 13,
+      "pdf_page": 14,
+      "destination": "equation.3.3",
+      "status": "proved",
+      "scope": "The quadratic form gives the squared seminorm ‖H‖₀², bounded by ‖H‖₊².",
+      "references": [
+        {
+          "name": "BJ2026.Plus.physical_energy",
+          "file": "BJ2026/PhysicalSeminorm.lean",
+          "line": 80
+        },
+        {
+          "name": "BJ2026.physical_isometry",
+          "file": "BJ2026/PhysicalSeminorm.lean",
+          "line": 99
+        },
+        {
+          "name": "BJ2026.plusEnergy_eq",
+          "file": "BJ2026/Energy.lean",
+          "line": 102
+        }
+      ]
+    },
+    {
+      "id": "dist",
+      "label": "(3.4)",
+      "section": "3",
+      "tex_line": 1256,
+      "printed_page": 14,
+      "pdf_page": 15,
+      "destination": "equation.3.4",
+      "status": "proved",
+      "scope": "The Hermitian spectral completion and distributional representatives.",
+      "references": [
+        {
+          "name": "BJ2026.spectralMap_range",
+          "file": "BJ2026/SpectralIdentification.lean",
+          "line": 41
+        },
+        {
+          "name": "BJ2026.spectralMap_energy",
+          "file": "BJ2026/SpectralIdentification.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.PredictableDistribution.mem",
+          "file": "BJ2026/PredictableDistribution.lean",
+          "line": 66
+        },
+        {
+          "name": "BJ2026.completion_distribution",
+          "file": "BJ2026/PredictableDistribution.lean",
+          "line": 89
+        }
+      ]
+    },
+    {
+      "id": "z2",
+      "label": "(3.5)",
+      "section": "3",
+      "tex_line": 1283,
+      "printed_page": 14,
+      "pdf_page": 15,
+      "destination": "equation.3.5",
+      "status": "definition",
+      "scope": "The uniform second moment assumption and the restriction on multiplying random fields.",
+      "references": [
+        {
+          "name": "BJ2026.StationaryOn",
+          "file": "BJ2026/FiniteStationary.lean",
+          "line": 29
+        },
+        {
+          "name": "BJ2026.StationaryOn.upper",
+          "file": "BJ2026/FiniteStationary.lean",
+          "line": 67
+        },
+        {
+          "name": "BJ2026.UniformMoment",
+          "file": "BJ2026/Mild.lean",
+          "line": 28
+        },
+        {
+          "name": "BJ2026.Plus.mul_deterministic",
+          "file": "BJ2026/PlusProduct.lean",
+          "line": 91
+        },
+        {
+          "name": "BJ2026.MarkCell.product_counterexample",
+          "file": "BJ2026/RandomBlock.lean",
+          "line": 90
+        }
+      ]
+    },
+    {
+      "id": "weighted",
+      "label": "(3.6)",
+      "section": "3",
+      "tex_line": 1315,
+      "printed_page": 15,
+      "pdf_page": 16,
+      "destination": "equation.3.6",
+      "status": "proved",
+      "scope": "Weighted completion, action on bounded past coefficients, and the isometry.",
+      "references": [
+        {
+          "name": "BJ2026.CellDomain.density",
+          "file": "BJ2026/ColoredClosure.lean",
+          "line": 64
+        },
+        {
+          "name": "BJ2026.CellDomain.weighted_transfer",
+          "file": "BJ2026/WeightedIntegral.lean",
+          "line": 74
+        },
+        {
+          "name": "BJ2026.IsWeighted.elementary_completion",
+          "file": "BJ2026/ElementaryColored.lean",
+          "line": 95
+        },
+        {
+          "name": "BJ2026.weighted_physical_isometry",
+          "file": "BJ2026/PhysicalSeminorm.lean",
+          "line": 111
+        }
+      ]
+    },
+    {
+      "id": "weightediso",
+      "label": "(3.7)",
+      "section": "3",
+      "tex_line": 1348,
+      "printed_page": 15,
+      "pdf_page": 16,
+      "destination": "equation.3.7",
+      "status": "proved",
+      "scope": "Jointly measurable spatial tests, the energy identity and the finite stochastic norm when the product is in the integrand space.",
+      "references": [
+        {
+          "name": "BJ2026.HypothesisA.productSpectrum",
+          "file": "BJ2026/SpectralConvolution.lean",
+          "line": 90
+        },
+        {
+          "name": "BJ2026.CellDomain.weighted_test_isometry",
+          "file": "BJ2026/WeightedTime.lean",
+          "line": 26
+        },
+        {
+          "name": "BJ2026.weighted_spectral_energy",
+          "file": "BJ2026/WeightedIsometry.lean",
+          "line": 83
+        }
+      ]
+    },
+    {
+      "id": "senergy",
+      "label": "(3.8)",
+      "section": "3",
+      "tex_line": 1375,
+      "printed_page": 16,
+      "pdf_page": 17,
+      "destination": "equation.3.8",
+      "status": "definition",
+      "scope": "Finite energy on the time interval and the associated positive measure kernel with the prescribed Fourier transform.",
+      "references": [
+        {
+          "name": "BJ2026.PositiveFamily",
+          "file": "BJ2026/PositiveFamily.lean",
+          "line": 32
+        },
+        {
+          "name": "BJ2026.PositiveFamily.kernel",
+          "file": "BJ2026/PositiveFamily.lean",
+          "line": 43
+        },
+        {
+          "name": "BJ2026.RepresentsOn.energy",
+          "file": "BJ2026/PositiveFamily.lean",
+          "line": 106
+        },
+        {
+          "name": "BJ2026.RapidDistribution.measure",
+          "file": "BJ2026/RapidDistribution.lean",
+          "line": 33
+        },
+        {
+          "name": "BJ2026.RapidConvolver.measure",
+          "file": "BJ2026/PositiveGreen.lean",
+          "line": 69
+        },
+        {
+          "name": "BJ2026.rapid_distribution_kernel",
+          "file": "BJ2026/RapidDistribution.lean",
+          "line": 63
+        },
+        {
+          "name": "BJ2026.positive_green_kernel",
+          "file": "BJ2026/GreenMeasure.lean",
+          "line": 64
+        },
+        {
+          "name": "BJ2026.GreenSymbol.measureFT_eq",
+          "file": "BJ2026/GreenMeasure.lean",
+          "line": 49
+        },
+        {
+          "name": "BJ2026.spectralPower",
+          "file": "BJ2026/Twisted.lean",
+          "line": 30
+        },
+        {
+          "name": "BJ2026.spectral_total",
+          "file": "BJ2026/MeasureSpectrum.lean",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "id": "measure",
+      "label": "(3.9)",
+      "section": "3",
+      "tex_line": 1385,
+      "printed_page": 16,
+      "pdf_page": 17,
+      "destination": "equation.3.9",
+      "status": "proved",
+      "scope": "The exact second moment and its bound hold at every terminal time for a single càdlàg process.",
+      "references": [
+        {
+          "name": "BJ2026.distribution_process",
+          "file": "BJ2026/DistributionProcess.lean",
+          "line": 58
+        },
+        {
+          "name": "BJ2026.StationaryOn.spectrum",
+          "file": "BJ2026/FiniteStationary.lean",
+          "line": 76
+        },
+        {
+          "name": "BJ2026.measure_process",
+          "file": "BJ2026/MeasureProcess.lean",
+          "line": 35
+        },
+        {
+          "name": "BJ2026.moment_estimates_at",
+          "file": "BJ2026/ExactMoment.lean",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "id": "measureenergy",
+      "label": "(3.10)",
+      "section": "3",
+      "tex_line": 1401,
+      "printed_page": 16,
+      "pdf_page": 17,
+      "destination": "equation.3.10",
+      "status": "proved",
+      "scope": "Spectral and physical energies agree for singular spatial measures.",
+      "references": [
+        {
+          "name": "BJ2026.kPower_spectral",
+          "file": "BJ2026/Twisted.lean",
+          "line": 65
+        },
+        {
+          "name": "BJ2026.spectralPower_auto",
+          "file": "BJ2026/PhysicalTwist.lean",
+          "line": 37
+        },
+        {
+          "name": "BJ2026.spectralPower_auto_finite",
+          "file": "BJ2026/PhysicalTwist.lean",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "id": "twisted",
+      "label": "(3.11)",
+      "section": "3",
+      "tex_line": 1410,
+      "printed_page": 16,
+      "pdf_page": 17,
+      "destination": "equation.3.11",
+      "status": "proved",
+      "scope": "The spatial integrand can be signed. The proof uses the actual convolution measure.",
+      "references": [
+        {
+          "name": "BJ2026.twistedPower_conv",
+          "file": "BJ2026/SpectralConvolution.lean",
+          "line": 58
+        },
+        {
+          "name": "BJ2026.twisted_physical",
+          "file": "BJ2026/PhysicalTwist.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.twistedPower_le",
+          "file": "BJ2026/WeightedTime.lean",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "rep",
+      "label": "(3.12)",
+      "section": "3",
+      "tex_line": 1448,
+      "printed_page": 17,
+      "pdf_page": 18,
+      "destination": "equation.3.12",
+      "status": "proved",
+      "scope": "The predictable integrand is identified in white L², including when the spatial measure is singular.",
+      "references": [
+        {
+          "name": "BJ2026.lift",
+          "file": "BJ2026/Lift.lean",
+          "line": 44
+        },
+        {
+          "name": "BJ2026.lift_predictable",
+          "file": "BJ2026/Lift.lean",
+          "line": 84
+        },
+        {
+          "name": "BJ2026.measureDensity",
+          "file": "BJ2026/MeasureClosure.lean",
+          "line": 29
+        },
+        {
+          "name": "BJ2026.measure_process",
+          "file": "BJ2026/MeasureProcess.lean",
+          "line": 35
+        },
+        {
+          "name": "BJ2026.RepresentsOn.lift_eq",
+          "file": "BJ2026/PositiveFamily.lean",
+          "line": 113
+        },
+        {
+          "name": "BJ2026.distribution_process",
+          "file": "BJ2026/DistributionProcess.lean",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "id": "liftG",
+      "label": "(3.13)",
+      "section": "3",
+      "tex_line": 1483,
+      "printed_page": 17,
+      "pdf_page": 18,
+      "destination": "equation.3.13",
+      "status": "proved",
+      "scope": "Both spatial factors are inside the integral. Pointwise modifications are allowed.",
+      "references": [
+        {
+          "name": "BJ2026.lag_in",
+          "file": "BJ2026/Lag.lean",
+          "line": 70
+        },
+        {
+          "name": "BJ2026.lift_reflect",
+          "file": "BJ2026/Reflect.lean",
+          "line": 34
+        },
+        {
+          "name": "BJ2026.Stochastic",
+          "file": "BJ2026/LagDomain.lean",
+          "line": 98
+        },
+        {
+          "name": "BJ2026.lift_congr",
+          "file": "BJ2026/MeasureIntegral.lean",
+          "line": 104
+        },
+        {
+          "name": "BJ2026.Stochastic.congr",
+          "file": "BJ2026/Stochastic.lean",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "zp",
+      "label": "(3.14)",
+      "section": "3",
+      "tex_line": 1500,
+      "printed_page": 18,
+      "pdf_page": 19,
+      "destination": "equation.3.14",
+      "status": "definition",
+      "scope": "The supremum has a measurable version. At almost every time the integral of the absolute profile is the required power of the spatial norm.",
+      "references": [
+        {
+          "name": "BJ2026.spatialSup",
+          "file": "BJ2026/SpatialSupremum.lean",
+          "line": 58
+        },
+        {
+          "name": "BJ2026.HypothesisA.spatialSup",
+          "file": "BJ2026/SpatialSupremum.lean",
+          "line": 63
+        },
+        {
+          "name": "BJ2026.Stationary.iSup_pnorm",
+          "file": "BJ2026/SpatialSupremum.lean",
+          "line": 45
+        },
+        {
+          "name": "BJ2026.spatialSup_inside",
+          "file": "BJ2026/DistributionMoments.lean",
+          "line": 48
+        },
+        {
+          "name": "BJ2026.kPower",
+          "file": "BJ2026/Lift.lean",
+          "line": 38
+        },
+        {
+          "name": "BJ2026.kPower_column",
+          "file": "BJ2026/DistributionMoments.lean",
+          "line": 38
+        }
+      ]
+    },
+    {
+      "id": "finite",
+      "label": "(3.15)",
+      "section": "3",
+      "tex_line": 1514,
+      "printed_page": 18,
+      "pdf_page": 19,
+      "destination": "equation.3.15",
+      "status": "proved",
+      "scope": "Finite-interval estimate including the zero-energy case at p = 2.",
+      "references": [
+        {
+          "name": "BJ2026.distribution_moments",
+          "file": "BJ2026/DistributionMoments.lean",
+          "line": 70
+        },
+        {
+          "name": "BJ2026.jensen_energy",
+          "file": "BJ2026/IntegralMoments.lean",
+          "line": 81
+        },
+        {
+          "name": "BJ2026.momentOnInterval",
+          "file": "BJ2026/IntegralMoments.lean",
+          "line": 96
+        },
+        {
+          "name": "BJ2026.moment_estimates_at",
+          "file": "BJ2026/ExactMoment.lean",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "id": "main",
+      "label": "(3.16)",
+      "section": "3",
+      "tex_line": 1524,
+      "printed_page": 18,
+      "pdf_page": 19,
+      "destination": "equation.3.16",
+      "status": "proved",
+      "scope": "The time-independent constant, both moment terms and the deterministic criterion.",
+      "references": [
+        {
+          "name": "BJ2026.distribution_moments",
+          "file": "BJ2026/DistributionMoments.lean",
+          "line": 70
+        },
+        {
+          "name": "BJ2026.momentIntegral",
+          "file": "BJ2026/IntegralMoments.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.moment_estimates_at",
+          "file": "BJ2026/ExactMoment.lean",
+          "line": 37
+        },
+        {
+          "name": "BJ2026.moment_finite_at",
+          "file": "BJ2026/ExactMoment.lean",
+          "line": 61
+        },
+        {
+          "name": "BJ2026.distribution_criterion",
+          "file": "BJ2026/DistributionMoments.lean",
+          "line": 116
+        },
+        {
+          "name": "BJ2026.deterministic_criterion_at",
+          "file": "BJ2026/ExactMoment.lean",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "id": "linear",
+      "label": "(4.1)",
+      "section": "4",
+      "tex_line": 1574,
+      "printed_page": 19,
+      "pdf_page": 20,
+      "destination": "equation.4.1",
+      "status": "definition",
+      "scope": "Finite spectral energy on every bounded time interval and Hermitian symmetry from reality.",
+      "references": [
+        {
+          "name": "BJ2026.LinearSymbol",
+          "file": "BJ2026/LinearSymbol.lean",
+          "line": 61
+        },
+        {
+          "name": "BJ2026.distribution_linear_symbol",
+          "file": "BJ2026/RealGreen.lean",
+          "line": 50
+        },
+        {
+          "name": "BJ2026.LinearSymbol.mem",
+          "file": "BJ2026/LinearSymbol.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.SpectralPair.linear_iff",
+          "file": "BJ2026/WindowEnergy.lean",
+          "line": 92
+        }
+      ]
+    },
+    {
+      "id": "linearL",
+      "label": "(4.2)",
+      "section": "4",
+      "tex_line": 1587,
+      "printed_page": 19,
+      "pdf_page": 20,
+      "destination": "equation.4.2",
+      "status": "proved",
+      "scope": "The multiplier product represents the transposed convolution. The reflected symbol uses frequency −u and the negative translation character.",
+      "references": [
+        {
+          "name": "BJ2026.GreenSymbol.fourier_convolution",
+          "file": "BJ2026/GreenTranspose.lean",
+          "line": 83
+        },
+        {
+          "name": "BJ2026.GreenSymbol.color_representative",
+          "file": "BJ2026/DistributionColumn.lean",
+          "line": 47
+        },
+        {
+          "name": "BJ2026.FourierColumn.transposed",
+          "file": "BJ2026/DistributionColumn.lean",
+          "line": 62
+        },
+        {
+          "name": "BJ2026.lagSymbol",
+          "file": "BJ2026/LinearFrequency.lean",
+          "line": 23
+        },
+        {
+          "name": "BJ2026.WeakTransform.sub_left",
+          "file": "BJ2026/ReflectedSymbol.lean",
+          "line": 42
+        },
+        {
+          "name": "BJ2026.FourierColumn.lag_transform",
+          "file": "BJ2026/LinearFrequency.lean",
+          "line": 32
+        },
+        {
+          "name": "BJ2026.FourierColumn.lag_hermitian",
+          "file": "BJ2026/LinearFrequency.lean",
+          "line": 62
+        },
+        {
+          "name": "BJ2026.linear_distribution_solution",
+          "file": "BJ2026/RealGreen.lean",
+          "line": 75
+        },
+        {
+          "name": "BJ2026.linear_iff_deterministic",
+          "file": "BJ2026/LinearFrequency.lean",
+          "line": 94
+        },
+        {
+          "name": "BJ2026.additive_iff_linear",
+          "file": "BJ2026/PhysicalColumn.lean",
+          "line": 52
+        },
+        {
+          "name": "BJ2026.physical_column",
+          "file": "BJ2026/PhysicalColumn.lean",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "id": "J",
+      "label": "(4.3)",
+      "section": "4",
+      "tex_line": 1603,
+      "printed_page": 19,
+      "pdf_page": 20,
+      "destination": "equation.4.3",
+      "status": "proved",
+      "scope": "The time integrand is the p/2 power of the squared norm.",
+      "references": [
+        {
+          "name": "BJ2026.columnJ",
+          "file": "BJ2026/Sufficiency.lean",
+          "line": 22
+        },
+        {
+          "name": "BJ2026.columnJ_norm",
+          "file": "BJ2026/SpatialJ.lean",
+          "line": 20
+        },
+        {
+          "name": "BJ2026.columnJ_power",
+          "file": "BJ2026/Sufficiency.lean",
+          "line": 24
+        },
+        {
+          "name": "BJ2026.columnMoment",
+          "file": "BJ2026/LinearColumn.lean",
+          "line": 34
+        },
+        {
+          "name": "BJ2026.columnJ_detProfile",
+          "file": "BJ2026/SpatialJ.lean",
+          "line": 33
+        },
+        {
+          "name": "BJ2026.FourierColumn.plancherel",
+          "file": "BJ2026/LinearColumn.lean",
+          "line": 51
+        },
+        {
+          "name": "BJ2026.LinearSolution.isometry",
+          "file": "BJ2026/LinearColumn.lean",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "id": "addbound",
+      "label": "(4.4)",
+      "section": "4",
+      "tex_line": 1611,
+      "printed_page": 19,
+      "pdf_page": 20,
+      "destination": "equation.4.4",
+      "status": "proved",
+      "scope": "The two terms in the additive estimate.",
+      "references": [
+        {
+          "name": "BJ2026.LinearSolution.bound",
+          "file": "BJ2026/LinearColumn.lean",
+          "line": 114
+        },
+        {
+          "name": "BJ2026.LinearSolution.sufficient",
+          "file": "BJ2026/Sufficiency.lean",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "id": "K",
+      "label": "(4.5)",
+      "section": "4",
+      "tex_line": 1622,
+      "printed_page": 20,
+      "pdf_page": 21,
+      "destination": "equation.4.5",
+      "status": "definition",
+      "scope": "The extended kernel and its a.e. tempered representative determine a unique spectral measure.",
+      "references": [
+        {
+          "name": "BJ2026.powerKernel",
+          "file": "BJ2026/PowerKernel.lean",
+          "line": 23
+        },
+        {
+          "name": "BJ2026.A3",
+          "file": "BJ2026/PowerKernel.lean",
+          "line": 80
+        },
+        {
+          "name": "BJ2026.powerKernel_two",
+          "file": "BJ2026/PowerKernel.lean",
+          "line": 26
+        },
+        {
+          "name": "BJ2026.powerKernel_meas",
+          "file": "BJ2026/PowerKernel.lean",
+          "line": 30
+        },
+        {
+          "name": "BJ2026.A1.power_two",
+          "file": "BJ2026/SpatialRepresentative.lean",
+          "line": 72
+        },
+        {
+          "name": "BJ2026.A3.unique",
+          "file": "BJ2026/GreenUniqueness.lean",
+          "line": 53
+        },
+        {
+          "name": "BJ2026.A3.two",
+          "file": "BJ2026/GreenUniqueness.lean",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "Kcomp",
+      "label": "(4.6)",
+      "section": "4",
+      "tex_line": 1646,
+      "printed_page": 20,
+      "pdf_page": 21,
+      "destination": "equation.4.6",
+      "status": "proved",
+      "scope": "The transposed convolution is represented by a real Lᵖ function. Plancherel allows signs at p = 2. The higher order comparison uses positivity. The continuity step applies to products.",
+      "references": [
+        {
+          "name": "BJ2026.green_convolution_bound",
+          "file": "BJ2026/GreenBound.lean",
+          "line": 87
+        },
+        {
+          "name": "BJ2026.SpatialA2.continuity",
+          "file": "BJ2026/SpatialCases.lean",
+          "line": 65
+        },
+        {
+          "name": "BJ2026.GreenSymbol.convolution_positive",
+          "file": "BJ2026/GreenBound.lean",
+          "line": 32
+        },
+        {
+          "name": "BJ2026.GreenSymbol.convolution_two",
+          "file": "BJ2026/GreenBound.lean",
+          "line": 50
+        },
+        {
+          "name": "BJ2026.GreenSymbol.convolution_lp",
+          "file": "BJ2026/GreenBound.lean",
+          "line": 67
+        },
+        {
+          "name": "BJ2026.linear_two",
+          "file": "BJ2026/PowerKernel.lean",
+          "line": 72
+        },
+        {
+          "name": "BJ2026.powerKernel_bound",
+          "file": "BJ2026/PowerKernel.lean",
+          "line": 45
+        },
+        {
+          "name": "BJ2026.convolutionEstimate",
+          "file": "BJ2026/ConvolutionEstimate.lean",
+          "line": 81
+        },
+        {
+          "name": "BJ2026.columnJ_spectral",
+          "file": "BJ2026/SpatialJ.lean",
+          "line": 50
+        },
+        {
+          "name": "BJ2026.signed_heat_counterexample",
+          "file": "BJ2026/SignedCounterexample.lean",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "hls",
+      "label": "(4.7)",
+      "section": "4",
+      "tex_line": 1652,
+      "printed_page": 20,
+      "pdf_page": 21,
+      "destination": "equation.4.7",
+      "status": "proved",
+      "scope": "The ordinary convolution exists absolutely almost everywhere. Its distribution agrees with transposition when the input acts by convolution on Schwartz tests.",
+      "references": [
+        {
+          "name": "BJ2026.riesz_convolution_lp",
+          "file": "BJ2026/FunctionConvolution.lean",
+          "line": 76
+        },
+        {
+          "name": "BJ2026.hardyLittlewoodSobolev",
+          "file": "BJ2026/HardyLittlewood.lean",
+          "line": 97
+        },
+        {
+          "name": "BJ2026.convolutionRiesz",
+          "file": "BJ2026/Riesz.lean",
+          "line": 64
+        },
+        {
+          "name": "BJ2026.columnJ_riesz",
+          "file": "BJ2026/DensityJ.lean",
+          "line": 26
+        },
+        {
+          "name": "BJ2026.riesz_convolution_transpose",
+          "file": "BJ2026/ConvolutionAgreement.lean",
+          "line": 101
+        },
+        {
+          "name": "BJ2026.GreenSymbol.transposed_eq",
+          "file": "BJ2026/ConvolutionAgreement.lean",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "id": "besselcomp",
+      "label": "(4.8)",
+      "section": "4",
+      "tex_line": 1657,
+      "printed_page": 20,
+      "pdf_page": 21,
+      "destination": "equation.4.8",
+      "status": "proved",
+      "scope": "The Bessel factor has mass one. The proof includes p = 1 and the identification with transposition whenever this is defined.",
+      "references": [
+        {
+          "name": "BJ2026.bessel_convolution_lp",
+          "file": "BJ2026/FunctionConvolution.lean",
+          "line": 95
+        },
+        {
+          "name": "BJ2026.bessel_mass",
+          "file": "BJ2026/Bessel.lean",
+          "line": 65
+        },
+        {
+          "name": "BJ2026.young_L1",
+          "file": "BJ2026/SpatialYoung.lean",
+          "line": 79
+        },
+        {
+          "name": "BJ2026.kPower_bessel",
+          "file": "BJ2026/Bessel.lean",
+          "line": 119
+        },
+        {
+          "name": "BJ2026.columnJ_bessel",
+          "file": "BJ2026/DensityJ.lean",
+          "line": 19
+        },
+        {
+          "name": "BJ2026.bessel_convolution_transpose",
+          "file": "BJ2026/ConvolutionAgreement.lean",
+          "line": 125
+        },
+        {
+          "name": "BJ2026.GreenSymbol.transposed_eq",
+          "file": "BJ2026/ConvolutionAgreement.lean",
+          "line": 138
+        }
+      ]
+    },
+    {
+      "id": "alpha",
+      "label": "(4.9)",
+      "section": "4",
+      "tex_line": 1720,
+      "printed_page": 21,
+      "pdf_page": 22,
+      "destination": "equation.4.9",
+      "status": "proved",
+      "scope": "The three parameter ranges for Dalang’s condition.",
+      "references": [
+        {
+          "name": "BJ2026.heat_dalang",
+          "file": "BJ2026/DalangParameters.lean",
+          "line": 33
+        },
+        {
+          "name": "BJ2026.riesz_dalang_iff",
+          "file": "BJ2026/DalangParameters.lean",
+          "line": 73
+        },
+        {
+          "name": "BJ2026.bessel_dalang_iff",
+          "file": "BJ2026/DalangParameters.lean",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "id": "hh",
+      "label": "(4.10)",
+      "section": "4",
+      "tex_line": 1739,
+      "printed_page": 21,
+      "pdf_page": 22,
+      "destination": "equation.4.10",
+      "status": "proved",
+      "scope": "The bound is uniform on finite intervals. The constant can depend on the interval.",
+      "references": [
+        {
+          "name": "BJ2026.heat_spectral_J",
+          "file": "BJ2026/HeatJ.lean",
+          "line": 29
+        },
+        {
+          "name": "BJ2026.heat_heat_J",
+          "file": "BJ2026/HeatJ.lean",
+          "line": 50
+        },
+        {
+          "name": "BJ2026.heat_heat_row",
+          "file": "BJ2026/MomentTable.lean",
+          "line": 43
+        },
+        {
+          "name": "BJ2026.MomentRow.uniform",
+          "file": "BJ2026/RowConsequences.lean",
+          "line": 74
+        },
+        {
+          "name": "BJ2026.heat_variance_unbounded",
+          "file": "BJ2026/HeatVariance.lean",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "id": "hrJ",
+      "label": "(4.11)",
+      "section": "4",
+      "tex_line": 1754,
+      "printed_page": 22,
+      "pdf_page": 23,
+      "destination": "equation.4.11",
+      "status": "proved",
+      "scope": "Heat density and fractional integration give the squared norm before time integration.",
+      "references": [
+        {
+          "name": "BJ2026.riesz_range",
+          "file": "BJ2026/ExamplePowers.lean",
+          "line": 25
+        },
+        {
+          "name": "BJ2026.DensityEstimate.riesz_J",
+          "file": "BJ2026/DensityJ.lean",
+          "line": 44
+        },
+        {
+          "name": "BJ2026.heat_power",
+          "file": "BJ2026/Heat.lean",
+          "line": 107
+        },
+        {
+          "name": "BJ2026.heat_riesz_J",
+          "file": "BJ2026/ExampleJ.lean",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "id": "hr",
+      "label": "(4.12)",
+      "section": "4",
+      "tex_line": 1774,
+      "printed_page": 22,
+      "pdf_page": 23,
+      "destination": "equation.4.12",
+      "status": "proved",
+      "scope": "The strict upper endpoint is equivalent to integrability at zero of the majorant.",
+      "references": [
+        {
+          "name": "BJ2026.SpatialBound.integral",
+          "file": "BJ2026/HeatEndpoints.lean",
+          "line": 19
+        },
+        {
+          "name": "BJ2026.heat_riesz_range",
+          "file": "BJ2026/ExamplePowers.lean",
+          "line": 37
+        },
+        {
+          "name": "BJ2026.heat_riesz_time_iff",
+          "file": "BJ2026/HeatEndpoints.lean",
+          "line": 30
+        },
+        {
+          "name": "BJ2026.heat_riesz_endpoint",
+          "file": "BJ2026/HeatEndpoints.lean",
+          "line": 59
+        },
+        {
+          "name": "BJ2026.heat_riesz_power",
+          "file": "BJ2026/ExamplePowers.lean",
+          "line": 42
+        },
+        {
+          "name": "BJ2026.heat_riesz_row",
+          "file": "BJ2026/MomentTable.lean",
+          "line": 48
+        },
+        {
+          "name": "BJ2026.MomentRow.additive",
+          "file": "BJ2026/RowConsequences.lean",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "id": "hbJ",
+      "label": "(4.13)",
+      "section": "4",
+      "tex_line": 1785,
+      "printed_page": 22,
+      "pdf_page": 23,
+      "destination": "equation.4.13",
+      "status": "proved",
+      "scope": "Young’s inequality and the heat scaling in every dimension.",
+      "references": [
+        {
+          "name": "BJ2026.kPower_bessel",
+          "file": "BJ2026/Bessel.lean",
+          "line": 119
+        },
+        {
+          "name": "BJ2026.heat_power",
+          "file": "BJ2026/Heat.lean",
+          "line": 107
+        },
+        {
+          "name": "BJ2026.heat_density",
+          "file": "BJ2026/DensityEstimate.lean",
+          "line": 60
+        },
+        {
+          "name": "BJ2026.heat_bessel_J",
+          "file": "BJ2026/ExampleJ.lean",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": "hb",
+      "label": "(4.14)",
+      "section": "4",
+      "tex_line": 1801,
+      "printed_page": 22,
+      "pdf_page": 23,
+      "destination": "equation.4.14",
+      "status": "proved",
+      "scope": "Both powers in dimension one with p below three.",
+      "references": [
+        {
+          "name": "BJ2026.heat_bessel_time_iff",
+          "file": "BJ2026/HeatEndpoints.lean",
+          "line": 35
+        },
+        {
+          "name": "BJ2026.heat_bessel_dimensions",
+          "file": "BJ2026/HeatEndpoints.lean",
+          "line": 42
+        },
+        {
+          "name": "BJ2026.heat_bessel_endpoint",
+          "file": "BJ2026/HeatEndpoints.lean",
+          "line": 69
+        },
+        {
+          "name": "BJ2026.heat_bessel_power",
+          "file": "BJ2026/ExamplePowers.lean",
+          "line": 59
+        },
+        {
+          "name": "BJ2026.heat_bessel_row",
+          "file": "BJ2026/MomentTable.lean",
+          "line": 57
+        },
+        {
+          "name": "BJ2026.MomentRow.additive",
+          "file": "BJ2026/RowConsequences.lean",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "id": "waveFT",
+      "label": "(4.15)",
+      "section": "4",
+      "tex_line": 1819,
+      "printed_page": 23,
+      "pdf_page": 24,
+      "destination": "equation.4.15",
+      "status": "proved",
+      "scope": "The sine propagator is a Schwartz multiplier with its continuous value at frequency zero.",
+      "references": [
+        {
+          "name": "BJ2026.WaveSymbol",
+          "file": "BJ2026/Multipliers.lean",
+          "line": 34
+        },
+        {
+          "name": "BJ2026.waveDistribution_fourier",
+          "file": "BJ2026/WaveDistribution.lean",
+          "line": 37
+        },
+        {
+          "name": "BJ2026.sincSeries_sq",
+          "file": "BJ2026/RadialSinc.lean",
+          "line": 45
+        },
+        {
+          "name": "BJ2026.radial_sinc_smooth",
+          "file": "BJ2026/RadialSinc.lean",
+          "line": 54
+        },
+        {
+          "name": "BJ2026.waveH_multiplier",
+          "file": "BJ2026/WaveMultiplier.lean",
+          "line": 58
+        },
+        {
+          "name": "BJ2026.waveDistribution_symbol",
+          "file": "BJ2026/WaveMultiplier.lean",
+          "line": 66
+        },
+        {
+          "name": "BJ2026.waveDistribution_real",
+          "file": "BJ2026/RealGreen.lean",
+          "line": 71
+        },
+        {
+          "name": "BJ2026.SpectralPair.wave_iff",
+          "file": "BJ2026/WindowEnergy.lean",
+          "line": 108
+        }
+      ]
+    },
+    {
+      "id": "wavekern",
+      "label": "(4.16)",
+      "section": "4",
+      "tex_line": 1836,
+      "printed_page": 23,
+      "pdf_page": 24,
+      "destination": "equation.4.16",
+      "status": "proved",
+      "scope": "The interval, disc and sphere formulas represent the wave distribution on every Schwartz test.",
+      "references": [
+        {
+          "name": "BJ2026.wave_one_measure",
+          "file": "BJ2026/KernelDistribution.lean",
+          "line": 47
+        },
+        {
+          "name": "BJ2026.wave_two_measure",
+          "file": "BJ2026/KernelDistribution.lean",
+          "line": 51
+        },
+        {
+          "name": "BJ2026.wave_three_measure",
+          "file": "BJ2026/KernelDistribution.lean",
+          "line": 55
+        },
+        {
+          "name": "BJ2026.wave_one_test",
+          "file": "BJ2026/KernelDistribution.lean",
+          "line": 93
+        },
+        {
+          "name": "BJ2026.wave_two_test",
+          "file": "BJ2026/KernelDistribution.lean",
+          "line": 98
+        },
+        {
+          "name": "BJ2026.wave_three_surface",
+          "file": "BJ2026/KernelDistribution.lean",
+          "line": 110
+        },
+        {
+          "name": "BJ2026.wave_three_test",
+          "file": "BJ2026/KernelDistribution.lean",
+          "line": 115
+        },
+        {
+          "name": "BJ2026.wave_positive_family",
+          "file": "BJ2026/KernelDistribution.lean",
+          "line": 86
+        },
+        {
+          "name": "BJ2026.waveG1_apply",
+          "file": "BJ2026/DensityEstimate.lean",
+          "line": 80
+        },
+        {
+          "name": "BJ2026.waveG2_apply",
+          "file": "BJ2026/DensityEstimate.lean",
+          "line": 84
+        },
+        {
+          "name": "BJ2026.waveG3_apply",
+          "file": "BJ2026/WaveThree.lean",
+          "line": 46
+        },
+        {
+          "name": "BJ2026.waveG1_symbol",
+          "file": "BJ2026/WaveAxis.lean",
+          "line": 98
+        },
+        {
+          "name": "BJ2026.waveG2_symbol",
+          "file": "BJ2026/PlaneSlice.lean",
+          "line": 115
+        },
+        {
+          "name": "BJ2026.waveG3_symbol",
+          "file": "BJ2026/WaveThree.lean",
+          "line": 70
+        }
+      ]
+    },
+    {
+      "id": "wavehigh",
+      "label": "(4.17)",
+      "section": "4",
+      "tex_line": 1860,
+      "printed_page": 23,
+      "pdf_page": 24,
+      "destination": "equation.4.17",
+      "status": "proved",
+      "scope": "Normalized averages and radial derivatives. At positive time the distribution is not a positive measure in dimension four or higher.",
+      "references": [
+        {
+          "name": "BJ2026.wave_high_odd",
+          "file": "BJ2026/OddWave.lean",
+          "line": 56
+        },
+        {
+          "name": "BJ2026.wave_high_even",
+          "file": "BJ2026/EvenWave.lean",
+          "line": 36
+        },
+        {
+          "name": "BJ2026.wave_positive_on_tests_iff",
+          "file": "BJ2026/WaveSign.lean",
+          "line": 153
+        }
+      ]
+    },
+    {
+      "id": "wh",
+      "label": "(4.18)",
+      "section": "4",
+      "tex_line": 1883,
+      "printed_page": 24,
+      "pdf_page": 25,
+      "destination": "equation.4.18",
+      "status": "proved",
+      "scope": "In dimensions one to three, Theorem 4.1(a) gives the first bound. Time integration gives the power p + 1 and the second moment gives 3p/2.",
+      "references": [
+        {
+          "name": "BJ2026.wave_heat_example",
+          "file": "BJ2026/WaveExample.lean",
+          "line": 67
+        },
+        {
+          "name": "BJ2026.wave_heat_comparison",
+          "file": "BJ2026/WaveExample.lean",
+          "line": 27
+        },
+        {
+          "name": "BJ2026.wave_heat_positive_bounds",
+          "file": "BJ2026/WaveExample.lean",
+          "line": 52
+        },
+        {
+          "name": "BJ2026.wave_heat_column",
+          "file": "BJ2026/WaveJ.lean",
+          "line": 19
+        },
+        {
+          "name": "BJ2026.wave_positive_on_tests_iff",
+          "file": "BJ2026/WaveSign.lean",
+          "line": 153
+        },
+        {
+          "name": "BJ2026.waveH_bound",
+          "file": "BJ2026/WaveSmoothing.lean",
+          "line": 38
+        },
+        {
+          "name": "BJ2026.heatPowerSpectrum_finite",
+          "file": "BJ2026/HeatSpectrum.lean",
+          "line": 54
+        },
+        {
+          "name": "BJ2026.SpatialBound.integral",
+          "file": "BJ2026/HeatEndpoints.lean",
+          "line": 19
+        },
+        {
+          "name": "BJ2026.LinearSolution.bound",
+          "file": "BJ2026/LinearColumn.lean",
+          "line": 114
+        }
+      ]
+    },
+    {
+      "id": "wr1",
+      "label": "(4.19)",
+      "section": "4",
+      "tex_line": 1906,
+      "printed_page": 24,
+      "pdf_page": 25,
+      "destination": "equation.4.19",
+      "status": "proved",
+      "scope": "Both time powers in dimension one.",
+      "references": [
+        {
+          "name": "BJ2026.waveG1_density",
+          "file": "BJ2026/DensityEstimate.lean",
+          "line": 88
+        },
+        {
+          "name": "BJ2026.wave1_riesz_J",
+          "file": "BJ2026/ExampleJ.lean",
+          "line": 36
+        },
+        {
+          "name": "BJ2026.wave1_riesz_power",
+          "file": "BJ2026/ExamplePowers.lean",
+          "line": 66
+        },
+        {
+          "name": "BJ2026.wave1_riesz_row",
+          "file": "BJ2026/MomentTable.lean",
+          "line": 71
+        },
+        {
+          "name": "BJ2026.MomentRow.additive",
+          "file": "BJ2026/RowConsequences.lean",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "id": "wr2J",
+      "label": "(4.20)",
+      "section": "4",
+      "tex_line": 1914,
+      "printed_page": 24,
+      "pdf_page": 25,
+      "destination": "equation.4.20",
+      "status": "proved",
+      "scope": "The strict source range in dimension two and the time integral of the spatial power.",
+      "references": [
+        {
+          "name": "BJ2026.greenTwo_power_iff",
+          "file": "BJ2026/WaveBoundary.lean",
+          "line": 20
+        },
+        {
+          "name": "BJ2026.planar_riesz_source_iff",
+          "file": "BJ2026/WaveBoundary.lean",
+          "line": 71
+        },
+        {
+          "name": "BJ2026.waveG2_density",
+          "file": "BJ2026/DensityEstimate.lean",
+          "line": 94
+        },
+        {
+          "name": "BJ2026.wave2_riesz_J",
+          "file": "BJ2026/ExampleJ.lean",
+          "line": 44
+        },
+        {
+          "name": "BJ2026.wave2_riesz_power",
+          "file": "BJ2026/ExamplePowers.lean",
+          "line": 79
+        },
+        {
+          "name": "BJ2026.PowerEstimate.integral",
+          "file": "BJ2026/PowerEstimate.lean",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "id": "wr2",
+      "label": "(4.21)",
+      "section": "4",
+      "tex_line": 1921,
+      "printed_page": 24,
+      "pdf_page": 25,
+      "destination": "equation.4.21",
+      "status": "proved",
+      "scope": "The planar Riesz estimate with its strict endpoint.",
+      "references": [
+        {
+          "name": "BJ2026.wave2_riesz_row",
+          "file": "BJ2026/MomentTable.lean",
+          "line": 76
+        },
+        {
+          "name": "BJ2026.MomentRow.additive",
+          "file": "BJ2026/RowConsequences.lean",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "id": "wb",
+      "label": "(4.22)",
+      "section": "4",
+      "tex_line": 1930,
+      "printed_page": 24,
+      "pdf_page": 25,
+      "destination": "equation.4.22",
+      "status": "proved",
+      "scope": "The Bessel estimate for the one-dimensional wave equation.",
+      "references": [
+        {
+          "name": "BJ2026.wave1_bessel_J",
+          "file": "BJ2026/ExampleJ.lean",
+          "line": 60
+        },
+        {
+          "name": "BJ2026.wave1_bessel_power",
+          "file": "BJ2026/ExamplePowers.lean",
+          "line": 102
+        },
+        {
+          "name": "BJ2026.wave1_bessel_row",
+          "file": "BJ2026/MomentTable.lean",
+          "line": 82
+        },
+        {
+          "name": "BJ2026.MomentRow.additive",
+          "file": "BJ2026/RowConsequences.lean",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "id": "mass",
+      "label": "(5.1)",
+      "section": "5",
+      "tex_line": 1951,
+      "printed_page": 25,
+      "pdf_page": 26,
+      "destination": "equation.5.1",
+      "status": "definition",
+      "scope": "The local mass bound implies finite integrated mass on every finite interval.",
+      "references": [
+        {
+          "name": "BJ2026.HypothesisB",
+          "file": "BJ2026/Fundamental.lean",
+          "line": 37
+        },
+        {
+          "name": "BJ2026.HypothesisB.data",
+          "file": "BJ2026/Fundamental.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.driftMass",
+          "file": "BJ2026/StepInterval.lean",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": "domG",
+      "label": "(5.2)",
+      "section": "5",
+      "tex_line": 1958,
+      "printed_page": 25,
+      "pdf_page": 26,
+      "destination": "equation.5.2",
+      "status": "proved",
+      "scope": "The Fourier increment majorant in Hypothesis B for the heat and wave examples.",
+      "references": [
+        {
+          "name": "BJ2026.HypothesisB",
+          "file": "BJ2026/Fundamental.lean",
+          "line": 37
+        },
+        {
+          "name": "BJ2026.positive_rapid_iff",
+          "file": "BJ2026/MeasureMultiplier.lean",
+          "line": 92
+        },
+        {
+          "name": "BJ2026.heat_hypothesis",
+          "file": "BJ2026/Dalang.lean",
+          "line": 70
+        },
+        {
+          "name": "BJ2026.heat_distribution_measure",
+          "file": "BJ2026/KernelDistribution.lean",
+          "line": 43
+        },
+        {
+          "name": "BJ2026.wave_increment",
+          "file": "BJ2026/WaveMajorant.lean",
+          "line": 48
+        },
+        {
+          "name": "BJ2026.waveMajorant_energy",
+          "file": "BJ2026/WaveMajorant.lean",
+          "line": 73
+        },
+        {
+          "name": "BJ2026.wave3_hypothesis",
+          "file": "BJ2026/WaveMajorant.lean",
+          "line": 114
+        }
+      ]
+    },
+    {
+      "id": "picard",
+      "label": "(5.3)",
+      "section": "5",
+      "tex_line": 1993,
+      "printed_page": 25,
+      "pdf_page": 26,
+      "destination": "equation.5.3",
+      "status": "proved",
+      "scope": "A single sequence works on every finite interval.",
+      "references": [
+        {
+          "name": "BJ2026.Picard",
+          "file": "BJ2026/Picard.lean",
+          "line": 27
+        },
+        {
+          "name": "BJ2026.picard_exists",
+          "file": "BJ2026/Picard.lean",
+          "line": 77
+        },
+        {
+          "name": "BJ2026.Step",
+          "file": "BJ2026/Equation.lean",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "id": "station",
+      "label": "(5.4)",
+      "section": "5",
+      "tex_line": 2023,
+      "printed_page": 26,
+      "pdf_page": 27,
+      "destination": "equation.5.4",
+      "status": "proved",
+      "scope": "Translation of the iterates and the solution, jointly with the noise.",
+      "references": [
+        {
+          "name": "BJ2026.Picard.equivariant",
+          "file": "BJ2026/Stationarity.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.Mild.equivariant",
+          "file": "BJ2026/Stationarity.lean",
+          "line": 76
+        },
+        {
+          "name": "BJ2026.Equivariant.joint",
+          "file": "BJ2026/ShiftPair.lean",
+          "line": 104
+        },
+        {
+          "name": "BJ2026.jointStationary",
+          "file": "BJ2026/Stationarity.lean",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "id": "shift",
+      "label": "(5.5)",
+      "section": "5",
+      "tex_line": 2035,
+      "printed_page": 26,
+      "pdf_page": 27,
+      "destination": "equation.5.5",
+      "status": "proved",
+      "scope": "Translation acts on measurable functions of the noise, including the predictable integral.",
+      "references": [
+        {
+          "name": "BJ2026.integral_pair",
+          "file": "BJ2026/ShiftIntegral.lean",
+          "line": 86
+        },
+        {
+          "name": "BJ2026.shift_stochastic",
+          "file": "BJ2026/ShiftStep.lean",
+          "line": 61
+        },
+        {
+          "name": "BJ2026.shift_drift",
+          "file": "BJ2026/ShiftStep.lean",
+          "line": 117
+        }
+      ]
+    },
+    {
+      "id": "translationZ",
+      "label": "(5.6)",
+      "section": "5",
+      "tex_line": 2061,
+      "printed_page": 27,
+      "pdf_page": 28,
+      "destination": "equation.5.6",
+      "status": "proved",
+      "scope": "Equality of increment norms at two times after a common spatial shift.",
+      "references": [
+        {
+          "name": "BJ2026.Equivariant.increment",
+          "file": "BJ2026/PicardDifferences.lean",
+          "line": 29
+        },
+        {
+          "name": "BJ2026.Equivariant.comp",
+          "file": "BJ2026/ShiftPair.lean",
+          "line": 101
+        },
+        {
+          "name": "BJ2026.Picard.equivariant",
+          "file": "BJ2026/Stationarity.lean",
+          "line": 68
+        }
+      ]
+    },
+    {
+      "id": "first",
+      "label": "(5.7)",
+      "section": "5",
+      "tex_line": 2120,
+      "printed_page": 28,
+      "pdf_page": 29,
+      "destination": "equation.5.7",
+      "status": "proved",
+      "scope": "The exact first increment for arbitrary real initial data and both coefficients.",
+      "references": [
+        {
+          "name": "BJ2026.Picard.first",
+          "file": "BJ2026/FirstStep.lean",
+          "line": 48
+        },
+        {
+          "name": "BJ2026.drift_constant",
+          "file": "BJ2026/FirstStep.lean",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "id": "rec2",
+      "label": "(5.8)",
+      "section": "5",
+      "tex_line": 2132,
+      "printed_page": 28,
+      "pdf_page": 29,
+      "destination": "equation.5.8",
+      "status": "proved",
+      "scope": "The second moment recursion uses the kernel J₂ + 1.",
+      "references": [
+        {
+          "name": "BJ2026.Picard.recurrence_two",
+          "file": "BJ2026/PicardSeries.lean",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "summable",
+      "label": "(5.9)",
+      "section": "5",
+      "tex_line": 2149,
+      "printed_page": 28,
+      "pdf_page": 29,
+      "destination": "equation.5.9",
+      "status": "proved",
+      "scope": "Geometric control of the weighted differences, then summability of the unweighted roots.",
+      "references": [
+        {
+          "name": "BJ2026.volterra_geometric",
+          "file": "BJ2026/Volterra.lean",
+          "line": 18
+        },
+        {
+          "name": "BJ2026.volterra_summable",
+          "file": "BJ2026/Volterra.lean",
+          "line": 48
+        },
+        {
+          "name": "BJ2026.Picard.summable",
+          "file": "BJ2026/PicardSeries.lean",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "up",
+      "label": "(5.10)",
+      "section": "5",
+      "tex_line": 2176,
+      "printed_page": 29,
+      "pdf_page": 30,
+      "destination": "equation.5.10",
+      "status": "proved",
+      "scope": "The uniform pth moment of the same solution on each finite interval.",
+      "references": [
+        {
+          "name": "BJ2026.MildOn.moment",
+          "file": "BJ2026/PhysicalGrowth.lean",
+          "line": 32
+        },
+        {
+          "name": "BJ2026.solutionMoment",
+          "file": "BJ2026/Mild.lean",
+          "line": 95
+        },
+        {
+          "name": "BJ2026.Picard.local_bound",
+          "file": "BJ2026/Picard.lean",
+          "line": 104
+        },
+        {
+          "name": "BJ2026.Picard.pass_bound",
+          "file": "BJ2026/PicardLimit.lean",
+          "line": 91
+        }
+      ]
+    },
+    {
+      "id": "udiff",
+      "label": "(5.11)",
+      "section": "5",
+      "tex_line": 2196,
+      "printed_page": 29,
+      "pdf_page": 30,
+      "destination": "equation.5.11",
+      "status": "proved",
+      "scope": "The finite-interval stochastic estimate retains the maximum and the Lipschitz factor.",
+      "references": [
+        {
+          "name": "BJ2026.Stochastic.interval_lip",
+          "file": "BJ2026/StepInterval.lean",
+          "line": 91
+        },
+        {
+          "name": "BJ2026.noiseConstant",
+          "file": "BJ2026/StepInterval.lean",
+          "line": 28
+        }
+      ]
+    },
+    {
+      "id": "vdiff",
+      "label": "(5.12)",
+      "section": "5",
+      "tex_line": 2205,
+      "printed_page": 29,
+      "pdf_page": 30,
+      "destination": "equation.5.12",
+      "status": "proved",
+      "scope": "Both inequalities for the drift with the integrated mass and the uniform mass bound.",
+      "references": [
+        {
+          "name": "BJ2026.drift_interval_lip",
+          "file": "BJ2026/StepInterval.lean",
+          "line": 110
+        },
+        {
+          "name": "BJ2026.drift_interval_mass",
+          "file": "BJ2026/StepInterval.lean",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "id": "Hrec",
+      "label": "(5.13)",
+      "section": "5",
+      "tex_line": 2208,
+      "printed_page": 29,
+      "pdf_page": 30,
+      "destination": "equation.5.13",
+      "status": "proved",
+      "scope": "The exact spatial supremum obeys the convolution recursion with the stated constant.",
+      "references": [
+        {
+          "name": "BJ2026.recurrenceConstant",
+          "file": "BJ2026/StepRecurrence.lean",
+          "line": 28
+        },
+        {
+          "name": "BJ2026.Step.recurrence",
+          "file": "BJ2026/StepRecurrence.lean",
+          "line": 66
+        },
+        {
+          "name": "BJ2026.Picard.recurrence",
+          "file": "BJ2026/PicardDifferences.lean",
+          "line": 66
+        },
+        {
+          "name": "BJ2026.recurrenceKernel_finite",
+          "file": "BJ2026/StepRecurrence.lean",
+          "line": 58
+        }
+      ]
+    },
+    {
+      "id": "norm",
+      "label": "(5.14)",
+      "section": "5",
+      "tex_line": 2283,
+      "printed_page": 31,
+      "pdf_page": 32,
+      "destination": "equation.5.14",
+      "status": "proved",
+      "scope": "Isometry onto a complete space of predictable families modulo modification.",
+      "references": [
+        {
+          "name": "BJ2026.weightedNorm",
+          "file": "BJ2026/Young.lean",
+          "line": 23
+        },
+        {
+          "name": "BJ2026.predictableSpace_closed",
+          "file": "BJ2026/PredictableSpace.lean",
+          "line": 60
+        },
+        {
+          "name": "BJ2026.predictableSpace_complete",
+          "file": "BJ2026/PredictableSpace.lean",
+          "line": 82
+        },
+        {
+          "name": "BJ2026.weightedSpace_iff",
+          "file": "BJ2026/WeightedSpace.lean",
+          "line": 73
+        },
+        {
+          "name": "BJ2026.weightedSpace_onto",
+          "file": "BJ2026/WeightedSpace.lean",
+          "line": 97
+        },
+        {
+          "name": "BJ2026.IsVersion.eq_iff",
+          "file": "BJ2026/WeightedSpace.lean",
+          "line": 62
+        },
+        {
+          "name": "BJ2026.IsVersion.distance",
+          "file": "BJ2026/WeightedSpace.lean",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "id": "A",
+      "label": "(5.15)",
+      "section": "5",
+      "tex_line": 2301,
+      "printed_page": 31,
+      "pdf_page": 32,
+      "destination": "equation.5.15",
+      "status": "definition",
+      "scope": "The two Laplace terms are identified in terms of J₂ and Jₚ, with the corresponding powers inside or outside the integral.",
+      "references": [
+        {
+          "name": "BJ2026.youngCost",
+          "file": "BJ2026/YoungCost.lean",
+          "line": 24
+        },
+        {
+          "name": "BJ2026.youngCost_components",
+          "file": "BJ2026/YoungCost.lean",
+          "line": 44
+        },
+        {
+          "name": "BJ2026.LinearData.column_power",
+          "file": "BJ2026/YoungColumn.lean",
+          "line": 30
+        },
+        {
+          "name": "BJ2026.columnCost",
+          "file": "BJ2026/YoungColumn.lean",
+          "line": 56
+        },
+        {
+          "name": "BJ2026.LinearData.cost",
+          "file": "BJ2026/YoungColumn.lean",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "young",
+      "label": "(5.16)",
+      "section": "5",
+      "tex_line": 2308,
+      "printed_page": 31,
+      "pdf_page": 32,
+      "destination": "equation.5.16",
+      "status": "proved",
+      "scope": "Existence and the weighted inequality for a positive distribution family and finite input norm.",
+      "references": [
+        {
+          "name": "BJ2026.distribution_young",
+          "file": "BJ2026/GreenFamily.lean",
+          "line": 96
+        },
+        {
+          "name": "BJ2026.GreenFamily.transposed",
+          "file": "BJ2026/GreenFamily.lean",
+          "line": 85
+        },
+        {
+          "name": "BJ2026.stochastic_weighted_exists",
+          "file": "BJ2026/YoungColumn.lean",
+          "line": 78
+        },
+        {
+          "name": "BJ2026.young_column",
+          "file": "BJ2026/YoungColumn.lean",
+          "line": 98
+        },
+        {
+          "name": "BJ2026.stochasticYoung",
+          "file": "BJ2026/Young.lean",
+          "line": 55
+        },
+        {
+          "name": "BJ2026.stochasticYoung_finite",
+          "file": "BJ2026/Young.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.Additive.weighted",
+          "file": "BJ2026/WeightedPicard.lean",
+          "line": 69
+        }
+      ]
+    },
+    {
+      "id": "admissible",
+      "label": "(5.17)",
+      "section": "5",
+      "tex_line": 2342,
+      "printed_page": 32,
+      "pdf_page": 33,
+      "destination": "equation.5.17",
+      "status": "definition",
+      "scope": "The strict contraction condition in spatial norm notation uses the least Lipschitz constant.",
+      "references": [
+        {
+          "name": "BJ2026.lipValue",
+          "file": "BJ2026/LipschitzConstant.lean",
+          "line": 28
+        },
+        {
+          "name": "BJ2026.lipValue_least",
+          "file": "BJ2026/LipschitzConstant.lean",
+          "line": 44
+        },
+        {
+          "name": "BJ2026.admissibleSet",
+          "file": "BJ2026/LipschitzConstant.lean",
+          "line": 59
+        },
+        {
+          "name": "BJ2026.admissibleRates",
+          "file": "BJ2026/Upper.lean",
+          "line": 36
+        },
+        {
+          "name": "BJ2026.column_admissible",
+          "file": "BJ2026/YoungColumn.lean",
+          "line": 69
+        },
+        {
+          "name": "BJ2026.Equation.optimal_rates",
+          "file": "BJ2026/LipschitzConstant.lean",
+          "line": 65
+        },
+        {
+          "name": "BJ2026.contraction_iff",
+          "file": "BJ2026/Upper.lean",
+          "line": 41
+        },
+        {
+          "name": "BJ2026.rates_eventually",
+          "file": "BJ2026/Upper.lean",
+          "line": 49
+        }
+      ]
+    },
+    {
+      "id": "upper",
+      "label": "(5.18)",
+      "section": "5",
+      "tex_line": 2348,
+      "printed_page": 32,
+      "pdf_page": 33,
+      "destination": "equation.5.18",
+      "status": "proved",
+      "scope": "The differences have summable norms at each admissible rate. Dividing the exponent by p and taking the infimum includes the zero solution.",
+      "references": [
+        {
+          "name": "BJ2026.HypothesisB.upper",
+          "file": "BJ2026/PhysicalGrowth.lean",
+          "line": 66
+        },
+        {
+          "name": "BJ2026.MildOn.upper",
+          "file": "BJ2026/PhysicalGrowth.lean",
+          "line": 56
+        },
+        {
+          "name": "BJ2026.MildOn.weighted",
+          "file": "BJ2026/PhysicalGrowth.lean",
+          "line": 44
+        },
+        {
+          "name": "BJ2026.Picard.weighted_first",
+          "file": "BJ2026/WeightedPicard.lean",
+          "line": 76
+        },
+        {
+          "name": "BJ2026.Step.weighted_lip",
+          "file": "BJ2026/WeightedPicard.lean",
+          "line": 99
+        },
+        {
+          "name": "BJ2026.Picard.weighted_series",
+          "file": "BJ2026/WeightedLimit.lean",
+          "line": 47
+        },
+        {
+          "name": "BJ2026.Picard.weighted_limit",
+          "file": "BJ2026/WeightedLimit.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.Mild.weighted",
+          "file": "BJ2026/Upper.lean",
+          "line": 72
+        },
+        {
+          "name": "BJ2026.growth_inf",
+          "file": "BJ2026/Upper.lean",
+          "line": 62
+        },
+        {
+          "name": "BJ2026.upperExponent",
+          "file": "BJ2026/Upper.lean",
+          "line": 89
+        },
+        {
+          "name": "BJ2026.upperExponent_optimal",
+          "file": "BJ2026/LipschitzConstant.lean",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "id": "gammaint",
+      "label": "(5.19)",
+      "section": "5",
+      "tex_line": 2383,
+      "printed_page": 32,
+      "pdf_page": 33,
+      "destination": "equation.5.19",
+      "status": "proved",
+      "scope": "Rescaling of the Gamma integral with an integrable power at zero.",
+      "references": [
+        {
+          "name": "BJ2026.gamma_laplace",
+          "file": "BJ2026/Mellin.lean",
+          "line": 67
+        },
+        {
+          "name": "BJ2026.PowerEstimate.laplace_bound",
+          "file": "BJ2026/PowerEstimate.lean",
+          "line": 48
+        }
+      ]
+    },
+    {
+      "id": "rates",
+      "label": "(5.20)",
+      "section": "5",
+      "tex_line": 2397,
+      "printed_page": 33,
+      "pdf_page": 34,
+      "destination": "equation.5.20",
+      "status": "proved",
+      "scope": "Both inverse powers with a common constant independent of the Laplace parameter. All sufficiently large rates are admissible.",
+      "references": [
+        {
+          "name": "BJ2026.MomentRow.column_rates",
+          "file": "BJ2026/PhysicalGrowth.lean",
+          "line": 81
+        },
+        {
+          "name": "BJ2026.MomentRow.admissible",
+          "file": "BJ2026/PhysicalGrowth.lean",
+          "line": 88
+        },
+        {
+          "name": "BJ2026.MomentRow.table",
+          "file": "BJ2026/NonlinearTable.lean",
+          "line": 48
+        },
+        {
+          "name": "BJ2026.power_rates",
+          "file": "BJ2026/PowerEstimate.lean",
+          "line": 100
+        },
+        {
+          "name": "BJ2026.MomentRow.rates",
+          "file": "BJ2026/MomentTable.lean",
+          "line": 30
+        },
+        {
+          "name": "BJ2026.RateEstimate.admissible",
+          "file": "BJ2026/PowerEstimate.lean",
+          "line": 97
+        }
+      ]
+    },
+    {
+      "id": "lapG",
+      "label": "(6.1)",
+      "section": "6",
+      "tex_line": 2458,
+      "printed_page": 34,
+      "pdf_page": 35,
+      "destination": "equation.6.1",
+      "status": "proved",
+      "scope": "Both Laplace transforms, including frequency zero and finiteness under Dalang’s condition.",
+      "references": [
+        {
+          "name": "BJ2026.angularResolvent",
+          "file": "BJ2026/AngularSeries.lean",
+          "line": 33
+        },
+        {
+          "name": "BJ2026.HeatSymbol.angular_laplace",
+          "file": "BJ2026/AngularSeries.lean",
+          "line": 47
+        },
+        {
+          "name": "BJ2026.WaveSymbol.angular_laplace",
+          "file": "BJ2026/AngularSeries.lean",
+          "line": 51
+        },
+        {
+          "name": "BJ2026.Dalang.angular_finite",
+          "file": "BJ2026/AngularCondition.lean",
+          "line": 38
+        },
+        {
+          "name": "BJ2026.resolvent",
+          "file": "BJ2026/Resolvent.lean",
+          "line": 27
+        },
+        {
+          "name": "BJ2026.HeatSymbol.laplace",
+          "file": "BJ2026/Multipliers.lean",
+          "line": 51
+        },
+        {
+          "name": "BJ2026.WaveSymbol.laplace",
+          "file": "BJ2026/Multipliers.lean",
+          "line": 58
+        },
+        {
+          "name": "BJ2026.Dalang.cost",
+          "file": "BJ2026/ResolventCost.lean",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "id": "box",
+      "label": "(6.2)",
+      "section": "6",
+      "tex_line": 2473,
+      "printed_page": 34,
+      "pdf_page": 35,
+      "destination": "equation.6.2",
+      "status": "definition",
+      "scope": "The exact change of variable for the box and the two weighted spectral integrals.",
+      "references": [
+        {
+          "name": "BJ2026.PositiveBox",
+          "file": "BJ2026/FrequencyBox.lean",
+          "line": 30
+        },
+        {
+          "name": "BJ2026.PositiveBox.region",
+          "file": "BJ2026/FrequencyBox.lean",
+          "line": 34
+        },
+        {
+          "name": "BJ2026.angularUpsilon",
+          "file": "BJ2026/AngularLaw.lean",
+          "line": 75
+        },
+        {
+          "name": "BJ2026.angularUpsilon_eq",
+          "file": "BJ2026/AngularLaw.lean",
+          "line": 78
+        },
+        {
+          "name": "BJ2026.angularBoxIntegral",
+          "file": "BJ2026/AngularCondition.lean",
+          "line": 62
+        },
+        {
+          "name": "BJ2026.angularBoxIntegral_eq",
+          "file": "BJ2026/AngularCondition.lean",
+          "line": 66
+        },
+        {
+          "name": "BJ2026.upsilon",
+          "file": "BJ2026/Multipliers.lean",
+          "line": 70
+        },
+        {
+          "name": "BJ2026.boxIntegral",
+          "file": "BJ2026/FrequencyBox.lean",
+          "line": 65
+        }
+      ]
+    },
+    {
+      "id": "sigmalower",
+      "label": "(6.3)",
+      "section": "6",
+      "tex_line": 2482,
+      "printed_page": 34,
+      "pdf_page": 35,
+      "destination": "equation.6.3",
+      "status": "definition",
+      "scope": "The coefficient dominates a strictly positive multiple of absolute value.",
+      "references": [
+        {
+          "name": "BJ2026.Dominates",
+          "file": "BJ2026/PairBounds.lean",
+          "line": 32
+        },
+        {
+          "name": "BJ2026.Dominates.absolute",
+          "file": "BJ2026/AbsolutePair.lean",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "lowcond",
+      "label": "(6.4)",
+      "section": "6",
+      "tex_line": 2488,
+      "printed_page": 34,
+      "pdf_page": 35,
+      "destination": "equation.6.4",
+      "status": "proved",
+      "scope": "Either box condition gives a positive Laplace parameter with ratio greater than one.",
+      "references": [
+        {
+          "name": "BJ2026.Dynamics.boxCondition",
+          "file": "BJ2026/AngularCondition.lean",
+          "line": 48
+        },
+        {
+          "name": "BJ2026.FundamentalModel.lowerCondition",
+          "file": "BJ2026/AngularCondition.lean",
+          "line": 52
+        },
+        {
+          "name": "BJ2026.FundamentalModel.lower",
+          "file": "BJ2026/LowerStatements.lean",
+          "line": 37
+        },
+        {
+          "name": "BJ2026.LowerCondition",
+          "file": "BJ2026/BoxThreshold.lean",
+          "line": 78
+        },
+        {
+          "name": "BJ2026.LowerCondition.rate",
+          "file": "BJ2026/BoxThreshold.lean",
+          "line": 82
+        },
+        {
+          "name": "BJ2026.HeatSymbol.threshold",
+          "file": "BJ2026/BoxThreshold.lean",
+          "line": 53
+        },
+        {
+          "name": "BJ2026.WaveSymbol.threshold",
+          "file": "BJ2026/BoxThreshold.lean",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "id": "Top",
+      "label": "(6.5)",
+      "section": "6",
+      "tex_line": 2530,
+      "printed_page": 35,
+      "pdf_page": 36,
+      "destination": "equation.6.5",
+      "status": "proved",
+      "scope": "The physical operator on nonnegative functions and its lower inequality.",
+      "references": [
+        {
+          "name": "BJ2026.physicalResolvent",
+          "file": "BJ2026/PhysicalResolvent.lean",
+          "line": 26
+        },
+        {
+          "name": "BJ2026.timeTransform_propagate",
+          "file": "BJ2026/PhysicalResolvent.lean",
+          "line": 72
+        },
+        {
+          "name": "BJ2026.Mild.absolute_lower",
+          "file": "BJ2026/AbsolutePair.lean",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "id": "Hiter",
+      "label": "(6.6)",
+      "section": "6",
+      "tex_line": 2536,
+      "printed_page": 35,
+      "pdf_page": 36,
+      "destination": "equation.6.6",
+      "status": "proved",
+      "scope": "Finite lower iteration of the absolute two-point function at arbitrary separation.",
+      "references": [
+        {
+          "name": "BJ2026.Mild.absolute_iterate",
+          "file": "BJ2026/AbsolutePair.lean",
+          "line": 114
+        },
+        {
+          "name": "BJ2026.laplace_pairSum",
+          "file": "BJ2026/PhysicalResolvent.lean",
+          "line": 120
+        }
+      ]
+    },
+    {
+      "id": "Tspectral",
+      "label": "(6.7)",
+      "section": "6",
+      "tex_line": 2544,
+      "printed_page": 35,
+      "pdf_page": 36,
+      "destination": "equation.6.7",
+      "status": "proved",
+      "scope": "The Fourier identity and the finite measure at each iteration.",
+      "references": [
+        {
+          "name": "BJ2026.physicalResolvent_fourier",
+          "file": "BJ2026/ResolventSpectrum.lean",
+          "line": 36
+        },
+        {
+          "name": "BJ2026.phaseWeight_finite",
+          "file": "BJ2026/ResolventCost.lean",
+          "line": 75
+        },
+        {
+          "name": "BJ2026.Represented.next",
+          "file": "BJ2026/ResolventSpectrum.lean",
+          "line": 84
+        },
+        {
+          "name": "BJ2026.represented_iterate",
+          "file": "BJ2026/ResolventSpectrum.lean",
+          "line": 106
+        }
+      ]
+    },
+    {
+      "id": "Q",
+      "label": "(6.8)",
+      "section": "6",
+      "tex_line": 2572,
+      "printed_page": 36,
+      "pdf_page": 37,
+      "destination": "equation.6.8",
+      "status": "proved",
+      "scope": "The value at zero equals the product integral over cumulative frequencies.",
+      "references": [
+        {
+          "name": "BJ2026.angularQ",
+          "file": "BJ2026/AngularSeries.lean",
+          "line": 56
+        },
+        {
+          "name": "BJ2026.angularQ_eq",
+          "file": "BJ2026/AngularSeries.lean",
+          "line": 71
+        },
+        {
+          "name": "BJ2026.angularLaw_pi",
+          "file": "BJ2026/AngularLaw.lean",
+          "line": 50
+        },
+        {
+          "name": "BJ2026.prefixFreq_angular",
+          "file": "BJ2026/AngularLaw.lean",
+          "line": 56
+        },
+        {
+          "name": "BJ2026.Qterm_physical",
+          "file": "BJ2026/PhysicalResolvent.lean",
+          "line": 137
+        },
+        {
+          "name": "BJ2026.Qterm_product",
+          "file": "BJ2026/FrequencyProduct.lean",
+          "line": 114
+        },
+        {
+          "name": "BJ2026.prefixFreq",
+          "file": "BJ2026/FrequencyProduct.lean",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "id": "Qbox",
+      "label": "(6.9)",
+      "section": "6",
+      "tex_line": 2583,
+      "printed_page": 36,
+      "pdf_page": 37,
+      "destination": "equation.6.9",
+      "status": "proved",
+      "scope": "The shifted frequencies stay in the required coordinate ranges.",
+      "references": [
+        {
+          "name": "BJ2026.AngularDecreasing.density",
+          "file": "BJ2026/AngularLaw.lean",
+          "line": 95
+        },
+        {
+          "name": "BJ2026.CoordinateDecreasing.translate",
+          "file": "BJ2026/FrequencyBox.lean",
+          "line": 56
+        },
+        {
+          "name": "BJ2026.PositiveBox.shift",
+          "file": "BJ2026/FrequencyBox.lean",
+          "line": 45
+        },
+        {
+          "name": "BJ2026.Qterm_box",
+          "file": "BJ2026/FrequencyBox.lean",
+          "line": 83
+        },
+        {
+          "name": "BJ2026.angularQ_box",
+          "file": "BJ2026/AngularCondition.lean",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "id": "geometric",
+      "label": "(6.10)",
+      "section": "6",
+      "tex_line": 2588,
+      "printed_page": 36,
+      "pdf_page": 37,
+      "destination": "equation.6.10",
+      "status": "proved",
+      "scope": "The geometric lower bound for every positive parameter and divergence under the box condition.",
+      "references": [
+        {
+          "name": "BJ2026.Mild.box_series",
+          "file": "BJ2026/AbsolutePair.lean",
+          "line": 126
+        },
+        {
+          "name": "BJ2026.HeatSymbol.box",
+          "file": "BJ2026/Multipliers.lean",
+          "line": 73
+        },
+        {
+          "name": "BJ2026.WaveSymbol.box",
+          "file": "BJ2026/Multipliers.lean",
+          "line": 77
+        },
+        {
+          "name": "BJ2026.laplace_infinite",
+          "file": "BJ2026/FrequencyBox.lean",
+          "line": 94
+        },
+        {
+          "name": "BJ2026.lowerExponent",
+          "file": "BJ2026/Lower.lean",
+          "line": 50
+        }
+      ]
+    },
+    {
+      "id": "am",
+      "label": "(7.1)",
+      "section": "7",
+      "tex_line": 2636,
+      "printed_page": 37,
+      "pdf_page": 38,
+      "destination": "equation.7.1",
+      "status": "definition",
+      "scope": "The Anderson equation with linear noise coefficient and zero drift. Zero coupling gives the free solution.",
+      "references": [
+        {
+          "name": "BJ2026.Mild",
+          "file": "BJ2026/Equation.lean",
+          "line": 41
+        },
+        {
+          "name": "BJ2026.Mild.noDrift",
+          "file": "BJ2026/Upper.lean",
+          "line": 28
+        },
+        {
+          "name": "BJ2026.Mild.innovation",
+          "file": "BJ2026/AndersonChaos.lean",
+          "line": 94
+        },
+        {
+          "name": "BJ2026.free_solution",
+          "file": "BJ2026/FreeSolution.lean",
+          "line": 28
+        },
+        {
+          "name": "BJ2026.Mild.zero_coupling",
+          "file": "BJ2026/SeriesInitial.lean",
+          "line": 67
+        }
+      ]
+    },
+    {
+      "id": "multi",
+      "label": "(7.2)",
+      "section": "7",
+      "tex_line": 2663,
+      "printed_page": 37,
+      "pdf_page": 38,
+      "destination": "equation.7.2",
+      "status": "proved",
+      "scope": "Disjoint indicator tensors, constants, symmetrization and orthogonality. The symmetric isometry includes n factorial.",
+      "references": [
+        {
+          "name": "BJ2026.multiple_disjoint_ae",
+          "file": "BJ2026/DisjointMultiple.lean",
+          "line": 61
+        },
+        {
+          "name": "BJ2026.multiple_constant",
+          "file": "BJ2026/ConstantChaos.lean",
+          "line": 39
+        },
+        {
+          "name": "BJ2026.multiple_ordered",
+          "file": "BJ2026/Multiple.lean",
+          "line": 103
+        },
+        {
+          "name": "BJ2026.multiple_sym",
+          "file": "BJ2026/Multiple.lean",
+          "line": 87
+        },
+        {
+          "name": "BJ2026.multiple_isometry",
+          "file": "BJ2026/Multiple.lean",
+          "line": 83
+        },
+        {
+          "name": "BJ2026.multiple_orthogonal",
+          "file": "BJ2026/Multiple.lean",
+          "line": 79
+        }
+      ]
+    },
+    {
+      "id": "chaos",
+      "label": "(7.3)",
+      "section": "7",
+      "tex_line": 2667,
+      "printed_page": 37,
+      "pdf_page": 38,
+      "destination": "equation.7.3",
+      "status": "proved",
+      "scope": "Expansion and Parseval on the completed noise-generated space. The zero-order coefficient equals the expectation.",
+      "references": [
+        {
+          "name": "BJ2026.poisson_chaos",
+          "file": "BJ2026/Natural.lean",
+          "line": 93
+        },
+        {
+          "name": "BJ2026.scalarKernels_zero_ae",
+          "file": "BJ2026/ConstantChaos.lean",
+          "line": 61
+        },
+        {
+          "name": "BJ2026.poisson_parseval",
+          "file": "BJ2026/Expansion.lean",
+          "line": 121
+        },
+        {
+          "name": "BJ2026.kernels_expand",
+          "file": "BJ2026/Expansion.lean",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "id": "diff",
+      "label": "(7.4)",
+      "section": "7",
+      "tex_line": 2676,
+      "printed_page": 37,
+      "pdf_page": 38,
+      "destination": "equation.7.4",
+      "status": "proved",
+      "scope": "The derivative series, its domain and closedness. The formula holds in product L² and in scalar L² at almost every mark. For a finite Picard sum it terminates after the preceding order.",
+      "references": [
+        {
+          "name": "BJ2026.mallDerivative",
+          "file": "BJ2026/PoissonDerivative.lean",
+          "line": 29
+        },
+        {
+          "name": "BJ2026.MalliavinDomain.hasSum",
+          "file": "BJ2026/PoissonDerivative.lean",
+          "line": 36
+        },
+        {
+          "name": "BJ2026.MalliavinDomain.hasSum_section",
+          "file": "BJ2026/ChaosSection.lean",
+          "line": 66
+        },
+        {
+          "name": "BJ2026.tensorSection_ae",
+          "file": "BJ2026/MarkedSection.lean",
+          "line": 31
+        },
+        {
+          "name": "BJ2026.MalliavinDomain.norm",
+          "file": "BJ2026/PoissonDerivative.lean",
+          "line": 41
+        },
+        {
+          "name": "BJ2026.derivative_domain_iff",
+          "file": "BJ2026/PoissonDerivative.lean",
+          "line": 138
+        },
+        {
+          "name": "BJ2026.derivative_finite",
+          "file": "BJ2026/DerivativeCore.lean",
+          "line": 55
+        },
+        {
+          "name": "BJ2026.chaosPartial_derivative",
+          "file": "BJ2026/DerivativeCore.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.derivative_dense",
+          "file": "BJ2026/DerivativeCore.lean",
+          "line": 81
+        },
+        {
+          "name": "BJ2026.derivative_closed",
+          "file": "BJ2026/PoissonDerivative.lean",
+          "line": 123
+        },
+        {
+          "name": "BJ2026.MalliavinDomain.core",
+          "file": "BJ2026/DerivativeCore.lean",
+          "line": 89
+        },
+        {
+          "name": "BJ2026.Picard.derivative_truncation",
+          "file": "BJ2026/PicardDerivative.lean",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "sym",
+      "label": "(7.5)",
+      "section": "7",
+      "tex_line": 2701,
+      "printed_page": 38,
+      "pdf_page": 39,
+      "destination": "equation.7.5",
+      "status": "proved",
+      "scope": "All n+1 positions of the distinguished variable occur in the average.",
+      "references": [
+        {
+          "name": "BJ2026.lastAverage",
+          "file": "BJ2026/Symmetrization.lean",
+          "line": 125
+        },
+        {
+          "name": "BJ2026.sym_last",
+          "file": "BJ2026/Symmetrization.lean",
+          "line": 141
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "label": "(7.6)",
+      "section": "7",
+      "tex_line": 2706,
+      "printed_page": 38,
+      "pdf_page": 39,
+      "destination": "equation.7.6",
+      "status": "proved",
+      "scope": "Expansion with one distinguished mark, duality on finite sums, the adjoint domain and the convergent series with symmetrized coefficients.",
+      "references": [
+        {
+          "name": "BJ2026.poisson_field_expansion",
+          "file": "BJ2026/Expansion.lean",
+          "line": 110
+        },
+        {
+          "name": "BJ2026.fieldKernels_zero_ae",
+          "file": "BJ2026/ConstantChaos.lean",
+          "line": 78
+        },
+        {
+          "name": "BJ2026.poisson_marked_section",
+          "file": "BJ2026/ChaosSection.lean",
+          "line": 53
+        },
+        {
+          "name": "BJ2026.markedMultiple_section",
+          "file": "BJ2026/MarkedSection.lean",
+          "line": 62
+        },
+        {
+          "name": "BJ2026.derivative_pair",
+          "file": "BJ2026/PoissonDerivative.lean",
+          "line": 58
+        },
+        {
+          "name": "BJ2026.skorohod_iff_partial",
+          "file": "BJ2026/DerivativeCore.lean",
+          "line": 97
+        },
+        {
+          "name": "BJ2026.divergenceDomainPoisson",
+          "file": "BJ2026/PoissonSpace.lean",
+          "line": 109
+        },
+        {
+          "name": "BJ2026.Skorohod.series",
+          "file": "BJ2026/PoissonDerivative.lean",
+          "line": 95
+        }
+      ]
+    },
+    {
+      "id": "divito",
+      "label": "(7.7)",
+      "section": "7",
+      "tex_line": 2732,
+      "printed_page": 38,
+      "pdf_page": 39,
+      "destination": "equation.7.7",
+      "status": "proved",
+      "scope": "Identification for predictable integrands under the completed natural filtration.",
+      "references": [
+        {
+          "name": "BJ2026.BasisPaths.filtration_iff",
+          "file": "BJ2026/WhiteFiltration.lean",
+          "line": 77
+        },
+        {
+          "name": "BJ2026.divergenceIto_ofWhite",
+          "file": "BJ2026/WhiteFiltration.lean",
+          "line": 83
+        },
+        {
+          "name": "BJ2026.divergenceIto",
+          "file": "BJ2026/Natural.lean",
+          "line": 113
+        }
+      ]
+    },
+    {
+      "id": "ordered",
+      "label": "(7.8)",
+      "section": "7",
+      "tex_line": 2759,
+      "printed_page": 39,
+      "pdf_page": 40,
+      "destination": "equation.7.8",
+      "status": "proved",
+      "scope": "The spatial product integral gives an L² kernel. It agrees almost everywhere with the recursive kernel and retains the sign of every jump.",
+      "references": [
+        {
+          "name": "BJ2026.orderedIntegral",
+          "file": "BJ2026/AndersonExpansion.lean",
+          "line": 39
+        },
+        {
+          "name": "BJ2026.orderedIntegral_mem",
+          "file": "BJ2026/AndersonExpansion.lean",
+          "line": 58
+        },
+        {
+          "name": "BJ2026.orderedIntegral_toLp",
+          "file": "BJ2026/AndersonExpansion.lean",
+          "line": 65
+        },
+        {
+          "name": "BJ2026.FundamentalModel.expansion",
+          "file": "BJ2026/AndersonExpansion.lean",
+          "line": 95
+        },
+        {
+          "name": "BJ2026.orderedFn",
+          "file": "BJ2026/AndersonKernel.lean",
+          "line": 32
+        },
+        {
+          "name": "BJ2026.FundamentalModel.real_density",
+          "file": "BJ2026/OrderedProduct.lean",
+          "line": 151
+        },
+        {
+          "name": "BJ2026.orderedFn_integral",
+          "file": "BJ2026/OrderedProduct.lean",
+          "line": 187
+        },
+        {
+          "name": "BJ2026.orderedProduct_integrable",
+          "file": "BJ2026/OrderedProduct.lean",
+          "line": 217
+        },
+        {
+          "name": "BJ2026.orderedFn_support",
+          "file": "BJ2026/AndersonKernel.lean",
+          "line": 99
+        }
+      ]
+    },
+    {
+      "id": "uexp",
+      "label": "(7.9)",
+      "section": "7",
+      "tex_line": 2772,
+      "printed_page": 39,
+      "pdf_page": 40,
+      "destination": "equation.7.9",
+      "status": "proved",
+      "scope": "The Picard iterates equal the finite truncations. After subtracting the free value the L² series starts at order one.",
+      "references": [
+        {
+          "name": "BJ2026.FundamentalModel.expansion",
+          "file": "BJ2026/AndersonExpansion.lean",
+          "line": 95
+        },
+        {
+          "name": "BJ2026.MildOn.chaos",
+          "file": "BJ2026/AndersonExpansion.lean",
+          "line": 76
+        },
+        {
+          "name": "BJ2026.Picard.chaos_coefficient",
+          "file": "BJ2026/PicardProjection.lean",
+          "line": 76
+        },
+        {
+          "name": "BJ2026.Picard.chaos_truncation",
+          "file": "BJ2026/PicardProjection.lean",
+          "line": 112
+        },
+        {
+          "name": "BJ2026.Picard.chaos_increment",
+          "file": "BJ2026/PicardProjection.lean",
+          "line": 129
+        },
+        {
+          "name": "BJ2026.anderson_coefficients",
+          "file": "BJ2026/AndersonChaos.lean",
+          "line": 100
+        },
+        {
+          "name": "BJ2026.andersonChaos",
+          "file": "BJ2026/AndersonChaos.lean",
+          "line": 122
+        },
+        {
+          "name": "BJ2026.orderedFn_one",
+          "file": "BJ2026/AndersonChaos.lean",
+          "line": 147
+        }
+      ]
+    },
+    {
+      "id": "Vchaos",
+      "label": "(7.10)",
+      "section": "7",
+      "tex_line": 2785,
+      "printed_page": 39,
+      "pdf_page": 40,
+      "destination": "equation.7.10",
+      "status": "proved",
+      "scope": "The Picard step equals the free value plus the coefficient times the divergence. The integrand contains one jump size.",
+      "references": [
+        {
+          "name": "BJ2026.nextField",
+          "file": "BJ2026/AndersonKernel.lean",
+          "line": 26
+        },
+        {
+          "name": "BJ2026.nextField_eq",
+          "file": "BJ2026/AndersonKernel.lean",
+          "line": 46
+        },
+        {
+          "name": "BJ2026.jump_lag_bound",
+          "file": "BJ2026/OrderedLift.lean",
+          "line": 83
+        },
+        {
+          "name": "BJ2026.marked_coefficient",
+          "file": "BJ2026/ProjectedKernel.lean",
+          "line": 73
+        },
+        {
+          "name": "BJ2026.marked_coefficient_zero",
+          "file": "BJ2026/PicardProjection.lean",
+          "line": 32
+        },
+        {
+          "name": "BJ2026.Step.innovation",
+          "file": "BJ2026/AndersonChaos.lean",
+          "line": 67
+        },
+        {
+          "name": "BJ2026.Picard.divergence_step",
+          "file": "BJ2026/PicardProjection.lean",
+          "line": 146
+        },
+        {
+          "name": "BJ2026.Mild.innovation",
+          "file": "BJ2026/AndersonChaos.lean",
+          "line": 94
+        }
+      ]
+    },
+    {
+      "id": "jn",
+      "label": "(7.11)",
+      "section": "7",
+      "tex_line": 2816,
+      "printed_page": 40,
+      "pdf_page": 41,
+      "destination": "equation.7.11",
+      "status": "proved",
+      "scope": "The normalized product spectral integral over ordered times has the indicated cumulative frequencies. The first order gives the integrated spatial square.",
+      "references": [
+        {
+          "name": "BJ2026.angularJ",
+          "file": "BJ2026/AngularSeries.lean",
+          "line": 59
+        },
+        {
+          "name": "BJ2026.angularJ_eq",
+          "file": "BJ2026/AngularSeries.lean",
+          "line": 79
+        },
+        {
+          "name": "BJ2026.angularLaw_pi",
+          "file": "BJ2026/AngularLaw.lean",
+          "line": 50
+        },
+        {
+          "name": "BJ2026.timeSimplex",
+          "file": "BJ2026/TimeSimplex.lean",
+          "line": 28
+        },
+        {
+          "name": "BJ2026.nextTime",
+          "file": "BJ2026/TimeSimplex.lean",
+          "line": 91
+        },
+        {
+          "name": "BJ2026.prefixFreq",
+          "file": "BJ2026/FrequencyProduct.lean",
+          "line": 44
+        },
+        {
+          "name": "BJ2026.freqChain_simplex",
+          "file": "BJ2026/SimplexProduct.lean",
+          "line": 90
+        },
+        {
+          "name": "BJ2026.Jterm_simplex",
+          "file": "BJ2026/SimplexProduct.lean",
+          "line": 114
+        },
+        {
+          "name": "BJ2026.freqChain_finite",
+          "file": "BJ2026/Advance.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.Jterm_one_spectral",
+          "file": "BJ2026/SeriesInitial.lean",
+          "line": 25
+        },
+        {
+          "name": "BJ2026.Jterm_one",
+          "file": "BJ2026/SeriesInitial.lean",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "second",
+      "label": "(7.12)",
+      "section": "7",
+      "tex_line": 2822,
+      "printed_page": 40,
+      "pdf_page": 41,
+      "destination": "equation.7.12",
+      "status": "proved",
+      "scope": "The second moment, the order-zero and first-order contributions, initial time and vanishing coefficient.",
+      "references": [
+        {
+          "name": "BJ2026.FundamentalModel.angular_second",
+          "file": "BJ2026/LowerStatements.lean",
+          "line": 64
+        },
+        {
+          "name": "BJ2026.FundamentalModel.second",
+          "file": "BJ2026/AndersonSeries.lean",
+          "line": 48
+        },
+        {
+          "name": "BJ2026.MildOn.second",
+          "file": "BJ2026/AndersonSeries.lean",
+          "line": 36
+        },
+        {
+          "name": "BJ2026.anderson_second",
+          "file": "BJ2026/IterationSpectrum.lean",
+          "line": 110
+        },
+        {
+          "name": "BJ2026.Jterm_zero",
+          "file": "BJ2026/IterationSpectrum.lean",
+          "line": 88
+        },
+        {
+          "name": "BJ2026.momentSeries_split",
+          "file": "BJ2026/SeriesInitial.lean",
+          "line": 43
+        },
+        {
+          "name": "BJ2026.anderson_first_energy",
+          "file": "BJ2026/SeriesInitial.lean",
+          "line": 58
+        },
+        {
+          "name": "BJ2026.momentSeries_initial",
+          "file": "BJ2026/SeriesInitial.lean",
+          "line": 50
+        },
+        {
+          "name": "BJ2026.momentSeries_zero_coupling",
+          "file": "BJ2026/SeriesInitial.lean",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "id": "factorial",
+      "label": "(7.13)",
+      "section": "7",
+      "tex_line": 2832,
+      "printed_page": 40,
+      "pdf_page": 41,
+      "destination": "equation.7.13",
+      "status": "proved",
+      "scope": "Disjoint ordered supports cancel the factorial. Each coefficient has the indicated energy with its variance and amplitude factors.",
+      "references": [
+        {
+          "name": "BJ2026.anderson_ordered",
+          "file": "BJ2026/AndersonKernel.lean",
+          "line": 167
+        },
+        {
+          "name": "BJ2026.ordered_factorial",
+          "file": "BJ2026/Ordered.lean",
+          "line": 98
+        },
+        {
+          "name": "BJ2026.anderson_factorial",
+          "file": "BJ2026/OrderedPair.lean",
+          "line": 122
+        }
+      ]
+    },
+    {
+      "id": "lapseries",
+      "label": "(7.14)",
+      "section": "7",
+      "tex_line": 2865,
+      "printed_page": 40,
+      "pdf_page": 41,
+      "destination": "equation.7.14",
+      "status": "proved",
+      "scope": "The transform of the actual second moment has the stated product integrals and a single factor 1/β.",
+      "references": [
+        {
+          "name": "BJ2026.FundamentalModel.angular_laplace",
+          "file": "BJ2026/LowerStatements.lean",
+          "line": 75
+        },
+        {
+          "name": "BJ2026.FundamentalModel.laplace_second",
+          "file": "BJ2026/AndersonSeries.lean",
+          "line": 68
+        },
+        {
+          "name": "BJ2026.anderson_second",
+          "file": "BJ2026/IterationSpectrum.lean",
+          "line": 110
+        },
+        {
+          "name": "BJ2026.laplace_Jterm",
+          "file": "BJ2026/Resolvent.lean",
+          "line": 107
+        },
+        {
+          "name": "BJ2026.laplace_series",
+          "file": "BJ2026/Resolvent.lean",
+          "line": 119
+        },
+        {
+          "name": "BJ2026.Qterm_product",
+          "file": "BJ2026/FrequencyProduct.lean",
+          "line": 114
+        }
+      ]
+    },
+    {
+      "id": "amcond",
+      "label": "(7.15)",
+      "section": "7",
+      "tex_line": 2881,
+      "printed_page": 41,
+      "pdf_page": 42,
+      "destination": "equation.7.15",
+      "status": "proved",
+      "scope": "The lower condition uses the square of the linear coefficient.",
+      "references": [
+        {
+          "name": "BJ2026.Dynamics.boxCondition",
+          "file": "BJ2026/AngularCondition.lean",
+          "line": 48
+        },
+        {
+          "name": "BJ2026.FundamentalModel.andersonPositive",
+          "file": "BJ2026/LowerStatements.lean",
+          "line": 51
+        },
+        {
+          "name": "BJ2026.LowerCondition",
+          "file": "BJ2026/BoxThreshold.lean",
+          "line": 78
+        },
+        {
+          "name": "BJ2026.anderson_positive",
+          "file": "BJ2026/Lower.lean",
+          "line": 61
+        },
+        {
+          "name": "BJ2026.andersonWeak",
+          "file": "BJ2026/Intermittency.lean",
+          "line": 96
+        }
+      ]
+    },
+    {
+      "id": "gauss",
+      "label": "(7.16)",
+      "section": "7",
+      "tex_line": 2912,
+      "printed_page": 41,
+      "pdf_page": 42,
+      "destination": "equation.7.16",
+      "status": "proved",
+      "scope": "The covariance of W on real tests and the factor θ² in the covariance of θW.",
+      "references": [
+        {
+          "name": "BJ2026.GaussianWhite.coloredEval_gaussian",
+          "file": "BJ2026/GaussianFamily.lean",
+          "line": 110
+        },
+        {
+          "name": "BJ2026.GaussianWhite.coloredEval_pair",
+          "file": "BJ2026/GaussianTests.lean",
+          "line": 85
+        },
+        {
+          "name": "BJ2026.GaussianWhite.coloredEval_scale",
+          "file": "BJ2026/GaussianAmplitude.lean",
+          "line": 32
+        },
+        {
+          "name": "BJ2026.GaussianWhite.scaled_pair",
+          "file": "BJ2026/GaussianAmplitude.lean",
+          "line": 39
+        },
+        {
+          "name": "BJ2026.spectralLaw_amplitude",
+          "file": "BJ2026/ScaledColor.lean",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "id": "gaussam",
+      "label": "(7.17)",
+      "section": "7",
+      "tex_line": 2919,
+      "printed_page": 41,
+      "pdf_page": 42,
+      "destination": "equation.7.17",
+      "status": "proved",
+      "scope": "Gaussian mild formulation on the half-line, existence, uniqueness, initial value scaling and equivalent noise amplitude.",
+      "references": [
+        {
+          "name": "BJ2026.GaussianOn",
+          "file": "BJ2026/PhysicalGaussian.lean",
+          "line": 38
+        },
+        {
+          "name": "BJ2026.GaussianOn.initial",
+          "file": "BJ2026/PhysicalGaussian.lean",
+          "line": 78
+        },
+        {
+          "name": "BJ2026.GaussianOn.extension",
+          "file": "BJ2026/PhysicalGaussian.lean",
+          "line": 62
+        },
+        {
+          "name": "BJ2026.GaussianSolution",
+          "file": "BJ2026/WalshStep.lean",
+          "line": 33
+        },
+        {
+          "name": "BJ2026.gaussianOn_exists_unique",
+          "file": "BJ2026/PhysicalGaussian.lean",
+          "line": 93
+        },
+        {
+          "name": "BJ2026.gaussian_exists_unique",
+          "file": "BJ2026/WalshLimit.lean",
+          "line": 109
+        },
+        {
+          "name": "BJ2026.GaussianSolution.unit_data",
+          "file": "BJ2026/GaussianScaling.lean",
+          "line": 56
+        },
+        {
+          "name": "BJ2026.gaussian_absorb_coefficient",
+          "file": "BJ2026/GaussianScaling.lean",
+          "line": 64
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "label": "(7.18)",
+      "section": "7",
+      "tex_line": 2923,
+      "printed_page": 41,
+      "pdf_page": 42,
+      "destination": "equation.7.18",
+      "status": "proved",
+      "scope": "The second moments agree when θ² = m₂λ². The corresponding iterates have the same two-point moments. The solutions can live on different probability spaces.",
+      "references": [
+        {
+          "name": "BJ2026.Picard.gaussian_pair",
+          "file": "BJ2026/PhysicalGaussian.lean",
+          "line": 120
+        },
+        {
+          "name": "BJ2026.MildOn.gaussian_comparison",
+          "file": "BJ2026/PhysicalGaussian.lean",
+          "line": 138
+        },
+        {
+          "name": "BJ2026.GaussianOn.comparison",
+          "file": "BJ2026/PhysicalGaussian.lean",
+          "line": 107
+        },
+        {
+          "name": "BJ2026.second_moment_comparison",
+          "file": "BJ2026/GaussianRate.lean",
+          "line": 28
+        },
+        {
+          "name": "BJ2026.GaussianSolution.second",
+          "file": "BJ2026/GaussianMoment.lean",
+          "line": 98
+        },
+        {
+          "name": "BJ2026.anderson_second",
+          "file": "BJ2026/IterationSpectrum.lean",
+          "line": 110
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "label": "(7.19)",
+      "section": "7",
+      "tex_line": 2947,
+      "printed_page": 42,
+      "pdf_page": 43,
+      "destination": "equation.7.19",
+      "status": "proved",
+      "scope": "The real unit Sobolev sphere and the one-particle variational formula.",
+      "references": [
+        {
+          "name": "BJ2026.realH1_iff",
+          "file": "BJ2026/WeakGradient.lean",
+          "line": 97
+        },
+        {
+          "name": "BJ2026.variationalEnergy_physical",
+          "file": "BJ2026/PhysicalEnergy.lean",
+          "line": 90
+        },
+        {
+          "name": "BJ2026.variationalEnergy_eq",
+          "file": "BJ2026/VariationalEnergy.lean",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "label": "(7.20)",
+      "section": "7",
+      "tex_line": 2951,
+      "printed_page": 42,
+      "pdf_page": 43,
+      "destination": "equation.7.20",
+      "status": "proved",
+      "scope": "The two-particle variational formula uses weak derivatives in both variables.",
+      "references": [
+        {
+          "name": "BJ2026.PairH1",
+          "file": "BJ2026/PairDirection.lean",
+          "line": 76
+        },
+        {
+          "name": "BJ2026.twoParticleEnergy",
+          "file": "BJ2026/PairValues.lean",
+          "line": 44
+        },
+        {
+          "name": "BJ2026.twoParticleEnergy_eq",
+          "file": "BJ2026/TwoParticleEnergy.lean",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "id": "hom",
+      "label": "(7.21)",
+      "section": "7",
+      "tex_line": 2962,
+      "printed_page": 42,
+      "pdf_page": 43,
+      "destination": "equation.7.21",
+      "status": "proved",
+      "scope": "The upper thresholds for nonzero homogeneous covariance.",
+      "references": [
+        {
+          "name": "BJ2026.SpatialHomogeneity",
+          "file": "BJ2026/HomogeneousColor.lean",
+          "line": 31
+        },
+        {
+          "name": "BJ2026.SpectralPair.degree_lt_dim",
+          "file": "BJ2026/CovarianceDegree.lean",
+          "line": 56
+        },
+        {
+          "name": "BJ2026.A1.degree_lt",
+          "file": "BJ2026/SpectralDegree.lean",
+          "line": 105
+        }
+      ]
+    },
+    {
+      "id": "GaussH",
+      "label": "(7.22)",
+      "section": "7",
+      "tex_line": 2970,
+      "printed_page": 42,
+      "pdf_page": 43,
+      "destination": "equation.7.22",
+      "status": "proved",
+      "scope": "The Gaussian heat limit and the vanishing contribution of the nonzero initial factor.",
+      "references": [
+        {
+          "name": "BJ2026.GaussianOn.exponent",
+          "file": "BJ2026/PhysicalLimits.lean",
+          "line": 55
+        },
+        {
+          "name": "BJ2026.GaussianSolution.initial_log",
+          "file": "BJ2026/GaussianAmplitude.lean",
+          "line": 59
+        },
+        {
+          "name": "BJ2026.initial_log_vanishes",
+          "file": "BJ2026/GaussianAmplitude.lean",
+          "line": 70
+        },
+        {
+          "name": "BJ2026.gaussianExponent",
+          "file": "BJ2026/HomogeneousExponent.lean",
+          "line": 36
+        },
+        {
+          "name": "BJ2026.Dynamics.gaussianRate",
+          "file": "BJ2026/VariationalRate.lean",
+          "line": 34
+        },
+        {
+          "name": "BJ2026.Dynamics.rateStatement",
+          "file": "BJ2026/VariationalRate.lean",
+          "line": 39
+        },
+        {
+          "name": "BJ2026.heat_variational",
+          "file": "BJ2026/VariationalRate.lean",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "GaussW",
+      "label": "(7.23)",
+      "section": "7",
+      "tex_line": 2974,
+      "printed_page": 42,
+      "pdf_page": 43,
+      "destination": "equation.7.23",
+      "status": "proved",
+      "scope": "The Gaussian wave upper limit.",
+      "references": [
+        {
+          "name": "BJ2026.GaussianOn.exponent",
+          "file": "BJ2026/PhysicalLimits.lean",
+          "line": 55
+        },
+        {
+          "name": "BJ2026.gaussianExponent",
+          "file": "BJ2026/HomogeneousExponent.lean",
+          "line": 36
+        },
+        {
+          "name": "BJ2026.Dynamics.gaussianRate",
+          "file": "BJ2026/VariationalRate.lean",
+          "line": 34
+        },
+        {
+          "name": "BJ2026.Dynamics.rateStatement",
+          "file": "BJ2026/VariationalRate.lean",
+          "line": 39
+        },
+        {
+          "name": "BJ2026.wave_variational",
+          "file": "BJ2026/VariationalRate.lean",
+          "line": 62
+        }
+      ]
+    },
+    {
+      "id": "scaling",
+      "label": "(7.24)",
+      "section": "7",
+      "tex_line": 2993,
+      "printed_page": 42,
+      "pdf_page": 43,
+      "destination": "equation.7.24",
+      "status": "proved",
+      "scope": "Both scaling laws for the one- and two-particle problems.",
+      "references": [
+        {
+          "name": "BJ2026.variationalEnergy_scale",
+          "file": "BJ2026/CovarianceScaling.lean",
+          "line": 81
+        },
+        {
+          "name": "BJ2026.twoParticleEnergy_scale",
+          "file": "BJ2026/TwoParticleEnergy.lean",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "kappascale",
+      "label": "(7.25)",
+      "section": "7",
+      "tex_line": 3023,
+      "printed_page": 43,
+      "pdf_page": 44,
+      "destination": "equation.7.25",
+      "status": "proved",
+      "scope": "The homogeneity of the coloring kernel passes to the covariance and the spectrum.",
+      "references": [
+        {
+          "name": "BJ2026.A1.homogeneous",
+          "file": "BJ2026/HomogeneousColor.lean",
+          "line": 93
+        },
+        {
+          "name": "BJ2026.SpectralPair.homogeneous",
+          "file": "BJ2026/HomogeneousColor.lean",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "id": "LevyH",
+      "label": "(7.26)",
+      "section": "7",
+      "tex_line": 3031,
+      "printed_page": 43,
+      "pdf_page": 44,
+      "destination": "equation.7.26",
+      "status": "proved",
+      "scope": "The heat limit with covariance multiplier m₂λ².",
+      "references": [
+        {
+          "name": "BJ2026.MildOn.levy_exponent",
+          "file": "BJ2026/PhysicalLimits.lean",
+          "line": 64
+        },
+        {
+          "name": "BJ2026.levyExponent",
+          "file": "BJ2026/HomogeneousExponent.lean",
+          "line": 49
+        },
+        {
+          "name": "BJ2026.Dynamics.variationalRate",
+          "file": "BJ2026/VariationalRate.lean",
+          "line": 30
+        },
+        {
+          "name": "BJ2026.Dynamics.rateStatement",
+          "file": "BJ2026/VariationalRate.lean",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "id": "LevyW",
+      "label": "(7.27)",
+      "section": "7",
+      "tex_line": 3035,
+      "printed_page": 43,
+      "pdf_page": 44,
+      "destination": "equation.7.27",
+      "status": "proved",
+      "scope": "The wave upper limit with the same covariance multiplier.",
+      "references": [
+        {
+          "name": "BJ2026.MildOn.levy_exponent",
+          "file": "BJ2026/PhysicalLimits.lean",
+          "line": 64
+        },
+        {
+          "name": "BJ2026.levyExponent",
+          "file": "BJ2026/HomogeneousExponent.lean",
+          "line": 49
+        },
+        {
+          "name": "BJ2026.Dynamics.variationalRate",
+          "file": "BJ2026/VariationalRate.lean",
+          "line": 30
+        },
+        {
+          "name": "BJ2026.Dynamics.rateStatement",
+          "file": "BJ2026/VariationalRate.lean",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "id": "rho",
+      "label": "(7.28)",
+      "section": "7",
+      "tex_line": 3071,
+      "printed_page": 44,
+      "pdf_page": 45,
+      "destination": "equation.7.28",
+      "status": "proved",
+      "scope": "The supremum is taken over real unit vectors with the angular-frequency normalization.",
+      "references": [
+        {
+          "name": "BJ2026.rieszRho",
+          "file": "BJ2026/RieszRayleigh.lean",
+          "line": 34
+        },
+        {
+          "name": "BJ2026.rieszRho_eq",
+          "file": "BJ2026/RieszRayleigh.lean",
+          "line": 98
+        },
+        {
+          "name": "BJ2026.rieszFormKernel_eq",
+          "file": "BJ2026/RieszRayleigh.lean",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "id": "Griesz",
+      "label": "(7.29)",
+      "section": "7",
+      "tex_line": 3086,
+      "printed_page": 44,
+      "pdf_page": 45,
+      "destination": "equation.7.29",
+      "status": "proved",
+      "scope": "The two Gaussian limits in the Riesz case.",
+      "references": [
+        {
+          "name": "BJ2026.GaussianOn.riesz_limit",
+          "file": "BJ2026/PhysicalLimits.lean",
+          "line": 88
+        },
+        {
+          "name": "BJ2026.gaussianRiesz",
+          "file": "BJ2026/GaussianRate.lean",
+          "line": 55
+        },
+        {
+          "name": "BJ2026.rieszRho_eq",
+          "file": "BJ2026/RieszRayleigh.lean",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "id": "Lriesz",
+      "label": "(7.30)",
+      "section": "7",
+      "tex_line": 3125,
+      "printed_page": 44,
+      "pdf_page": 45,
+      "destination": "equation.7.30",
+      "status": "proved",
+      "scope": "The two Lévy limits in the Riesz case.",
+      "references": [
+        {
+          "name": "BJ2026.MildOn.riesz_limit",
+          "file": "BJ2026/PhysicalLimits.lean",
+          "line": 95
+        },
+        {
+          "name": "BJ2026.levyRiesz",
+          "file": "BJ2026/AndersonRate.lean",
+          "line": 79
+        },
+        {
+          "name": "BJ2026.rieszRho_eq",
+          "file": "BJ2026/RieszRayleigh.lean",
+          "line": 98
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "label": "(A.1)",
+      "section": "A",
+      "tex_line": 3154,
+      "printed_page": 45,
+      "pdf_page": 46,
+      "destination": "equation.A.1",
+      "status": "proved",
+      "scope": "Inversion by duality and the extended Plancherel identity.",
+      "references": [
+        {
+          "name": "BJ2026.WeakTransform.inverse",
+          "file": "BJ2026/WeakTransform.lean",
+          "line": 40
+        },
+        {
+          "name": "BJ2026.WeakTransform.pair",
+          "file": "BJ2026/SchwartzConvolution.lean",
+          "line": 62
+        },
+        {
+          "name": "BJ2026.angular_pair",
+          "file": "BJ2026/FourierConvention.lean",
+          "line": 66
+        },
+        {
+          "name": "BJ2026.fourierL2OfDistrib",
+          "file": "BJ2026/Fourier.lean",
+          "line": 27
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "label": "(A.2)",
+      "section": "A",
+      "tex_line": 3176,
+      "printed_page": 45,
+      "pdf_page": 46,
+      "destination": "equation.A.2",
+      "status": "proved",
+      "scope": "The predictable sigma field with a spatial variable.",
+      "references": [
+        {
+          "name": "BJ2026.predictableProd",
+          "file": "BJ2026/Predictable.lean",
+          "line": 79
+        }
+      ]
+    }
+  ]
+}

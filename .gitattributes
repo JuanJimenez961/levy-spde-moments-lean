@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.pdf binary
+CORRESPONDENCE.html -text -diff linguist-generated=true
+BJ2026-*.json linguist-generated=true
+evidence/*.txt linguist-generated=true

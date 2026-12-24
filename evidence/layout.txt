@@ -1,0 +1,14 @@
+Recompiled LaTeX matches all 60 page contents, text, links, and all 555 destinations.
+
+60 RGB pages passed neutral-channel and edge checks.
+Read 42 bytes from the cover QR using mask 7 : https://doi.org/10.1007/s40072-026-00412-4
+12 embedded fonts.
+Output written on tmp/build/BJ2026.pdf (60 pages, 585289 bytes).
+
+python3 check_alignment.py --images
+Compared 202 entries and formulas with 813 compiled types, 291 source files and 43 typeset pages.
+
+Offline reader test, headless Chrome on a local file with network access disabled for the page
+{ entries: 202, pages: 43, sources: 813 }
+Console errors []
+Offline reader checks passed.

@@ -1,0 +1,31 @@
+python3 verify.py --replay --pdf --aux tmp/build/BJ2026.aux --journal <article.pdf>
+
+Matched the 67 entries and 135 displays to 140 margin marks and rows in Appendix C.
+The reading order is acyclic.
+Checked 246 named LaTeX references.
+Matched all printed journal numbers and status words to the rows in Appendix C.
+Checked 60 PDF pages, 555 destinations, 1036 internal links, 109 bookmarks and 12 embedded fonts.
+Checked the positions and two-way links of all 140 margin marks and 143 return links.
+Located all 67 entry numbers on the cited pages of the journal PDF.
+Checked all 67 entries against the journal concordance and local source locations.
+Checked 135 labels, numbers, printed pages and destinations against tmp/build/BJ2026.aux.
+Checked all 135 destinations against the compiled PDF.
+Checked all 135 labeled displays against the manuscript and Lean source locations.
+Build completed successfully (8277 jobs).
+Checked 12 revisions and the tracked files in all three direct dependencies.
+Checked the bounds of 49 source citations in Appendix C.
+Checked 7540 declarations in 524 local modules. Found 4621 public theorem declarations including generated lemmas.
+Verified 1284 source links to 813 declarations across 67 journal entries and 135 displays.
+Verified that all 58 principal declarations for the 31 numbered results are theorems cited by their own entries.
+Checked 58 compiled types for the 31 numbered results.
+Compared 202 entries and formulas with 813 compiled types, 291 source files and 43 typeset pages.
+Replaying 7533 local declarations and 1987 dependency declarations...
+Kernel replay passed for 9520 declarations from 676 modules.
+Excluded 8 compiler-generated runtime definitions (7 local).
+All requested checks passed.
+
+Additional tests on temporary copies of BJ2026-map.json
+For each test, the list of principal declarations for r21 was replaced with the one name shown below. The other files were unchanged.
+Rejected as expected: BJ2026.rosB for r21 is not a theorem
+Rejected as expected: r21 does not cite BJ2026.wave_heat_example
+The distributed index and all source files were left intact.
